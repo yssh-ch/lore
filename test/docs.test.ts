@@ -89,8 +89,8 @@ describe('examples/github-actions.yml', () => {
   it('carries the memory from run to run, also after a failure', () => {
     const cache = steps.filter(({ uses }) => uses?.startsWith('actions/cache/'));
     expect(cache).toMatchObject([
-      { uses: 'actions/cache/restore@v4', with: { path: '.lore/notified.json' } },
-      { uses: 'actions/cache/save@v4', if: 'always()', with: { path: '.lore/notified.json' } },
+      { uses: 'actions/cache/restore@v6', with: { path: '.lore/notified.json' } },
+      { uses: 'actions/cache/save@v6', if: 'always()', with: { path: '.lore/notified.json' } },
     ]);
     const [restore, save] = cache.map((step) => steps.indexOf(step));
     const sends = steps.flatMap(({ run }, index) => (run?.startsWith('lore ') ? [index] : []));

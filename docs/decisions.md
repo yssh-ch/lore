@@ -538,5 +538,5 @@ product name **Lore**; questions **visible to the whole team**;
 
 Everything marked P1 or P2 in the spec, including semantic search, suggestions,
 email notifications, adding questions from the viewer, `transfer`, the commit hook with its CI
-example (Q-2) and the lint rule for old questions (Q5). Node 20 and 22 are covered only
-by the CI matrix, which has never run; development used Node 24.
+example (Q-2) and the lint rule for old questions (Q5). Development used Node 24 on
+macOS; CI runs everything on Node 20, 22 and 24 on Linux. Windows has not been tried.

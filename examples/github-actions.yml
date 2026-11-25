@@ -24,15 +24,15 @@ jobs:
     env:
       LORE_SLACK_WEBHOOK: ${{ secrets.LORE_SLACK_WEBHOOK }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
       # Your copy of Lore. It is not on npm; the name "lore-cli" there is someone else's.
       # If the copy is private, add `token: ${{ secrets.SOME_NAME }}` with a token that may read it.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: YOUR-ORG/lore
           path: .lore-program
@@ -43,7 +43,7 @@ jobs:
           npm install --global ./.lore-program
 
       - name: Remember what people were told
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .lore/notified.json
           key: lore-notified-${{ github.run_id }}
@@ -60,7 +60,7 @@ jobs:
       - name: Remember it for the next time
         # Also when something went wrong: some messages may have arrived.
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .lore/notified.json
           key: lore-notified-${{ github.run_id }}
