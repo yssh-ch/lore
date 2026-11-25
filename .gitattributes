@@ -1,0 +1,2 @@
+* text=auto eol=lf
+# Golden inputs that test CRLF handling are generated in the tests, not stored.

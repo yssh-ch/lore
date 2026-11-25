@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Topics · acme-research</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar">
+<a class="brand" href="/">acme-research</a>
+<button type="button" class="menu" popovertarget="sidebar">Menu</button>
+</header>
+<div class="frame">
+<div id="sidebar" class="sidebar" popover>
+<a class="brand" href="/">acme-research</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/" aria-current="page">Topics</a></li>
+<li><a href="/questions">Questions</a></li>
+<li><a href="/team">Team</a></li>
+</ul>
+</nav>
+<section class="filters" aria-label="Filters">
+<label for="by-owner">Owner</label>
+<select id="by-owner" name="owner" form="browse">
+<option value="">Anyone</option>
+<option value="lin">@lin</option>
+<option value="maya">@maya</option>
+<option value="omar">@omar</option>
+<option value="priya">@priya</option>
+<option value="sofia">@sofia</option>
+<option value="tomas">@tomas</option>
+</select>
+<label for="by-tag">Tag</label>
+<select id="by-tag" name="tag" form="browse">
+<option value="">Any tag</option>
+<option value="adoption">adoption</option>
+<option value="ai">ai</option>
+<option value="analytics">analytics</option>
+<option value="audit">audit</option>
+<option value="authentication">authentication</option>
+<option value="benchmarks">benchmarks</option>
+<option value="bi">bi</option>
+<option value="bigquery">bigquery</option>
+<option value="billing">billing</option>
+<option value="caching">caching</option>
+<option value="capacity">capacity</option>
+<option value="cdc">cdc</option>
+<option value="churn">churn</option>
+<option value="ci">ci</option>
+<option value="compliance">compliance</option>
+<option value="cost">cost</option>
+<option value="customers">customers</option>
+<option value="database">database</option>
+<option value="dbt">dbt</option>
+<option value="developer-experience">developer-experience</option>
+<option value="duckdb">duckdb</option>
+<option value="embeddings">embeddings</option>
+<option value="evaluation">evaluation</option>
+<option value="experiments">experiments</option>
+<option value="feature-flags">feature-flags</option>
+<option value="finance">finance</option>
+<option value="finops">finops</option>
+<option value="gcp">gcp</option>
+<option value="gdpr">gdpr</option>
+<option value="github-actions">github-actions</option>
+<option value="iceberg">iceberg</option>
+<option value="infrastructure">infrastructure</option>
+<option value="kafka">kafka</option>
+<option value="kubernetes">kubernetes</option>
+<option value="lakehouse">lakehouse</option>
+<option value="llm">llm</option>
+<option value="marketing">marketing</option>
+<option value="metrics">metrics</option>
+<option value="modeling">modeling</option>
+<option value="onboarding">onboarding</option>
+<option value="orchestration">orchestration</option>
+<option value="parquet">parquet</option>
+<option value="passkeys">passkeys</option>
+<option value="performance">performance</option>
+<option value="pipelines">pipelines</option>
+<option value="postgres">postgres</option>
+<option value="pricing">pricing</option>
+<option value="privacy">privacy</option>
+<option value="quality">quality</option>
+<option value="rag">rag</option>
+<option value="redis">redis</option>
+<option value="release">release</option>
+<option value="reliability">reliability</option>
+<option value="replication">replication</option>
+<option value="scaling">scaling</option>
+<option value="search">search</option>
+<option value="security">security</option>
+<option value="snowflake">snowflake</option>
+<option value="storage">storage</option>
+<option value="streaming">streaming</option>
+<option value="terraform">terraform</option>
+<option value="tooling">tooling</option>
+<option value="vendors">vendors</option>
+</select>
+<label for="by-status">Status</label>
+<select id="by-status" name="status" form="browse">
+<option value="">Any status</option>
+<option value="draft">draft</option>
+<option value="active">active</option>
+<option value="stable">stable</option>
+<option value="stale">stale</option>
+<option value="archived">archived</option>
+</select>
+<button type="submit" form="browse">Apply filters</button>
+</section>
+</div>
+<main id="content" tabindex="-1">
+<h1>Topics</h1>
+<form id="browse" class="find" action="/" role="search">
+<label for="q">Search topics</label>
+<input type="search" id="q" name="q" value="" maxlength="1000">
+<button type="submit">Search</button>
+</form>
+<p class="summary">34 topics</p>
+<ul class="cards">
+<li class="card">
+<h2><a href="/topics/ai-coding-assistant-rollout">AI coding assistant rollout</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=maya">@maya</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-23">2026-11-23</time> <span aria-hidden="true">·</span> <a class="waiting" href="/topics/ai-coding-assistant-rollout#teammates">1 open question</a></p>
+<p>Rolling out AI coding assistants across engineering: which tasks benefit, review habits, security review and how to measure the effect honestly.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=ai">ai</a></li>
+<li><a href="/?tag=developer-experience">developer-experience</a></li>
+<li><a href="/?tag=adoption">adoption</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/airflow-vs-dagster">Airflow vs Dagster</a></h2>
+<p class="meta"><span class="status stable"><span aria-hidden="true">◆</span> stable</span> <span aria-hidden="true">·</span> <a href="/?owner=tomas">@tomas</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-10-21">2026-10-21</time></p>
+<p>Comparison of Airflow and Dagster for scheduling our pipelines: developer experience, asset lineage, backfills and what migration would cost.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=orchestration">orchestration</a></li>
+<li><a href="/?tag=pipelines">pipelines</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/bigquery-cost-optimization">BigQuery cost optimization</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=maya">@maya</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-18">2026-11-18</time> <span aria-hidden="true">·</span> <a class="waiting" href="/topics/bigquery-cost-optimization#teammates">2 open questions</a></p>
+<p>How to cut BigQuery spend: partition pruning, clustering, avoiding SELECT *, and when on-demand pricing stops making sense compared with reserved slots.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=gcp">gcp</a></li>
+<li><a href="/?tag=bigquery">bigquery</a></li>
+<li><a href="/?tag=cost">cost</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/bigquery-materialized-views">BigQuery materialized views</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=priya">@priya</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-02">2026-11-02</time></p>
+<p>Where materialized views beat scheduled tables in BigQuery, what SQL they support, and how refresh and smart tuning behave.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=gcp">gcp</a></li>
+<li><a href="/?tag=bigquery">bigquery</a></li>
+<li><a href="/?tag=performance">performance</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/bigquery-partitioning-and-clustering">BigQuery partitioning and clustering</a></h2>
+<p class="meta"><span class="status stable"><span aria-hidden="true">◆</span> stable</span> <span aria-hidden="true">·</span> <a href="/?owner=maya">@maya</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-10-08">2026-10-08</time></p>
+<p>Choosing partition columns and cluster keys for large BigQuery tables, including ingestion-time partitioning and the limits on partition counts.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=bigquery">bigquery</a></li>
+<li><a href="/?tag=performance">performance</a></li>
+<li><a href="/?tag=modeling">modeling</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/bigquery-slot-reservations">BigQuery slot reservations</a></h2>
+<p class="meta"><span class="status stable"><span aria-hidden="true">◆</span> stable</span> <span aria-hidden="true">·</span> <a href="/?owner=maya">@maya</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-10-30">2026-10-30</time></p>
+<p>When to buy BigQuery slots, how autoscaling baselines work, and how to split capacity between scheduled pipelines and interactive users.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=gcp">gcp</a></li>
+<li><a href="/?tag=bigquery">bigquery</a></li>
+<li><a href="/?tag=cost">cost</a></li>
+<li><a href="/?tag=capacity">capacity</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/change-data-capture-options">Change data capture options</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=omar">@omar</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-15">2026-11-15</time></p>
+<p>Options for streaming changes out of Postgres into the warehouse: log-based connectors, managed services and polling, with cost and failure modes.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=cdc">cdc</a></li>
+<li><a href="/?tag=streaming">streaming</a></li>
+<li><a href="/?tag=postgres">postgres</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/customer-churn-drivers">Customer churn drivers</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=sofia">@sofia</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-14">2026-11-14</time></p>
+<p>What predicts customers leaving: onboarding gaps, support load, seat usage and contract timing, from interviews and product data.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=customers">customers</a></li>
+<li><a href="/?tag=churn">churn</a></li>
+<li><a href="/?tag=analytics">analytics</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/dbt-incremental-models">dbt incremental models</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=priya">@priya</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-12">2026-11-12</time> <span aria-hidden="true">·</span> <a class="waiting" href="/topics/dbt-incremental-models#teammates">1 open question</a></p>
+<p>Incremental strategies in dbt (append, merge, insert overwrite, microbatch), late-arriving data, and how to keep full refreshes rare.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=dbt">dbt</a></li>
+<li><a href="/?tag=modeling">modeling</a></li>
+<li><a href="/?tag=performance">performance</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/dbt-semantic-layer">dbt semantic layer</a></h2>
+<p class="meta"><span class="status draft"><span aria-hidden="true">○</span> draft</span> <span aria-hidden="true">·</span> <a href="/?owner=priya">@priya</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-03">2026-11-03</time></p>
+<p>Early notes on defining metrics once in dbt and serving them to BI tools, compared with metrics defined inside each dashboard.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=dbt">dbt</a></li>
+<li><a href="/?tag=metrics">metrics</a></li>
+<li><a href="/?tag=bi">bi</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/duckdb-for-local-analytics">DuckDB for local analytics</a></h2>
+<p class="meta"><span class="status stable"><span aria-hidden="true">◆</span> stable</span> <span aria-hidden="true">·</span> <a href="/?owner=lin">@lin</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-10-17">2026-10-17</time></p>
+<p>Using DuckDB on a laptop instead of the warehouse for exploration and tests: limits, memory behaviour and reading from object storage.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=duckdb">duckdb</a></li>
+<li><a href="/?tag=analytics">analytics</a></li>
+<li><a href="/?tag=tooling">tooling</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/embedding-model-selection">Embedding model selection</a></h2>
+<p class="meta"><span class="status stale"><span aria-hidden="true">◐</span> stale</span> <span aria-hidden="true">·</span> <a href="/?owner=priya">@priya</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-08-01">2026-08-01</time></p>
+<p>Choosing an embedding model for search and clustering: dimension, multilingual quality, hosting and re-embedding cost.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=ai">ai</a></li>
+<li><a href="/?tag=embeddings">embeddings</a></li>
+<li><a href="/?tag=search">search</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/feature-flag-platforms">Feature flag platforms</a></h2>
+<p class="meta"><span class="status stable"><span aria-hidden="true">◆</span> stable</span> <span aria-hidden="true">·</span> <a href="/?owner=maya">@maya</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-05">2026-11-05</time></p>
+<p>Comparing hosted and open source feature flag platforms on targeting, audit trail, SDK overhead and cost per seat.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=feature-flags">feature-flags</a></li>
+<li><a href="/?tag=release">release</a></li>
+<li><a href="/?tag=vendors">vendors</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/gdpr-data-retention">GDPR data retention</a></h2>
+<p class="meta"><span class="status stable"><span aria-hidden="true">◆</span> stable</span> <span aria-hidden="true">·</span> <a href="/?owner=sofia">@sofia</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-10-31">2026-10-31</time></p>
+<p>How long we may keep personal data under GDPR, deletion in backups and the warehouse, and documenting a retention schedule.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=compliance">compliance</a></li>
+<li><a href="/?tag=privacy">privacy</a></li>
+<li><a href="/?tag=gdpr">gdpr</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/github-actions-caching">GitHub Actions caching</a></h2>
+<p class="meta"><span class="status stable"><span aria-hidden="true">◆</span> stable</span> <span aria-hidden="true">·</span> <a href="/?owner=lin">@lin</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-10-28">2026-10-28</time></p>
+<p>What to cache in GitHub Actions, how keys and restore keys resolve, and when caching makes builds slower.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=ci">ci</a></li>
+<li><a href="/?tag=github-actions">github-actions</a></li>
+<li><a href="/?tag=performance">performance</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/github-actions-self-hosted-runners">GitHub Actions self-hosted runners</a></h2>
+<p class="meta"><span class="status stale"><span aria-hidden="true">◐</span> stale</span> <span aria-hidden="true">·</span> <a href="/?owner=lin">@lin</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-07-02">2026-07-02</time></p>
+<p>Running our own GitHub Actions runners: ephemeral machines, isolation for public forks, and total cost against hosted runners.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=ci">ci</a></li>
+<li><a href="/?tag=github-actions">github-actions</a></li>
+<li><a href="/?tag=infrastructure">infrastructure</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/iceberg-table-format">Iceberg table format</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=lin">@lin</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-08">2026-11-08</time></p>
+<p>Evaluating Apache Iceberg for the data lake: snapshots, schema evolution, catalog choice, compaction and engine support.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=lakehouse">lakehouse</a></li>
+<li><a href="/?tag=iceberg">iceberg</a></li>
+<li><a href="/?tag=storage">storage</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/kafka-consumer-lag">Kafka consumer lag</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=omar">@omar</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-20">2026-11-20</time> <span aria-hidden="true">·</span> <a class="waiting" href="/topics/kafka-consumer-lag#teammates">1 open question</a></p>
+<p>Why our Kafka consumers fall behind, which lag metrics to alert on, and how rebalancing and batch size settings change throughput.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=kafka">kafka</a></li>
+<li><a href="/?tag=streaming">streaming</a></li>
+<li><a href="/?tag=reliability">reliability</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/kubernetes-autoscaling">Kubernetes autoscaling</a></h2>
+<p class="meta"><span class="status stable"><span aria-hidden="true">◆</span> stable</span> <span aria-hidden="true">·</span> <a href="/?owner=tomas">@tomas</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-10-25">2026-10-25</time></p>
+<p>Combining horizontal pod autoscaling with node provisioning, choosing metrics, and preventing thrash during deploys.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=kubernetes">kubernetes</a></li>
+<li><a href="/?tag=scaling">scaling</a></li>
+<li><a href="/?tag=reliability">reliability</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/kubernetes-cost-visibility">Kubernetes cost visibility</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=tomas">@tomas</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-19">2026-11-19</time></p>
+<p>Attributing cluster cost to teams: label conventions, shared cost allocation, idle capacity and which tools gave believable numbers.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=kubernetes">kubernetes</a></li>
+<li><a href="/?tag=cost">cost</a></li>
+<li><a href="/?tag=finops">finops</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/llm-evaluation-methods">LLM evaluation methods</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=priya">@priya</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-17">2026-11-17</time></p>
+<p>Evaluating LLM features: golden sets, model-graded rubrics, pairwise comparison, and keeping evaluation cheap enough to run on every change.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=ai">ai</a></li>
+<li><a href="/?tag=llm">llm</a></li>
+<li><a href="/?tag=evaluation">evaluation</a></li>
+<li><a href="/?tag=quality">quality</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/llm-prompt-caching">LLM prompt caching</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=priya">@priya</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-22">2026-11-22</time></p>
+<p>Reducing LLM cost and latency with prompt caching: what can be cached, how to order prompts, and how to measure the hit rate.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=ai">ai</a></li>
+<li><a href="/?tag=llm">llm</a></li>
+<li><a href="/?tag=cost">cost</a></li>
+<li><a href="/?tag=caching">caching</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/onboarding-email-experiments">Onboarding email experiments</a></h2>
+<p class="meta"><span class="status archived"><span aria-hidden="true">◌</span> archived</span> <span aria-hidden="true">·</span> <a href="/?owner=sofia">@sofia</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-03-09">2026-03-09</time></p>
+<p>Results of five onboarding email tests run in early 2026. Archived because onboarding moved into the product.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=marketing">marketing</a></li>
+<li><a href="/?tag=onboarding">onboarding</a></li>
+<li><a href="/?tag=experiments">experiments</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/parquet-file-sizing">Parquet file sizing</a></h2>
+<p class="meta"><span class="status stale"><span aria-hidden="true">◐</span> stale</span> <span aria-hidden="true">·</span> <a href="/?owner=lin">@lin</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-05-28">2026-05-28</time></p>
+<p>What Parquet file and row group sizes work best for scans and for selective reads, and how compression codecs compare.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=storage">storage</a></li>
+<li><a href="/?tag=parquet">parquet</a></li>
+<li><a href="/?tag=performance">performance</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/passkey-authentication">Passkey authentication</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=omar">@omar</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-21">2026-11-21</time> <span aria-hidden="true">·</span> <a class="waiting" href="/topics/passkey-authentication#teammates">2 open questions</a></p>
+<p>Adding passkeys to sign-in: platform support, account recovery, cross-device flows and how to phase out passwords.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=security">security</a></li>
+<li><a href="/?tag=authentication">authentication</a></li>
+<li><a href="/?tag=passkeys">passkeys</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/postgres-index-tuning">Postgres index tuning</a></h2>
+<p class="meta"><span class="status stable"><span aria-hidden="true">◆</span> stable</span> <span aria-hidden="true">·</span> <a href="/?owner=omar">@omar</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-01">2026-11-01</time></p>
+<p>Choosing between B-tree, GIN, BRIN and partial indexes in Postgres, spotting unused indexes, and the write cost of each.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=postgres">postgres</a></li>
+<li><a href="/?tag=performance">performance</a></li>
+<li><a href="/?tag=database">database</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/postgres-logical-replication">Postgres logical replication</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=omar">@omar</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-16">2026-11-16</time> <span aria-hidden="true">·</span> <a class="waiting" href="/topics/postgres-logical-replication#teammates">1 open question</a></p>
+<p>Using logical replication for upgrades and for feeding downstream systems: slots, publications, DDL gaps and monitoring.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=postgres">postgres</a></li>
+<li><a href="/?tag=replication">replication</a></li>
+<li><a href="/?tag=database">database</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/pricing-page-benchmarks">Pricing page benchmarks</a></h2>
+<p class="meta"><span class="status stable"><span aria-hidden="true">◆</span> stable</span> <span aria-hidden="true">·</span> <a href="/?owner=sofia">@sofia</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-10-19">2026-10-19</time></p>
+<p>How comparable companies lay out pricing pages: number of plans, anchoring, annual discounts and where they put enterprise contact forms.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=pricing">pricing</a></li>
+<li><a href="/?tag=marketing">marketing</a></li>
+<li><a href="/?tag=benchmarks">benchmarks</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/rag-chunking-strategies">RAG chunking strategies</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=priya">@priya</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-11">2026-11-11</time> <span aria-hidden="true">·</span> <a class="waiting" href="/topics/rag-chunking-strategies#teammates">1 open question</a></p>
+<p>How to split documents for retrieval-augmented generation: fixed size, structural and semantic chunking, overlap, and adding context to chunks.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=ai">ai</a></li>
+<li><a href="/?tag=rag">rag</a></li>
+<li><a href="/?tag=search">search</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/redis-caching-patterns">Redis caching patterns</a></h2>
+<p class="meta"><span class="status stale"><span aria-hidden="true">◐</span> stale</span> <span aria-hidden="true">·</span> <a href="/?owner=omar">@omar</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-04-30">2026-04-30</time></p>
+<p>Cache-aside versus write-through in Redis, stampede protection, eviction policies and sensible expiry times.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=redis">redis</a></li>
+<li><a href="/?tag=caching">caching</a></li>
+<li><a href="/?tag=performance">performance</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/snowflake-warehouse-sizing">Snowflake warehouse sizing</a></h2>
+<p class="meta"><span class="status stale"><span aria-hidden="true">◐</span> stale</span> <span aria-hidden="true">·</span> <a href="/?owner=tomas">@tomas</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-06-15">2026-06-15</time> <span aria-hidden="true">·</span> <a class="waiting" href="/topics/snowflake-warehouse-sizing#teammates">1 open question</a></p>
+<p>Picking Snowflake warehouse sizes and auto-suspend settings for dbt, BI and ad hoc work, with measurements from the trial account.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=snowflake">snowflake</a></li>
+<li><a href="/?tag=cost">cost</a></li>
+<li><a href="/?tag=capacity">capacity</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/soc2-evidence-collection">SOC 2 evidence collection</a></h2>
+<p class="meta"><span class="status draft"><span aria-hidden="true">○</span> draft</span> <span aria-hidden="true">·</span> <a href="/?owner=sofia">@sofia</a> <span aria-hidden="true">·</span> never reviewed</p>
+<p>First notes on collecting SOC 2 evidence continuously instead of in a yearly scramble, and which controls can be automated.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=compliance">compliance</a></li>
+<li><a href="/?tag=security">security</a></li>
+<li><a href="/?tag=audit">audit</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/terraform-state-management">Terraform state management</a></h2>
+<p class="meta"><span class="status stable"><span aria-hidden="true">◆</span> stable</span> <span aria-hidden="true">·</span> <a href="/?owner=tomas">@tomas</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-10-12">2026-10-12</time></p>
+<p>Structuring Terraform state for several teams: remote backends, locking, splitting stacks, and recovering from drift.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=terraform">terraform</a></li>
+<li><a href="/?tag=infrastructure">infrastructure</a></li>
+</ul>
+</li>
+<li class="card">
+<h2><a href="/topics/usage-based-billing-models">Usage-based billing models</a></h2>
+<p class="meta"><span class="status active"><span aria-hidden="true">●</span> active</span> <span aria-hidden="true">·</span> <a href="/?owner=sofia">@sofia</a> <span aria-hidden="true">·</span> reviewed <time datetime="2026-11-13">2026-11-13</time> <span aria-hidden="true">·</span> <a class="waiting" href="/topics/usage-based-billing-models#teammates">1 open question</a></p>
+<p>Designing usage-based billing: choosing a value metric, credits versus pay-as-you-go, overage handling and what finance needs for revenue recognition.</p>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=pricing">pricing</a></li>
+<li><a href="/?tag=billing">billing</a></li>
+<li><a href="/?tag=finance">finance</a></li>
+</ul>
+</li>
+</ul>
+</main>
+</div>
+</body>
+</html>

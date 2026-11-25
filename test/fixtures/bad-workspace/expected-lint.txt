@@ -1,0 +1,74 @@
+questions/Q-0007.md
+     1  error    question must be in questions/<topic-slug>/ to belong to a topic. (orphaned-question)
+
+questions/ghost-topic/Q-0006.md
+     1  error    there is no topic "ghost-topic" for this question. (orphaned-question)
+
+questions/good-topic/Q-0002.md
+     2  error    id is "Q-0009" but the file is named "Q-0002.md". (filename-mismatch)
+
+questions/good-topic/Q-0003.md
+     3  error    topic is "stale-topic" but the file is in questions/good-topic/. (filename-mismatch)
+
+questions/good-topic/Q-0004.md
+     8  error    answered_in is required when status is "answered". (missing-frontmatter)
+
+questions/good-topic/Q-0005.md
+     4  error    asked_by @zoe is not a member in lore.config.yaml. (unknown-member)
+
+questions/good-topic/Q-0008.md
+     1  error    asked_at is required. (missing-frontmatter)
+     1  error    status is required. (missing-frontmatter)
+
+topics/broken-yaml.md
+     1  error    Missing closing "quote at line 3, column 12. (invalid-frontmatter)
+
+topics/dead-link.md
+    12  error    related topic "no-such-topic" does not exist. (dead-related-link)
+
+topics/invalid-fields.md
+     2  error    id must be "tp_" followed by a ULID. (invalid-frontmatter)
+     4  error    slug is "Invalid Fields" but the file is named "invalid-fields.md". (filename-mismatch)
+     4  error    slug must be lowercase kebab-case, for example "my-topic". (invalid-frontmatter)
+     5  error    owner must be a member handle: lowercase letters, digits, "-" or "_". (invalid-frontmatter)
+     6  error    status must be one of: draft, active, stable, stale, archived. (invalid-frontmatter)
+     7  error    updated must be a date like 2026-11-25. (invalid-frontmatter)
+     9  error    tags must be a list. (invalid-frontmatter)
+
+topics/leaky.md
+    33  error    looks like it contains a secret (AWS access key). Remove it, and revoke it if it was shared. (secret)
+
+topics/missing-fields.md
+     1  error    owner is required. (missing-frontmatter)
+     1  error    updated is required. (missing-frontmatter)
+     6  error    summary is required. (missing-frontmatter)
+
+topics/no-frontmatter.md
+     1  error    frontmatter is missing. (missing-frontmatter)
+
+topics/stale-topic.md
+    10  warning  topic is stale: last reviewed 2026-09-25, 61 days ago. @maya should re-verify or archive it. (stale-topic)
+
+topics/the-copy.md
+     2  error    id tp_01KTEST0000000000000000001 is also used by topics/good-topic.md. (duplicate-id)
+
+topics/unknown-owner.md
+     5  error    owner @zoe is not a member in lore.config.yaml. (unknown-member)
+
+topics/weak-findings.md
+    21  warning  text under Findings is not a finding and cites nothing: make it a bullet with a confidence tag and a source. (unsourced-finding)
+    23  error    finding has no source: add a footnote like [^s1], or tag it (unsourced). (unsourced-finding)
+    24  error    finding has no confidence tag: add (high), (medium), (low) or (unverified). (missing-confidence)
+    25  warning  finding is tagged (unsourced). (unsourced-finding)
+    26  error    finding cites [^s9], which is not listed under Sources. (undefined-source)
+    27  error    finding has no source: add a footnote like [^s1], or tag it (unsourced). (unsourced-finding)
+    32  error    finding has no confidence tag: add (high), (medium), (low) or (unverified). (missing-confidence)
+    32  error    finding has no source: add a footnote like [^s1], or tag it (unsourced). (unsourced-finding)
+    34  error    finding has no source: add a footnote like [^s1], or tag it (unsourced). (unsourced-finding)
+    38  error    finding has no confidence tag: add (high), (medium), (low) or (unverified). (missing-confidence)
+    38  error    finding has no source: add a footnote like [^s1], or tag it (unsourced). (unsourced-finding)
+
+topics/wrong-name.md
+     4  error    slug is "another-name" but the file is named "wrong-name.md". (filename-mismatch)
+
+✗ 34 errors and 3 warnings in 12 topics and 8 questions.

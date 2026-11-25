@@ -1,0 +1,66 @@
+# Tells people in Slack what is new for them, and posts a digest every Monday.
+#
+# Copy this file to .github/workflows/lore-notify.yml in the repository that holds
+# your Lore workspace. docs/notifications.md says how to set it up.
+
+name: Lore notifications
+
+on:
+  schedule:
+    # Times are in UTC.
+    - cron: '0 8 * * 1-5' # on weekdays: what is new
+    - cron: '30 8 * * 1' # on Mondays: the digest
+  workflow_dispatch: # lets you run it from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lore-notify
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    env:
+      LORE_SLACK_WEBHOOK: ${{ secrets.LORE_SLACK_WEBHOOK }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Your copy of Lore. It is not on npm; the name "lore-cli" there is someone else's.
+      # If the copy is private, add `token: ${{ secrets.SOME_NAME }}` with a token that may read it.
+      - uses: actions/checkout@v4
+        with:
+          repository: YOUR-ORG/lore
+          path: .lore-program
+
+      - name: Install Lore
+        run: |
+          npm ci --prefix .lore-program
+          npm install --global ./.lore-program
+
+      - name: Remember what people were told
+        uses: actions/cache/restore@v4
+        with:
+          path: .lore/notified.json
+          key: lore-notified-${{ github.run_id }}
+          restore-keys: lore-notified-
+
+      - name: Tell people what is new for them
+        if: github.event.schedule != '30 8 * * 1'
+        run: lore notify
+
+      - name: Post the digest
+        if: github.event.schedule == '30 8 * * 1'
+        run: lore digest --send
+
+      - name: Remember it for the next time
+        # Also when something went wrong: some messages may have arrived.
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .lore/notified.json
+          key: lore-notified-${{ github.run_id }}

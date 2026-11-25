@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>BigQuery cost optimization · acme-research</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar">
+<a class="brand" href="/">acme-research</a>
+<button type="button" class="menu" popovertarget="sidebar">Menu</button>
+</header>
+<div class="frame">
+<div id="sidebar" class="sidebar" popover>
+<a class="brand" href="/">acme-research</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/" aria-current="true">Topics</a></li>
+<li><a href="/questions">Questions</a></li>
+<li><a href="/team">Team</a></li>
+</ul>
+</nav>
+<form class="find" action="/" role="search">
+<label for="find">Search topics</label>
+<input type="search" id="find" name="q" maxlength="1000">
+<button type="submit">Search</button>
+</form>
+<nav class="sections" aria-label="On this page">
+<p aria-hidden="true">On this page</p>
+<ul>
+<li><a href="#tl-dr">TL;DR</a></li>
+<li><a href="#findings">Findings</a></li>
+<li><a href="#open-questions">Open Questions</a></li>
+<li><a href="#decisions">Decisions</a></li>
+<li><a href="#sources">Sources</a></li>
+<li><a href="#changelog">Changelog</a></li>
+<li><a href="#teammates">Open questions from teammates</a></li>
+</ul>
+</nav>
+</div>
+<main id="content" tabindex="-1">
+<article>
+<h1>BigQuery cost optimization</h1>
+<p class="lede">How to cut BigQuery spend: partition pruning, clustering, avoiding SELECT *, and when on-demand pricing stops making sense compared with reserved slots.</p>
+<dl class="facts">
+<div><dt>Status</dt><dd><span class="status active"><span aria-hidden="true">●</span> active</span></dd></div>
+<div><dt>Owner</dt><dd><a href="/?owner=maya">@maya</a></dd></div>
+<div><dt>Reviewed</dt><dd><time datetime="2026-11-18">2026-11-18</time></dd></div>
+<div><dt>Updated</dt><dd><time datetime="2026-11-18">2026-11-18</time></dd></div>
+<div><dt>Questions</dt><dd><a class="waiting" href="#teammates">2 open</a></dd></div>
+<div><dt>History</dt><dd><a href="/topics/bigquery-cost-optimization/history">Changes</a></dd></div>
+</dl>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=gcp">gcp</a></li>
+<li><a href="/?tag=bigquery">bigquery</a></li>
+<li><a href="/?tag=cost">cost</a></li>
+</ul>
+<div class="prose">
+<h2 id="tl-dr">TL;DR</h2>
+<ul>
+<li>Require a partition filter on every table larger than 100 GB.</li>
+<li>Cluster on the columns people filter by after the partition column.</li>
+<li>On-demand is fine below roughly 400 TiB scanned per month; above that, price out reservations.</li>
+</ul>
+<h2 id="findings">Findings</h2>
+<ul>
+<li><strong>2026-06-04</strong> <span class="confidence high">high</span> On-demand queries are billed by bytes scanned, so pruning partitions reduces cost directly. <sup><a href="#source-s1" aria-label="Source s1">s1</a></sup></li>
+<li><strong>2026-07-11</strong> <span class="confidence high">high</span> Enabling <code>require_partition_filter</code> on our five largest tables cut scanned bytes by 38% in two weeks. <sup><a href="#source-s2" aria-label="Source s2">s2</a></sup></li>
+<li><strong>2026-09-20</strong> <span class="confidence medium">medium</span> Clustering pays off most on high-cardinality columns used in filters, less so on join keys. <sup><a href="#source-s1" aria-label="Source s1">s1</a></sup><sup><a href="#source-s3" aria-label="Source s3">s3</a></sup></li>
+<li><strong>2026-11-18</strong> <span class="confidence low">low</span> BI Engine looked promising for dashboards but we only tested one workload. <sup><a href="#source-s3" aria-label="Source s3">s3</a></sup></li>
+</ul>
+<h2 id="open-questions">Open Questions</h2>
+<ul>
+<li><span class="task" role="img" aria-label="Open">☐</span> Does this still hold under editions pricing? (asked by @priya, Q-0001)</li>
+</ul>
+<h2 id="decisions">Decisions</h2>
+<ul>
+<li>2026-07-15 — All tables over 100 GB must set <code>require_partition_filter</code>. Rationale: 38% saving at no cost.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<div class="source" id="source-s1"><span class="source-label">s1</span> <span>BigQuery pricing overview — <a href="https://example.com/bigquery/pricing" rel="noopener noreferrer">https://example.com/bigquery/pricing</a> — retrieved 2026-06-04</span></div>
+<div class="source" id="source-s2"><span class="source-label">s2</span> <span>Internal billing export, June–July 2026 — <a href="https://example.com/internal/billing-export" rel="noopener noreferrer">https://example.com/internal/billing-export</a> — retrieved 2026-07-11</span></div>
+<div class="source" id="source-s3"><span class="source-label">s3</span> <span>Clustered tables guide — <a href="https://example.com/bigquery/clustering" rel="noopener noreferrer">https://example.com/bigquery/clustering</a> — retrieved 2026-09-20</span></div>
+<h2 id="changelog">Changelog</h2>
+<ul>
+<li>2026-11-18 — @maya added a finding (low): BI Engine looked promising for dashboards</li>
+<li>2026-09-20 — @maya added a finding (medium): Clustering pays off most on high-cardinality columns</li>
+<li>2026-06-02 — @maya created the topic</li>
+</ul>
+</div>
+<section class="panel" aria-labelledby="teammates">
+<h2 id="teammates">Open questions from teammates</h2>
+<ul class="questions">
+<li class="question" id="Q-0002">
+<p class="meta"><strong>Q-0002</strong> <span aria-hidden="true">·</span> @sofia <span aria-hidden="true">·</span> <time datetime="2026-11-20">2026-11-20</time> <span aria-hidden="true">·</span> <span>waiting 5 days</span> <span aria-hidden="true">·</span> <span class="priority high">high priority</span></p>
+<div class="prose">
+<p>Which five tables did you apply the partition filter to? Finance wants to repeat this.</p>
+</div>
+</li>
+<li class="question" id="Q-0001">
+<p class="meta"><strong>Q-0001</strong> <span aria-hidden="true">·</span> @priya <span aria-hidden="true">·</span> <time datetime="2026-11-19">2026-11-19</time> <span aria-hidden="true">·</span> <span>waiting 6 days</span></p>
+<div class="prose">
+<p>Does this still hold if we move to editions pricing instead of on-demand?</p>
+<p>Context: we are evaluating a switch next quarter.</p>
+</div>
+</li>
+</ul>
+<p class="hint">Is something missing? Ask your AI to leave a question, or run <code>lore ask bigquery-cost-optimization "Your question"</code>.</p>
+</section>
+<section aria-labelledby="related">
+<h2 id="related">Related topics</h2>
+<ul class="plain">
+<li><a href="/topics/bigquery-slot-reservations">BigQuery slot reservations</a> <span class="status stable"><span aria-hidden="true">◆</span> stable</span></li>
+<li><a href="/topics/bigquery-partitioning-and-clustering">BigQuery partitioning and clustering</a> <span class="status stable"><span aria-hidden="true">◆</span> stable</span></li>
+</ul>
+</section>
+</article>
+</main>
+</div>
+</body>
+</html>

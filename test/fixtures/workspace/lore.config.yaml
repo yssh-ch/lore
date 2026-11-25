@@ -1,0 +1,34 @@
+workspace: acme-research
+members:
+  - handle: maya
+    name: Maya Okafor
+    email: maya@example.com
+  - handle: priya
+    name: Priya Nair
+    email: priya@example.com
+  - handle: tomas
+    name: Tomas Lindqvist
+    email: tomas@example.com
+  - handle: omar
+    name: Omar Haddad
+    email: omar@example.com
+  - handle: lin
+    name: Lin Wei
+    email: lin@example.com
+  - handle: sofia
+    name: Sofia Marques
+    email: sofia@example.com
+stale_after_days: 60
+question_sla_days: 7
+check:
+  strong_match_threshold: 0.65
+  max_results: 5
+lint:
+  require_sources: true
+  require_confidence: true
+sync:
+  remote: origin
+  branch: main
+  auto_push: true
+notifications:
+  slack_webhook: null

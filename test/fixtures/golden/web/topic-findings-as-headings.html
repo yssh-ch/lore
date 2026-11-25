@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Airflow vs Dagster · acme-research</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar">
+<a class="brand" href="/">acme-research</a>
+<button type="button" class="menu" popovertarget="sidebar">Menu</button>
+</header>
+<div class="frame">
+<div id="sidebar" class="sidebar" popover>
+<a class="brand" href="/">acme-research</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/" aria-current="true">Topics</a></li>
+<li><a href="/questions">Questions</a></li>
+<li><a href="/team">Team</a></li>
+</ul>
+</nav>
+<form class="find" action="/" role="search">
+<label for="find">Search topics</label>
+<input type="search" id="find" name="q" maxlength="1000">
+<button type="submit">Search</button>
+</form>
+<nav class="sections" aria-label="On this page">
+<p aria-hidden="true">On this page</p>
+<ul>
+<li><a href="#tl-dr">TL;DR</a></li>
+<li><a href="#findings">Findings</a></li>
+<li><a href="#open-questions">Open Questions</a></li>
+<li><a href="#decisions">Decisions</a></li>
+<li><a href="#sources">Sources</a></li>
+<li><a href="#changelog">Changelog</a></li>
+<li><a href="#teammates">Open questions from teammates</a></li>
+</ul>
+</nav>
+</div>
+<main id="content" tabindex="-1">
+<article>
+<h1>Airflow vs Dagster</h1>
+<p class="lede">Comparison of Airflow and Dagster for scheduling our pipelines: developer experience, asset lineage, backfills and what migration would cost.</p>
+<dl class="facts">
+<div><dt>Status</dt><dd><span class="status stable"><span aria-hidden="true">◆</span> stable</span></dd></div>
+<div><dt>Owner</dt><dd><a href="/?owner=tomas">@tomas</a></dd></div>
+<div><dt>Reviewed</dt><dd><time datetime="2026-10-21">2026-10-21</time></dd></div>
+<div><dt>Updated</dt><dd><time datetime="2026-10-21">2026-10-21</time></dd></div>
+<div><dt>Questions</dt><dd>none open</dd></div>
+<div><dt>History</dt><dd><a href="/topics/airflow-vs-dagster/history">Changes</a></dd></div>
+</dl>
+<ul class="tags" aria-label="Tags">
+<li><a href="/?tag=orchestration">orchestration</a></li>
+<li><a href="/?tag=pipelines">pipelines</a></li>
+</ul>
+<div class="prose">
+<h2 id="tl-dr">TL;DR</h2>
+<ul>
+<li>Stay on Airflow for existing DAGs; new asset-style pipelines go to Dagster.</li>
+<li>Backfills are the biggest practical difference.</li>
+<li>Migration of all 64 DAGs was estimated at nine engineer weeks.</li>
+</ul>
+<h2 id="findings">Findings</h2>
+<h3 id="asset-lineage-is-built-in-to-dagster-and-an-add-on-in-airflow-high-s1">Asset lineage is built in to Dagster and an add-on in Airflow <span class="confidence high">high</span> <sup><a href="#source-s1" aria-label="Source s1">s1</a></sup></h3>
+<p>2026-03-20. Asset lineage is built in to Dagster and an add-on in Airflow.</p>
+<h3 id="local-development-was-faster-to-set-up-with-dagster-for-all-three-people-who">Local development was faster to set up with Dagster for all three people who tried <span class="confidence medium">medium</span> <sup><a href="#source-s2" aria-label="Source s2">s2</a></sup></h3>
+<p>2026-05-07. Local development was faster to set up with Dagster for all three people who tried.</p>
+<h3 id="migration-estimate-nine-engineer-weeks-for-64-dags-medium-s2">Migration estimate: nine engineer weeks for 64 DAGs <span class="confidence medium">medium</span> <sup><a href="#source-s2" aria-label="Source s2">s2</a></sup></h3>
+<p>2026-10-21. Migration estimate: nine engineer weeks for 64 DAGs, mostly sensors.</p>
+<h2 id="open-questions">Open Questions</h2>
+<p class="empty">Nothing here yet.</p>
+<h2 id="decisions">Decisions</h2>
+<ul>
+<li>2026-10-21 — Do not migrate existing DAGs this year. Rationale: cost outweighs benefit.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<div class="source" id="source-s1"><span class="source-label">s1</span> <span>Orchestrator feature comparison — <a href="https://example.com/orchestration/compare" rel="noopener noreferrer">https://example.com/orchestration/compare</a> — retrieved 2026-03-20</span></div>
+<div class="source" id="source-s2"><span class="source-label">s2</span> <span>Team trial write-up — <a href="https://example.com/internal/orchestrator-trial" rel="noopener noreferrer">https://example.com/internal/orchestrator-trial</a> — retrieved 2026-05-07</span></div>
+<h2 id="changelog">Changelog</h2>
+<ul>
+<li>2026-10-21 — @tomas recorded the decision</li>
+<li>2026-03-18 — @tomas created the topic</li>
+</ul>
+</div>
+<section class="panel" aria-labelledby="teammates">
+<h2 id="teammates">Open questions from teammates</h2>
+<p class="empty">No open questions.</p>
+<p class="hint">Is something missing? Ask your AI to leave a question, or run <code>lore ask airflow-vs-dagster "Your question"</code>.</p>
+</section>
+</article>
+</main>
+</div>
+</body>
+</html>

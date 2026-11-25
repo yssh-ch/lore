@@ -1,0 +1,68 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the words > for a digest 1`] = `
+"*acme-research: Lore digest, 2026-W48*, 2026-10-28 to 2026-11-25
+
+*New topics*
+• dbt semantic layer (topics/dbt-semantic-layer.md) by Priya Nair: Early notes on defining metrics once in dbt and serving them to BI tools, compared with metrics defined inside each dashboard.
+• SOC 2 evidence collection (topics/soc2-evidence-collection.md) by Sofia Marques: First notes on collecting SOC 2 evidence continuously instead of in a yearly scramble, and which controls can be automated.
+
+*Updated topics*
+• AI coding assistant rollout (topics/ai-coding-assistant-rollout.md) by Maya Okafor, 1 change
+• BigQuery cost optimization (topics/bigquery-cost-optimization.md) by Maya Okafor, 1 change
+• BigQuery materialized views (topics/bigquery-materialized-views.md) by Priya Nair, 1 change
+• BigQuery slot reservations (topics/bigquery-slot-reservations.md) by Maya Okafor, 1 change
+• Change data capture options (topics/change-data-capture-options.md) by Omar Haddad, 1 change
+• Customer churn drivers (topics/customer-churn-drivers.md) by Sofia Marques, 1 change
+• dbt incremental models (topics/dbt-incremental-models.md) by Priya Nair, 1 change
+• Feature flag platforms (topics/feature-flag-platforms.md) by Maya Okafor, 1 change
+• GDPR data retention (topics/gdpr-data-retention.md) by Sofia Marques, 1 change
+• GitHub Actions caching (topics/github-actions-caching.md) by Lin Wei, 1 change
+…and 10 more
+
+*Unanswered questions*
+• Q-0002 on BigQuery cost optimization (topics/bigquery-cost-optimization.md): "Which five tables did you apply the partition filter to? Finance wants to repeat this."
+• Q-0006 on Kafka consumer lag (topics/kafka-consumer-lag.md): "Should we re-key the orders topic, or add partitions first?"
+• Q-0011 on Passkey authentication (topics/passkey-authentication.md): "What does support do when someone loses every device?"
+• Q-0009 on Snowflake warehouse sizing (topics/snowflake-warehouse-sizing.md), waiting 48 days: "Have warehouse prices or sizes changed since June?"
+• Q-0004 on dbt incremental models (topics/dbt-incremental-models.md), waiting 19 days: "How do we test incremental logic without a full copy of production?"
+• Q-0013 on RAG chunking strategies (topics/rag-chunking-strategies.md), waiting 12 days: "Do tables need their own strategy? Our price lists are mostly tables."
+• Q-0008 on Postgres logical replication (topics/postgres-logical-replication.md): "Can we replicate only a subset of columns to the reporting database?"
+• Q-0001 on BigQuery cost optimization (topics/bigquery-cost-optimization.md): "Does this still hold if we move to editions pricing instead of on-demand? Context: we are evaluating a switch next quarter."
+• Q-0012 on Passkey authentication (topics/passkey-authentication.md): "Do passkeys work in our desktop app's embedded browser?"
+• Q-0014 on AI coding assistant rollout (topics/ai-coding-assistant-rollout.md): "How are other companies handling licence questions?"
+…and 1 more"
+`;
+
+exports[`the words > for one person 1`] = `
+"*Priya Nair* (acme-research)
+• Waiting 19 days: Q-0004 on dbt incremental models (topics/dbt-incremental-models.md) from Lin Wei: "How do we test incremental logic without a full copy of production?"
+• Waiting 12 days: Q-0013 on RAG chunking strategies (topics/rag-chunking-strategies.md) from Sofia Marques: "Do tables need their own strategy? Our price lists are mostly tables."
+• Answered: your question Q-0005 on Airflow vs Dagster (topics/airflow-vs-dagster.md), in "Decisions"
+• Stale: Embedding model selection (topics/embedding-model-selection.md), last reviewed 2026-08-01. If it still holds: \`lore review embedding-model-selection\`"
+`;
+
+exports[`what people are told > questions on their topics, late ones first; answers; stale topics 1`] = `
+[
+  "overdue_question Q-0009 @tomas",
+  "overdue_question Q-0004 @priya",
+  "overdue_question Q-0013 @priya",
+  "overdue_question Q-0016 @sofia",
+  "new_question Q-0002 @maya",
+  "new_question Q-0006 @omar",
+  "new_question Q-0008 @omar",
+  "new_question Q-0001 @maya",
+  "new_question Q-0012 @omar",
+  "new_question Q-0014 @maya",
+  "answered_question Q-0007 @maya",
+  "answered_question Q-0003 @tomas",
+  "answered_question Q-0015 @omar",
+  "answered_question Q-0010 @lin",
+  "answered_question Q-0005 @priya",
+  "stale_topic embedding-model-selection @priya",
+  "stale_topic github-actions-self-hosted-runners @lin",
+  "stale_topic parquet-file-sizing @lin",
+  "stale_topic redis-caching-patterns @omar",
+  "stale_topic snowflake-warehouse-sizing @tomas",
+]
+`;
