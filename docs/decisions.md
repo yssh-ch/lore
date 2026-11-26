@@ -534,6 +534,14 @@ product name **Lore**; questions **visible to the whole team**;
   `npm run demo:m8 -- --slack`.
 - **Email** is the second channel of Section 13 and not part of M8. It is not built.
 
+## Publishing
+
+- **Before the repository was made public**, on 2026-11-26, one surname was taken out of
+  the sample members list in `PRODUCT_SPEC.md`, and the history was rewritten without it.
+  The spec is otherwise as written.
+- **Ignored as well:** `.env` files and Claude Code's `.claude/settings.local.json`, so a
+  webhook or a personal setting cannot be committed by accident.
+
 ## Not built yet
 
 Everything marked P1 or P2 in the spec, including semantic search, suggestions,

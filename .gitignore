@@ -4,3 +4,6 @@ coverage/
 *.log
 .DS_Store
 .lore/
+.env
+.env.*
+.claude/settings.local.json
