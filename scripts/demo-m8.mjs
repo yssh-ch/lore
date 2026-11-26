@@ -99,37 +99,37 @@ try {
   chmodSync(join(work, 'bin/lore'), 0o755);
 
   git(work, 'init', '--quiet', '--bare', '--initial-branch=main', 'remote.git');
-  git(work, 'clone', '--quiet', 'remote.git', 'maya');
-  git(join(work, 'maya'), 'symbolic-ref', 'HEAD', 'refs/heads/main');
-  lore('maya', 'init');
+  git(work, 'clone', '--quiet', 'remote.git', 'user-a');
+  git(join(work, 'user-a'), 'symbolic-ref', 'HEAD', 'refs/heads/main');
+  lore('user-a', 'init');
   writeFileSync(
-    join(work, 'maya/lore.config.yaml'),
-    'workspace: acme-research\nmembers:\n  - handle: maya\n    name: Maya Okafor\n  - handle: priya\n    name: Priya Nair\nnotifications:\n  link: https://example.com/acme/research/blob/main/{path}\n',
+    join(work, 'user-a/lore.config.yaml'),
+    'workspace: acme-research\nmembers:\n  - handle: user-a\n    name: User A\n  - handle: user-b\n    name: User B\nnotifications:\n  link: https://example.com/acme/research/blob/main/{path}\n',
   );
-  lore('maya', 'new', 'Vector databases', '--summary', 'Which one to use, and when Postgres is enough.');
-  lore('maya', 'sync');
-  git(work, 'clone', '--quiet', 'remote.git', 'priya');
+  lore('user-a', 'new', 'Vector databases', '--summary', 'Which one to use, and when Postgres is enough.');
+  lore('user-a', 'sync');
+  git(work, 'clone', '--quiet', 'remote.git', 'user-b');
 
   const first = await runJob(weekdays);
   check('the first run has nothing to tell', first.messages.length === 0 && !first.failed);
 
   console.log('');
-  say('priya', 'ask', 'vector-databases', 'Does pgvector hold up at five million rows?', '--priority', 'high');
-  say('priya', 'sync');
+  say('user-b', 'ask', 'vector-databases', 'Does pgvector hold up at five million rows?', '--priority', 'high');
+  say('user-b', 'sync');
   const asked = await runJob(weekdays);
   if (real) {
-    check('the job went well: look at your Slack channel for a message to Maya Okafor', !asked.failed);
+    check('the job went well: look at your Slack channel for a message to User A', !asked.failed);
   } else {
-    check('the question reached its owner', asked.messages.length === 1 && /Maya Okafor[\s\S]*five million rows/.test(asked.messages[0]));
+    check('the question reached its owner', asked.messages.length === 1 && /User A[\s\S]*five million rows/.test(asked.messages[0]));
   }
   const again = await runJob(weekdays);
   check('the next run does not repeat it', again.messages.length === 0 && !again.failed);
 
   console.log('');
-  lore('maya', 'sync');
-  say('maya', 'finding', 'vector-databases', 'pgvector handled five million rows at 69 ms p95.', '--confidence', 'high', '--source', 'Load test, 2026-11-24');
-  say('maya', 'resolve', 'Q-0001', '--in', 'Findings');
-  say('maya', 'sync');
+  lore('user-a', 'sync');
+  say('user-a', 'finding', 'vector-databases', 'pgvector handled five million rows at 69 ms p95.', '--confidence', 'high', '--source', 'Load test, 2026-11-24');
+  say('user-a', 'resolve', 'Q-0001', '--in', 'Findings');
+  say('user-a', 'sync');
   if (!real) {
     down = true;
     const failed = await runJob(weekdays);
@@ -137,8 +137,8 @@ try {
     down = false;
   }
   const answered = await runJob(weekdays);
-  if (real) check('the job went well: look for a message to Priya Nair', !answered.failed);
-  else check('and the answer reaches whoever asked with the next run', answered.messages.length === 1 && /Priya Nair[\s\S]*Answered/.test(answered.messages[0]));
+  if (real) check('the job went well: look for a message to User B', !answered.failed);
+  else check('and the answer reaches whoever asked with the next run', answered.messages.length === 1 && /User B[\s\S]*Answered/.test(answered.messages[0]));
 
   const monday = await runJob(mondays);
   if (real) check('the job went well: look for the digest', !monday.failed);

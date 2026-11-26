@@ -22,7 +22,7 @@ const flag = z.boolean('must be true or false');
 
 const topicSlug = slugSchema.describe('Slug of the topic, as lists and searches show it.');
 
-/** A handle as people type it: "@Maya" means "maya". */
+/** A handle as people type it: "@User-A" means "user-a". */
 const typedHandle = textIn
   .transform((value) => value.trim().replace(/^@/, '').toLowerCase())
   .pipe(handleSchema);

@@ -7,8 +7,11 @@ import { type InitInput, LoreError } from '../../src/schemas/index.js';
 import { loadConfig } from '../../src/store/workspace.js';
 import { cleanEnv, now, tempDir } from '../helpers.js';
 
-const init = (cwd: string, env: NodeJS.ProcessEnv = { LORE_USER: 'maya' }, input: InitInput = {}) =>
-  initWorkspace({ cwd, env: cleanEnv(env), now }, input);
+const init = (
+  cwd: string,
+  env: NodeJS.ProcessEnv = { LORE_USER: 'user-a' },
+  input: InitInput = {},
+) => initWorkspace({ cwd, env: cleanEnv(env), now }, input);
 
 const git = (cwd: string, ...args: string[]) =>
   execFileSync('git', args, { cwd, env: cleanEnv(), encoding: 'utf8' });
@@ -31,11 +34,11 @@ describe('lore init', () => {
     expect(readFileSync(join(root, '.gitignore'), 'utf8')).toBe('.lore/\n');
     expect(loadConfig(root)).toMatchObject({
       workspace: 'my-team',
-      members: [{ handle: 'maya', name: 'maya' }],
+      members: [{ handle: 'user-a', name: 'user-a' }],
       stale_after_days: 60,
       sync: { remote: 'origin', branch: 'main', auto_push: true },
     });
-    const ws = openWorkspace({ cwd: root, env: cleanEnv({ LORE_USER: 'maya' }), now });
+    const ws = openWorkspace({ cwd: root, env: cleanEnv({ LORE_USER: 'user-a' }), now });
     expect(lintWorkspace(ws)).toMatchObject({ ok: true, issues: [] });
   });
 
@@ -53,7 +56,10 @@ describe('lore init', () => {
     const again = init(root, { LORE_USER: 'someone-else' });
     expect(again).toMatchObject({ created: [], updated: [], handle: null });
     expect(again.message).toContain('already set up');
-    expect(loadConfig(root)).toMatchObject({ stale_after_days: 30, members: [{ handle: 'maya' }] });
+    expect(loadConfig(root)).toMatchObject({
+      stale_after_days: 30,
+      members: [{ handle: 'user-a' }],
+    });
   });
 
   it('fits into an existing repository without overwriting anything', () => {
@@ -74,21 +80,21 @@ describe('lore init', () => {
   it('takes the first member from git', () => {
     const root = tempDir();
     git(root, 'init', '--quiet');
-    git(root, 'config', 'user.name', 'Priya "P" Nair: lead');
-    git(root, 'config', 'user.email', 'priya@example.com');
-    expect(init(root, {}).handle).toBe('priya');
+    git(root, 'config', 'user.name', 'User-B "B" Example: lead');
+    git(root, 'config', 'user.email', 'user-b@example.com');
+    expect(init(root, {}).handle).toBe('user-b');
     expect(loadConfig(root).members).toEqual([
-      { handle: 'priya', name: 'Priya "P" Nair: lead', email: 'priya@example.com' },
+      { handle: 'user-b', name: 'User-B "B" Example: lead', email: 'user-b@example.com' },
     ]);
   });
 
   it('leaves out a git email that is not a real address', () => {
     const root = tempDir();
     git(root, 'init', '--quiet');
-    git(root, 'config', 'user.name', 'Priya');
-    git(root, 'config', 'user.email', 'priya@laptop');
+    git(root, 'config', 'user.name', 'User-B');
+    git(root, 'config', 'user.email', 'user-b@laptop');
     init(root, {});
-    expect(loadConfig(root).members).toEqual([{ handle: 'priya', name: 'Priya' }]);
+    expect(loadConfig(root).members).toEqual([{ handle: 'user-b', name: 'User-B' }]);
   });
 
   it('accepts a handle and a workspace name', () => {
@@ -119,9 +125,9 @@ describe('lore init', () => {
 
   it('still works when git is not installed', () => {
     const root = tempDir();
-    const result = init(root, { LORE_USER: 'maya', PATH: '/nonexistent' });
+    const result = init(root, { LORE_USER: 'user-a', PATH: '/nonexistent' });
     expect(result.warnings).toEqual([expect.stringContaining('git init')]);
-    expect(loadConfig(root).members).toEqual([{ handle: 'maya', name: 'maya' }]);
+    expect(loadConfig(root).members).toEqual([{ handle: 'user-a', name: 'user-a' }]);
   });
 });
 

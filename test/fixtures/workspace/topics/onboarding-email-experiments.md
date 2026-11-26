@@ -2,7 +2,7 @@
 id: tp_01KTMQN7R1A6683GCH2F7931RD
 title: Onboarding email experiments
 slug: onboarding-email-experiments
-owner: sofia
+owner: user-e
 co_owners: []
 status: archived
 tags: [marketing, onboarding, experiments]
@@ -34,5 +34,5 @@ related: []
 
 ## Changelog
 
-- 2026-03-09 — @sofia archived the topic
-- 2025-11-12 — @sofia created the topic
+- 2026-03-09 — @user-e archived the topic
+- 2025-11-12 — @user-e created the topic

@@ -2,7 +2,7 @@
 id: tp_01KW1A02MG5BWH5C5819AJFDRA
 title: SOC 2 evidence collection
 slug: soc2-evidence-collection
-owner: sofia
+owner: user-e
 status: draft  # not reviewed with the auditor yet
 tags: [compliance, security, audit]
 created: 2026-11-10
@@ -27,4 +27,4 @@ related: [gdpr-data-retention]
 
 ## Changelog
 
-- 2026-11-10 — @sofia created the topic
+- 2026-11-10 — @user-e created the topic

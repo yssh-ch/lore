@@ -7,7 +7,7 @@ import { type DigestInput, LoreError } from '../../src/schemas/index.js';
 import { cli, copyFixture, FIXTURES, openAs } from '../helpers.js';
 
 const status = (fixture: 'workspace' | 'bad-workspace' = 'workspace') =>
-  getStatus(openAs(copyFixture(fixture), 'maya'));
+  getStatus(openAs(copyFixture(fixture), 'user-a'));
 
 describe('status', () => {
   it('counts topics by owner and status', () => {
@@ -19,8 +19,8 @@ describe('status', () => {
       by_status: { draft: 2, active: 15, stable: 11, stale: 5, archived: 1 },
       unowned_topics: [],
     });
-    expect(result.owners.find(({ owner }) => owner === 'omar')).toEqual({
-      owner: 'omar',
+    expect(result.owners.find(({ owner }) => owner === 'user-d')).toEqual({
+      owner: 'user-d',
       topics: 6,
       by_status: { draft: 0, active: 4, stable: 1, stale: 1, archived: 0 },
       pending_questions: 4,
@@ -48,7 +48,7 @@ describe('status', () => {
       {
         slug: 'snowflake-warehouse-sizing',
         title: 'Snowflake warehouse sizing',
-        owner: 'tomas',
+        owner: 'user-f',
         open_questions: 1,
         oldest_days: 48,
         overdue: true,
@@ -62,7 +62,7 @@ describe('status', () => {
 
   it('finds topics nobody looks after', () => {
     const slugs = status('bad-workspace').unowned_topics.map(({ slug }) => slug);
-    expect(slugs).toContain('unknown-owner'); // zoe is not a member
+    expect(slugs).toContain('unknown-owner'); // user-g is not a member
     expect(slugs).toContain('missing-fields'); // no owner at all
     expect(slugs).not.toContain('good-topic');
   });
@@ -105,7 +105,7 @@ describe('dates for the digest', () => {
 
 describe('digest', () => {
   const digest = (input: DigestInput = {}, root = copyFixture('workspace')) =>
-    makeDigest(openAs(root, 'maya'), input);
+    makeDigest(openAs(root, 'user-a'), input);
   const slugs = (topics: { slug: string }[]) => topics.map(({ slug }) => slug);
 
   it('covers the last seven days by default', () => {
@@ -126,7 +126,7 @@ describe('digest', () => {
     expect(slugs(result.updated_topics)).not.toContain('dbt-semantic-layer');
     const kafka = result.updated_topics.find(({ slug }) => slug === 'kafka-consumer-lag');
     expect(kafka?.changes).toEqual([
-      '2026-11-20 — @omar added a finding (medium): Two partitions carried 60% of traffic',
+      '2026-11-20 — @user-d added a finding (medium): Two partitions carried 60% of traffic',
     ]);
   });
 
@@ -154,7 +154,7 @@ describe('digest', () => {
   it('says so when there is nothing', () => {
     const root = copyFixture('workspace');
     const later = () => new Date('2027-03-01T10:00:00Z');
-    const { markdown } = makeDigest(openAs(root, 'maya', later), { since: '1d' });
+    const { markdown } = makeDigest(openAs(root, 'user-a', later), { since: '1d' });
     expect(markdown).toContain('## New topics\n\nNone.\n');
     expect(markdown).toContain('## Updated topics\n\nNone.\n');
   });

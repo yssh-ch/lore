@@ -2,7 +2,7 @@
 id: tp_01KVHBDZDDH2Q170R1MHCWAG1E
 title: Terraform state management
 slug: terraform-state-management
-owner: tomas
+owner: user-f
 co_owners: []
 status: stable
 tags: [terraform, infrastructure]
@@ -36,5 +36,5 @@ related: []
 
 ## Changelog
 
-- 2026-10-12 — @tomas re-verified
-- 2026-02-25 — @tomas created the topic
+- 2026-10-12 — @user-f re-verified
+- 2026-02-25 — @user-f created the topic

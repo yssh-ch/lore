@@ -114,6 +114,9 @@ it('the settings in docs/notifications.md are valid', () => {
   const [, block = ''] =
     /In `lore\.config\.yaml`:\n\n```yaml\n([\s\S]*?)```/.exec(read('docs/notifications.md')) ?? [];
   const config = configSchema.parse({ workspace: 'w', ...parse(block) });
-  expect(config.notifications.mute).toEqual({ omar: 'all', priya: ['bigquery-cost-optimization'] });
+  expect(config.notifications.mute).toEqual({
+    'user-d': 'all',
+    'user-b': ['bigquery-cost-optimization'],
+  });
   expect(config.members[0]?.slack).toBe('U012AB3CD');
 });

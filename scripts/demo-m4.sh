@@ -20,59 +20,59 @@ as() {
 
 echo "== A workspace for two"
 git init --quiet --bare --initial-branch=main "$WORK/remote.git"
-git clone --quiet "$WORK/remote.git" "$WORK/maya" 2> /dev/null
-git -C "$WORK/maya" symbolic-ref HEAD refs/heads/main
-as maya init > /dev/null
+git clone --quiet "$WORK/remote.git" "$WORK/user-a" 2> /dev/null
+git -C "$WORK/user-a" symbolic-ref HEAD refs/heads/main
+as user-a init > /dev/null
 sed -i.bak 's/^members:/members:\
-  - handle: priya\
-    name: Priya/' lore.config.yaml && rm lore.config.yaml.bak
-as maya new "Vector databases" --summary "Which one to use, and when Postgres is enough."
-as maya sync
-git clone --quiet "$WORK/remote.git" "$WORK/priya"
-as priya new "Prompt caching" --summary "What to cache, and how to measure it."
-as priya sync
-as maya sync
+  - handle: user-b\
+    name: User B/' lore.config.yaml && rm lore.config.yaml.bak
+as user-a new "Vector databases" --summary "Which one to use, and when Postgres is enough."
+as user-a sync
+git clone --quiet "$WORK/remote.git" "$WORK/user-b"
+as user-b new "Prompt caching" --summary "What to cache, and how to measure it."
+as user-b sync
+as user-a sync
 
 echo
 echo "== Both work at once: different topics, and questions on the same one"
-as maya finding vector-databases "Six million rows stayed under 80 ms." --confidence high --source https://example.com/load
-as maya ask prompt-caching "Does order matter?"
-as priya finding prompt-caching "Only an identical prefix is reused." --confidence high --source https://example.com/cache
-as priya ask vector-databases "What about deletes?"
-as priya ask prompt-caching "Note to self: measure the hit rate."
-as maya sync
-as priya sync
-as maya sync -m "nothing new, just receiving"
+as user-a finding vector-databases "Six million rows stayed under 80 ms." --confidence high --source https://example.com/load
+as user-a ask prompt-caching "Does order matter?"
+as user-b finding prompt-caching "Only an identical prefix is reused." --confidence high --source https://example.com/cache
+as user-b ask vector-databases "What about deletes?"
+as user-b ask prompt-caching "Note to self: measure the hit rate."
+as user-a sync
+as user-b sync
+as user-a sync -m "nothing new, just receiving"
 echo
 echo "Same commit in both clones:"
-git -C "$WORK/maya" log --oneline -1
-git -C "$WORK/priya" log --oneline -1
-as maya questions
+git -C "$WORK/user-a" log --oneline -1
+git -C "$WORK/user-b" log --oneline -1
+as user-a questions
 
 echo
 echo "== A secret is stopped before it enters history"
-as maya finding vector-databases "Connect with AKIA""IOSFODNN7EXAMPLE." --confidence low
-as maya sync || echo "(stopped, exit $?)"
-sed -i.bak 's/AKIA[A-Z0-9]*/[removed]/' "$WORK/maya/topics/vector-databases.md" && rm "$WORK/maya/topics/"*.bak
+as user-a finding vector-databases "Connect with AKIA""IOSFODNN7EXAMPLE." --confidence low
+as user-a sync || echo "(stopped, exit $?)"
+sed -i.bak 's/AKIA[A-Z0-9]*/[removed]/' "$WORK/user-a/topics/vector-databases.md" && rm "$WORK/user-a/topics/"*.bak
 
 echo
 echo "== Offline: work is kept and sent later"
 mv "$WORK/remote.git" "$WORK/away.git"
-as maya sync || echo "(not sent, exit $?)"
+as user-a sync || echo "(not sent, exit $?)"
 mv "$WORK/away.git" "$WORK/remote.git"
-as maya sync
+as user-a sync
 
 echo
 echo "== A real conflict: the same line, changed by both"
-sed -i.bak 's/^summary: .*/summary: Changed by priya./' "$WORK/priya/topics/vector-databases.md"
-sed -i.bak 's/^summary: .*/summary: Changed by maya./' "$WORK/maya/topics/vector-databases.md"
+sed -i.bak 's/^summary: .*/summary: Changed by user-b./' "$WORK/user-b/topics/vector-databases.md"
+sed -i.bak 's/^summary: .*/summary: Changed by user-a./' "$WORK/user-a/topics/vector-databases.md"
 rm "$WORK"/*/topics/*.bak
-as maya sync
-as priya sync || echo "(stopped, exit $?)"
+as user-a sync
+as user-b sync || echo "(stopped, exit $?)"
 echo
-echo "priya's files are as they were:"
-grep '^summary' "$WORK/priya/topics/vector-databases.md"
+echo "user-b's files are as they were:"
+grep '^summary' "$WORK/user-b/topics/vector-databases.md"
 
 echo
 echo "== Who changed what"
-as maya history vector-databases
+as user-a history vector-databases

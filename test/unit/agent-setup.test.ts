@@ -9,7 +9,7 @@ import { cleanEnv, cli, copyFixture, now, openAs } from '../helpers.js';
 
 const FILES = ['CLAUDE.md', 'AGENTS.md', '.mcp.json', '.claude/skills/lore/SKILL.md'];
 
-const install = (root: string) => installAgentInstructions(openAs(root, 'maya'));
+const install = (root: string) => installAgentInstructions(openAs(root, 'user-a'));
 const read = (root: string, path: string) => readFileSync(join(root, path), 'utf8');
 const write = (root: string, path: string, text: string) => {
   mkdirSync(join(root, path, '..'), { recursive: true });
@@ -206,7 +206,7 @@ describe('settings that were not expanded', () => {
     (value) => {
       const root = copyFixture('workspace');
       const env = cleanEnv({ LORE_USER: value });
-      const ws = { ...openAs(root, 'maya'), env, now };
+      const ws = { ...openAs(root, 'user-a'), env, now };
       expect(errorFrom(() => whoAmI(ws)).message).toContain('does not know who you are');
     },
   );
@@ -221,7 +221,7 @@ describe('settings that were not expanded', () => {
 it('the command says what it did', async () => {
   const root = copyFixture('workspace');
   write(root, 'CLAUDE.md', '# Us\n');
-  const { out } = await cli(root, ['install-agent-instructions'], { user: 'maya' });
+  const { out } = await cli(root, ['install-agent-instructions'], { user: 'user-a' });
   expect(out).toBe(
     [
       '~ CLAUDE.md',

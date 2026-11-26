@@ -1,7 +1,7 @@
 ---
 id: Q-0008
 topic: topic
-asked_by: priya
+asked_by: user-b
 asked_at: 2026-11-25T10:00:00+00:00
 status: open
 priority: high

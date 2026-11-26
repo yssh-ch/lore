@@ -12,11 +12,11 @@ describe('the log', () => {
   it('has a line per call, with how it went and how long it took', async () => {
     const root = copyFixture('workspace');
     await cli(root, ['list']);
-    await cli(root, ['check', 'redis caching'], { user: 'maya' });
+    await cli(root, ['check', 'redis caching'], { user: 'user-a' });
     await cli(root, ['read', 'nope']);
     await cli(copyFixture('bad-workspace'), ['lint']);
-    await (await connect(root, 'omar')).call('check_before_research', { query: 'GraphQL' });
-    await (await connect(root, 'omar')).fail('read_topic', { slug: 'nope' });
+    await (await connect(root, 'user-d')).call('check_before_research', { query: 'GraphQL' });
+    await (await connect(root, 'user-d')).fail('read_topic', { slug: 'nope' });
     const lines = log(root).trimEnd().split('\n');
     expect(lines.map((line) => line.replace(/^\S+ /, '').replace(/ \d+ms$/, ''))).toEqual([
       'cli list ok',
@@ -36,14 +36,14 @@ describe('the log', () => {
 
   it('never holds what people or topics say', async () => {
     const root = copyFixture('workspace');
-    const run = (...argv: string[]) => cli(root, argv, { user: 'omar' });
+    const run = (...argv: string[]) => cli(root, argv, { user: 'user-d' });
     await run('finding', 'kafka-consumer-lag', 'TOPSECRET finding', '--confidence', 'low');
     await run('ask', 'kafka-consumer-lag', 'TOPSECRET question');
     await run('search', 'TOPSECRET');
     await run('read', 'TOPSECRET');
-    await (await connect(root, 'omar')).call('search_topics', { query: 'TOPSECRET' });
+    await (await connect(root, 'user-d')).call('search_topics', { query: 'TOPSECRET' });
     expect(log(root)).not.toContain('TOPSECRET');
-    expect(log(root)).not.toContain('omar');
+    expect(log(root)).not.toContain('user-d');
   });
 
   it('starts a new file when it is large, and keeps one old one', async () => {

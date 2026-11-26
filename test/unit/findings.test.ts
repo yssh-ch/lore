@@ -55,7 +55,7 @@ describe('resolveSources', () => {
     ['Title — https://example.com/x', 'Title — https://example.com/x'],
     ['Title - https://example.com/x', 'Title — https://example.com/x'],
     ['https://www.example.com/x/', 'example.com/x — https://www.example.com/x/'],
-    ['Interview with Priya', 'Interview with Priya'],
+    ['Interview with User B', 'Interview with User B'],
   ])('writes %j as %j', (source, text) => {
     expect(resolve(source)[0]?.text).toBe(`${text} — retrieved 2026-11-25`);
   });

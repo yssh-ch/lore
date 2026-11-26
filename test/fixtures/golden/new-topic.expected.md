@@ -2,7 +2,7 @@
 id: tp_<ULID>
 title: 'Costs: "on-demand" vs. slots #2'
 slug: costs-on-demand-vs-slots-2
-owner: maya
+owner: user-a
 co_owners: []
 status: active
 tags: [gcp, "cost, billing", yes, "2026"]
@@ -35,4 +35,4 @@ related: [topic]
 
 ## Changelog
 
-- 2026-11-25 — @maya created the topic
+- 2026-11-25 — @user-a created the topic

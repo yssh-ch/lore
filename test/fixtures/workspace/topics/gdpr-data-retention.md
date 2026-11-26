@@ -2,7 +2,7 @@
 id: tp_01KVN2APFCD25G23T1EQZF2RV1
 title: GDPR data retention
 slug: gdpr-data-retention
-owner: sofia
+owner: user-e
 co_owners: []
 status: stable
 tags: [compliance, privacy, gdpr]
@@ -39,5 +39,5 @@ related: [soc2-evidence-collection]
 
 ## Changelog
 
-- 2026-10-31 — @sofia re-verified
-- 2026-04-14 — @sofia created the topic
+- 2026-10-31 — @user-e re-verified
+- 2026-04-14 — @user-e created the topic

@@ -2,7 +2,7 @@
 id: tp_01KW22BCCPN3AVKP0YYW973NVD
 title: BigQuery partitioning and clustering
 slug: bigquery-partitioning-and-clustering
-owner: maya
+owner: user-a
 co_owners: []
 status: stable
 tags: [bigquery, performance, modeling]
@@ -36,5 +36,5 @@ related: [bigquery-cost-optimization]
 
 ## Changelog
 
-- 2026-10-08 — @maya re-verified all findings
-- 2026-05-12 — @maya created the topic
+- 2026-10-08 — @user-a re-verified all findings
+- 2026-05-12 — @user-a created the topic

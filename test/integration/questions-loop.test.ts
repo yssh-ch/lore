@@ -15,114 +15,114 @@ const lintErrors = async (clone: Clone) => (await clone.json('lint')).errors;
  * seeing it answered after sync, with no merge conflicts" (spec Section 16).
  */
 it('M3 acceptance: a question goes to the owner and the answer comes back', async () => {
-  const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
+  const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
 
-  // Priya reads maya's topic and asks. She does not touch the topic itself.
-  const topicBefore = priya.read('topics/alpha.md');
-  const asked = await priya.json('ask', 'alpha', 'Does it scale?', '--priority', 'high');
-  expect(asked).toMatchObject({ id: 'Q-0001', topic: 'alpha', owner: 'maya' });
-  expect(priya.read('topics/alpha.md')).toBe(topicBefore);
-  expect((await maya.json('attention')).pending_questions).toEqual([]);
-  priya.plainSync();
+  // User B reads user-a's topic and asks. She does not touch the topic itself.
+  const topicBefore = userB.read('topics/alpha.md');
+  const asked = await userB.json('ask', 'alpha', 'Does it scale?', '--priority', 'high');
+  expect(asked).toMatchObject({ id: 'Q-0001', topic: 'alpha', owner: 'user-a' });
+  expect(userB.read('topics/alpha.md')).toBe(topicBefore);
+  expect((await userA.json('attention')).pending_questions).toEqual([]);
+  userB.plainSync();
 
-  // Maya's next session starts with it.
-  maya.plainSync();
-  const attention = await maya.json('attention');
+  // User A's next session starts with it.
+  userA.plainSync();
+  const attention = await userA.json('attention');
   expect(attention).toMatchObject({
     message: 'Waiting for you: 1 new question.',
-    user: 'maya',
+    user: 'user-a',
     pending_questions: [
       {
         id: 'Q-0001',
         topic: 'alpha',
         topic_title: 'Alpha',
-        asked_by: 'priya',
+        asked_by: 'user-b',
         status: 'open',
         priority: 'high',
         text: 'Does it scale?',
       },
     ],
   });
-  expect(await maya.lore('read', 'alpha')).toContain('Open questions from teammates');
-  expect((await maya.json('list')).topics[0]).toMatchObject({ slug: 'alpha', open_questions: 1 });
-  await maya.lore('ack', 'Q-0001');
-  maya.plainSync();
+  expect(await userA.lore('read', 'alpha')).toContain('Open questions from teammates');
+  expect((await userA.json('list')).topics[0]).toMatchObject({ slug: 'alpha', open_questions: 1 });
+  await userA.lore('ack', 'Q-0001');
+  userA.plainSync();
 
-  // Priya can see that it was noticed.
-  priya.plainSync();
-  expect((await priya.json('questions', '--topic', 'alpha')).questions).toMatchObject([
+  // User B can see that it was noticed.
+  userB.plainSync();
+  expect((await userB.json('questions', '--topic', 'alpha')).questions).toMatchObject([
     { id: 'Q-0001', status: 'acknowledged' },
   ]);
 
-  // Maya folds it into the research and points to the answer. Meanwhile priya asks more.
-  await maya.lore(
+  // User A folds it into the research and points to the answer. Meanwhile user-b asks more.
+  await userA.lore(
     ...['finding', 'alpha', 'It scales to two million rows.', '--confidence', 'high'],
     ...['--source', 'https://example.com/load-test'],
   );
-  await maya.lore('resolve', 'Q-0001', '--in', 'Findings');
-  await priya.lore('ask', 'alpha', 'And beyond that?');
-  maya.plainSync();
-  priya.plainSync();
-  maya.plainSync();
+  await userA.lore('resolve', 'Q-0001', '--in', 'Findings');
+  await userB.lore('ask', 'alpha', 'And beyond that?');
+  userA.plainSync();
+  userB.plainSync();
+  userA.plainSync();
 
-  // Priya sees the answer.
-  const answered = await priya.json('questions', '--topic', 'alpha', '--status', 'answered');
+  // User B sees the answer.
+  const answered = await userB.json('questions', '--topic', 'alpha', '--status', 'answered');
   expect(answered.questions).toMatchObject([
     { id: 'Q-0001', status: 'answered', answered_in: 'Findings' },
   ]);
-  const topic = await priya.json('read', 'alpha');
+  const topic = await userB.json('read', 'alpha');
   expect(topic.body).toContain('It scales to two million rows.');
   expect(topic.pending_questions).toMatchObject([{ id: 'Q-0002', text: 'And beyond that?' }]);
-  expect((await maya.json('attention')).pending_questions).toMatchObject([{ id: 'Q-0002' }]);
-  expect(await lintErrors(priya)).toBe(0);
+  expect((await userA.json('attention')).pending_questions).toMatchObject([{ id: 'Q-0002' }]);
+  expect(await lintErrors(userB)).toBe(0);
 });
 
 describe('two clones that hand out the same number', () => {
   it('on different topics: the second to publish is renumbered', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    await maya.lore('ask', 'alpha', 'From maya.');
-    await priya.lore('ask', 'beta', 'From priya.');
-    expect(await maya.sync()).toMatchObject({ renumbered: [] });
-    expect(await priya.sync()).toMatchObject({
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    await userA.lore('ask', 'alpha', 'From user-a.');
+    await userB.lore('ask', 'beta', 'From user-b.');
+    expect(await userA.sync()).toMatchObject({ renumbered: [] });
+    expect(await userB.sync()).toMatchObject({
       renumbered: [
         { from: 'Q-0001', to: 'Q-0002', topic: 'beta', path: 'questions/beta/Q-0002.md' },
       ],
     });
-    expect(await maya.sync()).toMatchObject({ renumbered: [] });
+    expect(await userA.sync()).toMatchObject({ renumbered: [] });
 
-    for (const clone of [maya, priya]) {
+    for (const clone of [userA, userB]) {
       expect(clone.questionFiles()).toEqual(['alpha/Q-0001', 'beta/Q-0002']);
-      expect(clone.read('questions/alpha/Q-0001.md')).toContain('From maya.');
+      expect(clone.read('questions/alpha/Q-0001.md')).toContain('From user-a.');
       expect(clone.read('questions/beta/Q-0002.md')).toMatch(/^---\nid: Q-0002\n/);
-      expect(clone.read('questions/beta/Q-0002.md')).toContain('From priya.');
+      expect(clone.read('questions/beta/Q-0002.md')).toContain('From user-b.');
       expect(await lintErrors(clone)).toBe(0);
     }
   });
 
   it('on the same topic: both questions survive', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    await maya.lore('ask', 'alpha', 'From maya.');
-    await priya.lore('ask', 'alpha', 'From priya.');
-    await maya.sync();
-    expect(await priya.sync()).toMatchObject({
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    await userA.lore('ask', 'alpha', 'From user-a.');
+    await userB.lore('ask', 'alpha', 'From user-b.');
+    await userA.sync();
+    expect(await userB.sync()).toMatchObject({
       renumbered: [{ from: 'Q-0001', to: 'Q-0002', topic: 'alpha' }],
     });
-    await maya.sync();
-    for (const clone of [maya, priya]) {
+    await userA.sync();
+    for (const clone of [userA, userB]) {
       expect(clone.questionFiles()).toEqual(['alpha/Q-0001', 'alpha/Q-0002']);
-      expect(clone.read('questions/alpha/Q-0001.md')).toContain('From maya.');
-      expect(clone.read('questions/alpha/Q-0002.md')).toContain('From priya.');
+      expect(clone.read('questions/alpha/Q-0001.md')).toContain('From user-a.');
+      expect(clone.read('questions/alpha/Q-0002.md')).toContain('From user-b.');
       expect(clone.read('questions/alpha/Q-0002.md')).not.toContain('<<<<');
       expect(await lintErrors(clone)).toBe(0);
     }
-    expect((await maya.json('ask', 'alpha', 'Next.')).id).toBe('Q-0003');
+    expect((await userA.json('ask', 'alpha', 'Next.')).id).toBe('Q-0003');
   });
 
   it('several questions, commits and topics at once', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
     for (const text of ['m1', 'm2', 'm3']) {
-      await maya.lore('ask', 'alpha', text);
-      maya.commit(text);
+      await userA.lore('ask', 'alpha', text);
+      userA.commit(text);
     }
     for (const [slug, text] of [
       ['alpha', 'p1'],
@@ -130,20 +130,20 @@ describe('two clones that hand out the same number', () => {
       ['alpha', 'p3'],
       ['alpha', 'p4'],
     ] as const) {
-      await priya.lore('ask', slug, text);
-      priya.commit(text);
+      await userB.lore('ask', slug, text);
+      userB.commit(text);
     }
-    await maya.sync();
-    const { renumbered } = await priya.sync();
+    await userA.sync();
+    const { renumbered } = await userB.sync();
     expect(renumbered.map(({ from }: { from: string }) => from).sort()).toEqual([
       'Q-0001',
       'Q-0002',
       'Q-0003',
     ]);
-    await maya.sync();
+    await userA.sync();
 
-    expect(maya.questionFiles()).toEqual(priya.questionFiles());
-    const { questions } = await maya.json('questions');
+    expect(userA.questionFiles()).toEqual(userB.questionFiles());
+    const { questions } = await userA.json('questions');
     expect(questions).toHaveLength(7);
     // Every question still has its text, its topic and a number of its own.
     const texts = questions.map(
@@ -159,153 +159,153 @@ describe('two clones that hand out the same number', () => {
       [2, 'm2'],
       [3, 'm3'],
     ] as const) {
-      expect(priya.read(`questions/alpha/Q-000${n}.md`)).toContain(text);
+      expect(userB.read(`questions/alpha/Q-000${n}.md`)).toContain(text);
     }
-    expect(await lintErrors(priya)).toBe(0);
+    expect(await lintErrors(userB)).toBe(0);
   });
 
   it('a question that is changed again after it was asked moves with its changes', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    await priya.lore('ask', 'alpha', 'From priya.');
-    await priya.sync();
-    // Maya asks on her own topic, then acknowledges and answers it, in separate commits.
-    await maya.lore('ask', 'alpha', 'Note to self.');
-    maya.commit('ask');
-    await maya.lore('ack', 'Q-0001');
-    maya.commit('ack');
-    await maya.lore('resolve', 'Q-0001', '--in', 'TL;DR');
-    maya.commit('resolve');
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    await userB.lore('ask', 'alpha', 'From user-b.');
+    await userB.sync();
+    // User A asks on her own topic, then acknowledges and answers it, in separate commits.
+    await userA.lore('ask', 'alpha', 'Note to self.');
+    userA.commit('ask');
+    await userA.lore('ack', 'Q-0001');
+    userA.commit('ack');
+    await userA.lore('resolve', 'Q-0001', '--in', 'TL;DR');
+    userA.commit('resolve');
 
-    expect((await maya.sync()).renumbered).toMatchObject([{ from: 'Q-0001', to: 'Q-0002' }]);
-    expect(maya.read('questions/alpha/Q-0001.md')).toMatch(/status: open[\s\S]*From priya\./);
-    expect(maya.read('questions/alpha/Q-0002.md')).toMatch(
+    expect((await userA.sync()).renumbered).toMatchObject([{ from: 'Q-0001', to: 'Q-0002' }]);
+    expect(userA.read('questions/alpha/Q-0001.md')).toMatch(/status: open[\s\S]*From user-b\./);
+    expect(userA.read('questions/alpha/Q-0002.md')).toMatch(
       /id: Q-0002[\s\S]*status: answered[\s\S]*answered_in: TL;DR[\s\S]*Note to self\./,
     );
-    expect(maya.questionFiles()).toEqual(['alpha/Q-0001', 'alpha/Q-0002']);
-    expect(await lintErrors(maya)).toBe(0);
+    expect(userA.questionFiles()).toEqual(['alpha/Q-0001', 'alpha/Q-0002']);
+    expect(await lintErrors(userA)).toBe(0);
   });
 
   it('three clones in turn', async () => {
-    const team = (await makeTeam('maya', 'priya', 'omar')) as [Clone, Clone, Clone];
+    const team = (await makeTeam('user-a', 'user-b', 'user-d')) as [Clone, Clone, Clone];
     for (const clone of team) await clone.lore('ask', 'alpha', `From ${clone.user}.`);
     for (const clone of team) await clone.sync();
     for (const clone of team) {
       await clone.sync();
       expect(clone.questionFiles()).toEqual(['alpha/Q-0001', 'alpha/Q-0002', 'alpha/Q-0003']);
-      expect(clone.read('questions/alpha/Q-0003.md')).toContain('From omar.');
+      expect(clone.read('questions/alpha/Q-0003.md')).toContain('From user-d.');
     }
   });
 
   it('works when the repository predates the counter merge rule', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    maya.write('.gitattributes', '');
-    await maya.sync();
-    await priya.sync();
-    for (const text of ['m1', 'm2']) await maya.lore('ask', 'alpha', text);
-    maya.write('.gitattributes', '');
-    await maya.sync();
-    await priya.lore('ask', 'beta', 'p1');
-    priya.write('.gitattributes', '');
-    await priya.sync();
-    expect(priya.read('counters.json')).not.toContain('<<<<');
-    expect((await priya.json('ask', 'beta', 'p2')).id).toBe('Q-0004');
-    expect(await lintErrors(priya)).toBe(0);
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    userA.write('.gitattributes', '');
+    await userA.sync();
+    await userB.sync();
+    for (const text of ['m1', 'm2']) await userA.lore('ask', 'alpha', text);
+    userA.write('.gitattributes', '');
+    await userA.sync();
+    await userB.lore('ask', 'beta', 'p1');
+    userB.write('.gitattributes', '');
+    await userB.sync();
+    expect(userB.read('counters.json')).not.toContain('<<<<');
+    expect((await userB.json('ask', 'beta', 'p2')).id).toBe('Q-0004');
+    expect(await lintErrors(userB)).toBe(0);
   });
 
   it('never reuses a deleted number, even when the counter itself conflicts', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    maya.write('.gitattributes', '');
-    await maya.sync();
-    await priya.sync();
-    for (const text of ['m1', 'm2', 'm3']) await maya.lore('ask', 'alpha', text);
-    maya.write('.gitattributes', '');
-    maya.commit();
-    maya.git('rm', '--quiet', 'questions/alpha/Q-0003.md');
-    await maya.sync();
-    await priya.lore('ask', 'beta', 'p1');
-    priya.write('.gitattributes', '');
-    expect(await priya.sync()).toMatchObject({
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    userA.write('.gitattributes', '');
+    await userA.sync();
+    await userB.sync();
+    for (const text of ['m1', 'm2', 'm3']) await userA.lore('ask', 'alpha', text);
+    userA.write('.gitattributes', '');
+    userA.commit();
+    userA.git('rm', '--quiet', 'questions/alpha/Q-0003.md');
+    await userA.sync();
+    await userB.lore('ask', 'beta', 'p1');
+    userB.write('.gitattributes', '');
+    expect(await userB.sync()).toMatchObject({
       renumbered: [{ from: 'Q-0001', to: 'Q-0004' }],
     });
   });
 
   it('never hands out a number again, even after a question file is deleted', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    await maya.lore('ask', 'alpha', 'One.');
-    await maya.lore('ask', 'alpha', 'Two.');
-    maya.commit();
-    maya.git('rm', '--quiet', 'questions/alpha/Q-0002.md');
-    await maya.sync();
-    await priya.sync();
-    expect((await priya.json('ask', 'alpha', 'Three.')).id).toBe('Q-0003');
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    await userA.lore('ask', 'alpha', 'One.');
+    await userA.lore('ask', 'alpha', 'Two.');
+    userA.commit();
+    userA.git('rm', '--quiet', 'questions/alpha/Q-0002.md');
+    await userA.sync();
+    await userB.sync();
+    expect((await userB.json('ask', 'alpha', 'Three.')).id).toBe('Q-0003');
   });
 });
 
 describe('questions that only look like collisions', () => {
   it('rewording a question while its owner acknowledges it is one question', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    await priya.lore('ask', 'alpha', 'First wording.');
-    await priya.sync();
-    await maya.sync();
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    await userB.lore('ask', 'alpha', 'First wording.');
+    await userB.sync();
+    await userA.sync();
     const path = 'questions/alpha/Q-0001.md';
-    priya.write(path, priya.read(path).replace('First wording.', 'Better wording.'));
-    await maya.lore('ack', 'Q-0001');
-    await maya.sync();
-    expect(await priya.sync()).toMatchObject({ renumbered: [] });
-    expect(priya.read(path)).toMatch(/status: acknowledged[\s\S]*Better wording\./);
-    expect(priya.questionFiles()).toEqual(['alpha/Q-0001']);
+    userB.write(path, userB.read(path).replace('First wording.', 'Better wording.'));
+    await userA.lore('ack', 'Q-0001');
+    await userA.sync();
+    expect(await userB.sync()).toMatchObject({ renumbered: [] });
+    expect(userB.read(path)).toMatch(/status: acknowledged[\s\S]*Better wording\./);
+    expect(userB.questionFiles()).toEqual(['alpha/Q-0001']);
   });
 
   it('one question that arrived by two routes is not doubled', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
     const path = 'questions/alpha/Q-0001.md';
-    await priya.lore('ask', 'alpha', 'Sent by mail as well.');
-    maya.write(path, priya.read(path));
-    await maya.lore('ack', 'Q-0001');
-    await maya.sync();
-    priya.commit();
-    priya.git('fetch', '--quiet', 'origin');
-    const collisions = findCollisions(priya.ws);
+    await userB.lore('ask', 'alpha', 'Sent by mail as well.');
+    userA.write(path, userB.read(path));
+    await userA.lore('ack', 'Q-0001');
+    await userA.sync();
+    userB.commit();
+    userB.git('fetch', '--quiet', 'origin');
+    const collisions = findCollisions(userB.ws);
     expect(collisions).toEqual([]);
-    expect(priya.tryGit('rebase', '--quiet', 'origin/main')).toBe(false);
-    expect(settleNumberConflicts(priya.ws, collisions)).toEqual([path]);
+    expect(userB.tryGit('rebase', '--quiet', 'origin/main')).toBe(false);
+    expect(settleNumberConflicts(userB.ws, collisions)).toEqual([path]);
   });
 
   it('nothing is a collision before the first fetch, or without a remote', async () => {
-    const [maya] = (await makeTeam('maya')) as [Clone];
-    await maya.lore('ask', 'alpha', 'One.');
-    maya.commit();
-    expect(findCollisions(maya.ws)).toEqual([]);
-    maya.git('remote', 'remove', 'origin');
-    expect(findCollisions(maya.ws)).toEqual([]);
-    expect(renumberDuplicates(maya.ws)).toEqual([]);
+    const [userA] = (await makeTeam('user-a')) as [Clone];
+    await userA.lore('ask', 'alpha', 'One.');
+    userA.commit();
+    expect(findCollisions(userA.ws)).toEqual([]);
+    userA.git('remote', 'remove', 'origin');
+    expect(findCollisions(userA.ws)).toEqual([]);
+    expect(renumberDuplicates(userA.ws)).toEqual([]);
   });
 });
 
 describe('conflicts that need a person', () => {
   it('two answers to the same question are left alone', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    const topic = maya.read('topics/alpha.md').replace('co_owners: []', 'co_owners: [priya]');
-    maya.write('topics/alpha.md', topic);
-    await maya.lore('ask', 'alpha', 'Which one?');
-    await maya.sync();
-    await priya.sync();
-    await maya.lore('resolve', 'Q-0001', '--in', 'Findings');
-    await priya.lore('resolve', 'Q-0001', '--wontfix', 'Out of scope.');
-    await maya.sync();
-    priya.commit();
-    priya.git('fetch', '--quiet', 'origin');
-    const collisions = findCollisions(priya.ws);
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    const topic = userA.read('topics/alpha.md').replace('co_owners: []', 'co_owners: [user-b]');
+    userA.write('topics/alpha.md', topic);
+    await userA.lore('ask', 'alpha', 'Which one?');
+    await userA.sync();
+    await userB.sync();
+    await userA.lore('resolve', 'Q-0001', '--in', 'Findings');
+    await userB.lore('resolve', 'Q-0001', '--wontfix', 'Out of scope.');
+    await userA.sync();
+    userB.commit();
+    userB.git('fetch', '--quiet', 'origin');
+    const collisions = findCollisions(userB.ws);
     expect(collisions).toEqual([]);
-    expect(priya.tryGit('rebase', '--quiet', 'origin/main')).toBe(false);
-    expect(settleNumberConflicts(priya.ws, collisions)).toEqual(['questions/alpha/Q-0001.md']);
-    expect(priya.tryGit('rebase', '--abort')).toBe(true);
-    expect(priya.read('questions/alpha/Q-0001.md')).toContain('Out of scope.');
+    expect(userB.tryGit('rebase', '--quiet', 'origin/main')).toBe(false);
+    expect(settleNumberConflicts(userB.ws, collisions)).toEqual(['questions/alpha/Q-0001.md']);
+    expect(userB.tryGit('rebase', '--abort')).toBe(true);
+    expect(userB.read('questions/alpha/Q-0001.md')).toContain('Out of scope.');
   });
 
   it('a topic conflict is reported while numbering is settled', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    for (const clone of [maya, priya]) {
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    for (const clone of [userA, userB]) {
       await clone.lore('ask', 'alpha', `From ${clone.user}.`);
       const summary = `summary: Changed by ${clone.user}.`;
       clone.write(
@@ -313,26 +313,26 @@ describe('conflicts that need a person', () => {
         clone.read('topics/beta.md').replace(/^summary: .*$/m, summary),
       );
     }
-    await maya.sync();
-    priya.commit();
-    priya.git('fetch', '--quiet', 'origin');
-    const collisions = findCollisions(priya.ws);
+    await userA.sync();
+    userB.commit();
+    userB.git('fetch', '--quiet', 'origin');
+    const collisions = findCollisions(userB.ws);
     expect(collisions.map(({ path }) => path)).toEqual(['questions/alpha/Q-0001.md']);
-    expect(priya.tryGit('rebase', '--quiet', 'origin/main')).toBe(false);
-    expect(settleNumberConflicts(priya.ws, collisions)).toEqual(['topics/beta.md']);
-    expect(priya.read('questions/alpha/Q-0001.md')).toContain('From maya.');
+    expect(userB.tryGit('rebase', '--quiet', 'origin/main')).toBe(false);
+    expect(settleNumberConflicts(userB.ws, collisions)).toEqual(['topics/beta.md']);
+    expect(userB.read('questions/alpha/Q-0001.md')).toContain('From user-a.');
   });
 });
 
 describe('duplicates that plain git let through', () => {
   it('are reported by lint and refused by ack and resolve', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    await maya.lore('ask', 'alpha', 'From maya.');
-    await priya.lore('ask', 'beta', 'From priya.');
-    maya.plainSync();
-    priya.plainSync();
-    maya.plainSync();
-    const lint = JSON.parse((await cli(maya.root, ['lint', '--json'], { user: 'maya' })).out);
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    await userA.lore('ask', 'alpha', 'From user-a.');
+    await userB.lore('ask', 'beta', 'From user-b.');
+    userA.plainSync();
+    userB.plainSync();
+    userA.plainSync();
+    const lint = JSON.parse((await cli(userA.root, ['lint', '--json'], { user: 'user-a' })).out);
     expect(lint.issues).toMatchObject([
       {
         file: 'questions/beta/Q-0001.md',
@@ -340,23 +340,23 @@ describe('duplicates that plain git let through', () => {
         message: 'id Q-0001 is also used by questions/alpha/Q-0001.md. "lore sync" renumbers it.',
       },
     ]);
-    const { code, out } = await cli(maya.root, ['ack', 'Q-0001', '--json'], { user: 'maya' });
+    const { code, out } = await cli(userA.root, ['ack', 'Q-0001', '--json'], { user: 'user-a' });
     expect(code).toBe(1);
     expect(JSON.parse(out).error.message).toContain('used by more than one question');
   });
 
   it('the one asked first keeps the number when both are published', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
     const question = (by: string, at: string) =>
       `---\nid: Q-0001\ntopic: x\nasked_by: ${by}\nasked_at: ${at}\nstatus: open\n---\nFrom ${by}.\n`;
-    maya.write('questions/alpha/Q-0001.md', question('maya', '2026-11-25T12:00:00+05:30'));
-    maya.write('questions/beta/Q-0001.md', question('priya', '2026-11-25T06:00:00+00:00'));
-    maya.plainSync();
-    priya.plainSync();
-    // 12:00+05:30 is 06:30 UTC, so priya asked first.
-    expect(renumberDuplicates(priya.ws)).toMatchObject([
+    userA.write('questions/alpha/Q-0001.md', question('user-a', '2026-11-25T12:00:00+05:30'));
+    userA.write('questions/beta/Q-0001.md', question('user-b', '2026-11-25T06:00:00+00:00'));
+    userA.plainSync();
+    userB.plainSync();
+    // 12:00+05:30 is 06:30 UTC, so user-b asked first.
+    expect(renumberDuplicates(userB.ws)).toMatchObject([
       { from: 'Q-0001', to: 'Q-0002', topic: 'alpha' },
     ]);
-    expect(renumberDuplicates(priya.ws)).toEqual([]);
+    expect(renumberDuplicates(userB.ws)).toEqual([]);
   });
 });

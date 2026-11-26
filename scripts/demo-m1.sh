@@ -9,7 +9,7 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 mkdir "$WORK/acme-research"
 cd "$WORK/acme-research"
-export LORE_USER=maya
+export LORE_USER=user-a
 
 lore() {
   echo
@@ -34,11 +34,11 @@ lore lint
 
 echo
 echo "== Only the owner may edit"
-echo "priya is added as a member, then tries to edit maya's topic."
+echo "user-b is added as a member, then tries to edit user-a's topic."
 sed -i.bak 's/^members:/members:\
-  - handle: priya\
-    name: Priya/' lore.config.yaml && rm lore.config.yaml.bak
-(export LORE_USER=priya; lore finding vector-databases "Not mine." --confidence low) || echo "(refused, exit $?)"
+  - handle: user-b\
+    name: User B/' lore.config.yaml && rm lore.config.yaml.bak
+(export LORE_USER=user-b; lore finding vector-databases "Not mine." --confidence low) || echo "(refused, exit $?)"
 
 echo
 echo "== The index is disposable"

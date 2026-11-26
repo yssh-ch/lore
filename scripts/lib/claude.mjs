@@ -30,19 +30,19 @@ export function stage() {
     writeFileSync(join(work, path), text);
   };
 
-  /** A shared workspace with maya and priya as members, and a clone for each. */
+  /** A shared workspace with user-a and user-b as members, and a clone for each. */
   function team(prepare = () => {}) {
-    run(work, 'maya', 'git', 'init', '--quiet', '--bare', '--initial-branch=main', 'remote.git');
-    run(work, 'maya', 'git', 'clone', '--quiet', 'remote.git', 'maya');
-    run(join(work, 'maya'), 'maya', 'git', 'symbolic-ref', 'HEAD', 'refs/heads/main');
-    lore('maya', 'init');
+    run(work, 'user-a', 'git', 'init', '--quiet', '--bare', '--initial-branch=main', 'remote.git');
+    run(work, 'user-a', 'git', 'clone', '--quiet', 'remote.git', 'user-a');
+    run(join(work, 'user-a'), 'user-a', 'git', 'symbolic-ref', 'HEAD', 'refs/heads/main');
+    lore('user-a', 'init');
     write(
-      'maya/lore.config.yaml',
-      'workspace: acme-research\nmembers:\n  - handle: maya\n    name: Maya Okafor\n  - handle: priya\n    name: Priya Nair\n',
+      'user-a/lore.config.yaml',
+      'workspace: acme-research\nmembers:\n  - handle: user-a\n    name: User A\n  - handle: user-b\n    name: User B\n',
     );
     prepare();
-    lore('maya', 'sync');
-    run(work, 'priya', 'git', 'clone', '--quiet', 'remote.git', 'priya');
+    lore('user-a', 'sync');
+    run(work, 'user-b', 'git', 'clone', '--quiet', 'remote.git', 'user-b');
   }
 
   function check(what, ok) {

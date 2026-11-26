@@ -1,6 +1,6 @@
 ---
 title: "unclosed quote
-owner: maya
+owner: user-a
 ---
 
 ## TL;DR

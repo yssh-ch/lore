@@ -2,27 +2,27 @@ acme-research: 34 topics, 11 pending questions.
 ○ 2 draft  ● 15 active  ◆ 11 stable  ◐ 5 stale  ◌ 1 archived
 
 Who looks after what
-  @lin    ● 1 active  ◆ 2 stable  ◐ 2 stale
-  @maya   ● 2 active  ◆ 3 stable  3 pending questions
-  @omar   ● 4 active  ◆ 1 stable  ◐ 1 stale  4 pending questions
-  @priya  ○ 1 draft  ● 5 active  ◐ 1 stale  2 pending questions
-  @sofia  ○ 1 draft  ● 2 active  ◆ 2 stable  ◌ 1 archived  1 pending question
-  @tomas  ● 1 active  ◆ 3 stable  ◐ 1 stale  1 pending question
+  @user-a  ● 2 active  ◆ 3 stable  3 pending questions
+  @user-b  ○ 1 draft  ● 5 active  ◐ 1 stale  2 pending questions
+  @user-c  ● 1 active  ◆ 2 stable  ◐ 2 stale
+  @user-d  ● 4 active  ◆ 1 stable  ◐ 1 stale  4 pending questions
+  @user-e  ○ 1 draft  ● 2 active  ◆ 2 stable  ◌ 1 archived  1 pending question
+  @user-f  ● 1 active  ◆ 3 stable  ◐ 1 stale  1 pending question
 
 Waiting for an answer
-  bigquery-cost-optimization    @maya, 2 questions, oldest 6 days ago
-  passkey-authentication        @omar, 2 questions, oldest 2 days ago
-  snowflake-warehouse-sizing    @tomas, 1 question, oldest 48 days ago, overdue
-  dbt-incremental-models        @priya, 1 question, oldest 19 days ago, overdue
-  rag-chunking-strategies       @priya, 1 question, oldest 12 days ago, overdue
-  usage-based-billing-models    @sofia, 1 question, oldest 10 days ago, overdue
-  postgres-logical-replication  @omar, 1 question, oldest 7 days ago
-  kafka-consumer-lag            @omar, 1 question, oldest 4 days ago
-  ai-coding-assistant-rollout   @maya, 1 question, oldest 1 day ago
+  bigquery-cost-optimization    @user-a, 2 questions, oldest 6 days ago
+  passkey-authentication        @user-d, 2 questions, oldest 2 days ago
+  snowflake-warehouse-sizing    @user-f, 1 question, oldest 48 days ago, overdue
+  dbt-incremental-models        @user-b, 1 question, oldest 19 days ago, overdue
+  rag-chunking-strategies       @user-b, 1 question, oldest 12 days ago, overdue
+  usage-based-billing-models    @user-e, 1 question, oldest 10 days ago, overdue
+  postgres-logical-replication  @user-d, 1 question, oldest 7 days ago
+  kafka-consumer-lag            @user-d, 1 question, oldest 4 days ago
+  ai-coding-assistant-rollout   @user-a, 1 question, oldest 1 day ago
 
 Stale: re-verify or archive
-  ◐  redis-caching-patterns              @omar   stale  2026-04-30
-  ◐  parquet-file-sizing                 @lin    stale  2026-05-28
-  ◐  snowflake-warehouse-sizing          @tomas  stale  2026-06-15  1 open
-  ◐  github-actions-self-hosted-runners  @lin    stale  2026-07-02
-  ◐  embedding-model-selection           @priya  stale  2026-08-01
+  ◐  redis-caching-patterns              @user-d  stale  2026-04-30
+  ◐  parquet-file-sizing                 @user-c  stale  2026-05-28
+  ◐  snowflake-warehouse-sizing          @user-f  stale  2026-06-15  1 open
+  ◐  github-actions-self-hosted-runners  @user-c  stale  2026-07-02
+  ◐  embedding-model-selection           @user-b  stale  2026-08-01

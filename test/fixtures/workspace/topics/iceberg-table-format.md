@@ -2,7 +2,7 @@
 id: tp_01KX2A66W8ACBVP6XHA0C6B00A
 title: Iceberg table format
 slug: iceberg-table-format
-owner: lin
+owner: user-c
 co_owners: []
 status: active
 tags: [lakehouse, iceberg, storage]
@@ -36,5 +36,5 @@ related: [parquet-file-sizing, duckdb-for-local-analytics]
 
 ## Changelog
 
-- 2026-11-08 — @lin added a finding (medium): Every engine we use can read it
-- 2026-08-22 — @lin created the topic
+- 2026-11-08 — @user-c added a finding (medium): Every engine we use can read it
+- 2026-08-22 — @user-c created the topic

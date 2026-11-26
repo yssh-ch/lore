@@ -118,8 +118,9 @@ describe('what text becomes', () => {
 
   it('only marks confidence where a finding has it', () => {
     expect(render('It went (high) up.')).toBe('<p>It went (high) up.</p>');
-    const changelog = '## Findings\n\n- (high) A.\n\n## Changelog\n\n- @maya added a finding (low)';
-    expect(render(changelog)).toContain('<li>@maya added a finding (low)</li>');
+    const changelog =
+      '## Findings\n\n- (high) A.\n\n## Changelog\n\n- @user-a added a finding (low)';
+    expect(render(changelog)).toContain('<li>@user-a added a finding (low)</li>');
     expect(render('## Findings\n\n(high)', { fragment: true })).not.toContain('confidence');
   });
 
@@ -202,7 +203,7 @@ describe('links', () => {
     ['[a](https://example.com/x)', 'https://example.com/x'],
     ['<https://example.com/x>', 'https://example.com/x'],
     ['[a][b]\n\n[b]: https://example.com/x', 'https://example.com/x'],
-    ['[a](mailto:maya@example.com)', 'mailto:maya@example.com'],
+    ['[a](mailto:user-a@example.com)', 'mailto:user-a@example.com'],
     ['[a](#findings)', '#findings'],
     ['[a](redis.md)', '/topics/redis'],
     ['[a](./redis.md#findings)', '/topics/redis#findings'],

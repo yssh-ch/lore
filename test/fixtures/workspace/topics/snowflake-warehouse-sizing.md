@@ -2,7 +2,7 @@
 id: tp_01KWE5RDD1G0CWR1E829FM1ZGQ
 title: Snowflake warehouse sizing
 slug: snowflake-warehouse-sizing
-owner: tomas
+owner: user-f
 co_owners: []
 status: stable
 tags: [snowflake, cost, capacity]
@@ -36,5 +36,5 @@ related: []
 
 ## Changelog
 
-- 2026-06-15 — @tomas marked stable
-- 2026-02-10 — @tomas created the topic
+- 2026-06-15 — @user-f marked stable
+- 2026-02-10 — @user-f created the topic

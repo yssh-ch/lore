@@ -2,7 +2,7 @@
 id: tp_01KT61HA3NQZGX5J505KTXH9VC
 title: Usage-based billing models
 slug: usage-based-billing-models
-owner: sofia
+owner: user-e
 co_owners: []
 status: active
 tags: [pricing, billing, finance]
@@ -27,7 +27,7 @@ related: [pricing-page-benchmarks, customer-churn-drivers]
 
 ## Open Questions
 
-- [ ] How do we show usage to resellers? (asked by @maya, Q-0016)
+- [ ] How do we show usage to resellers? (asked by @user-a, Q-0016)
 
 ## Decisions
 
@@ -38,5 +38,5 @@ related: [pricing-page-benchmarks, customer-churn-drivers]
 
 ## Changelog
 
-- 2026-11-13 — @sofia added a finding (medium): Usage alerts cut billing disputes by half
-- 2026-09-08 — @sofia created the topic
+- 2026-11-13 — @user-e added a finding (medium): Usage alerts cut billing disputes by half
+- 2026-09-08 — @user-e created the topic

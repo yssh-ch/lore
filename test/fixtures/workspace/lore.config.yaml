@@ -1,23 +1,23 @@
 workspace: acme-research
 members:
-  - handle: maya
-    name: Maya Okafor
-    email: maya@example.com
-  - handle: priya
-    name: Priya Nair
-    email: priya@example.com
-  - handle: tomas
-    name: Tomas Lindqvist
-    email: tomas@example.com
-  - handle: omar
-    name: Omar Haddad
-    email: omar@example.com
-  - handle: lin
-    name: Lin Wei
-    email: lin@example.com
-  - handle: sofia
-    name: Sofia Marques
-    email: sofia@example.com
+  - handle: user-a
+    name: User A
+    email: user-a@example.com
+  - handle: user-b
+    name: User B
+    email: user-b@example.com
+  - handle: user-f
+    name: User F
+    email: user-f@example.com
+  - handle: user-d
+    name: User D
+    email: user-d@example.com
+  - handle: user-c
+    name: User C
+    email: user-c@example.com
+  - handle: user-e
+    name: User E
+    email: user-e@example.com
 stale_after_days: 60
 question_sla_days: 7
 check:

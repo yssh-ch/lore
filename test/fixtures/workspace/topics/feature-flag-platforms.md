@@ -2,7 +2,7 @@
 id: tp_01KSTWNRSWVSD6WXYA8Z76BA7E
 title: Feature flag platforms
 slug: feature-flag-platforms
-owner: maya
+owner: user-a
 co_owners: []
 status: stable
 tags: [feature-flags, release, vendors]
@@ -36,5 +36,5 @@ related: []
 
 ## Changelog
 
-- 2026-11-05 — @maya re-verified
-- 2026-06-11 — @maya created the topic
+- 2026-11-05 — @user-a re-verified
+- 2026-06-11 — @user-a created the topic

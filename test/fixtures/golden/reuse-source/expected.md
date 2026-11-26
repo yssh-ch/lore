@@ -2,7 +2,7 @@
 id: tp_01KTEST00000000000000GLD06
 title: Reuse source
 slug: topic
-owner: maya
+owner: user-a
 status: active
 updated: 2026-11-25
 summary: A golden-file topic.
@@ -21,5 +21,5 @@ summary: A golden-file topic.
 
 ## Changelog
 
-- 2026-11-25 — @maya added a finding (high): Cites two known sources and one new one.
-- 2026-10-01 — @maya created the topic
+- 2026-11-25 — @user-a added a finding (high): Cites two known sources and one new one.
+- 2026-10-01 — @user-a created the topic

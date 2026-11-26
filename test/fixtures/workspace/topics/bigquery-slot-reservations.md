@@ -2,7 +2,7 @@
 id: tp_01KV9A9CN6BQJRB5W3VMMX6E8A
 title: BigQuery slot reservations
 slug: bigquery-slot-reservations
-owner: maya
+owner: user-a
 co_owners: []
 status: stable
 tags: [gcp, bigquery, cost, capacity]
@@ -45,5 +45,5 @@ related: [bigquery-cost-optimization]
 
 ## Changelog
 
-- 2026-10-30 — @maya confirmed and marked stable
-- 2026-07-01 — @maya created the topic
+- 2026-10-30 — @user-a confirmed and marked stable
+- 2026-07-01 — @user-a created the topic

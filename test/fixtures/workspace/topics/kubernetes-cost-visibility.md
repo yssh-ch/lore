@@ -2,7 +2,7 @@
 id: tp_01KVR4MCPFFD2DSCNV7TAT3EF4
 title: Kubernetes cost visibility
 slug: kubernetes-cost-visibility
-owner: tomas
+owner: user-f
 co_owners: []
 status: active
 tags: [kubernetes, cost, finops]
@@ -36,5 +36,5 @@ related: [kubernetes-autoscaling]
 
 ## Changelog
 
-- 2026-11-19 — @tomas added a finding (medium): Network egress cannot be attributed
-- 2026-09-05 — @tomas created the topic
+- 2026-11-19 — @user-f added a finding (medium): Network egress cannot be attributed
+- 2026-09-05 — @user-f created the topic

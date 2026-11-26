@@ -17,7 +17,7 @@ const base = {
   GIT_CONFIG_SYSTEM: '/dev/null',
 };
 const run = (cwd, command, ...args) =>
-  execFileSync(command, args, { cwd, env: { ...base, LORE_USER: 'maya' }, stdio: 'ignore' });
+  execFileSync(command, args, { cwd, env: { ...base, LORE_USER: 'user-a' }, stdio: 'ignore' });
 
 async function connect(user) {
   const transport = new StdioClientTransport({
@@ -42,59 +42,59 @@ async function connect(user) {
 
 try {
   run(work, 'git', 'init', '--quiet', '--bare', '--initial-branch=main', 'remote.git');
-  run(work, 'git', 'clone', '--quiet', 'remote.git', 'maya');
-  run(join(work, 'maya'), 'git', 'symbolic-ref', 'HEAD', 'refs/heads/main');
-  run(join(work, 'maya'), process.execPath, path('cli'), 'init');
-  const config = join(work, 'maya/lore.config.yaml');
+  run(work, 'git', 'clone', '--quiet', 'remote.git', 'user-a');
+  run(join(work, 'user-a'), 'git', 'symbolic-ref', 'HEAD', 'refs/heads/main');
+  run(join(work, 'user-a'), process.execPath, path('cli'), 'init');
+  const config = join(work, 'user-a/lore.config.yaml');
   const text = readFileSync(config, 'utf8');
-  writeFileSync(config, text.replace('members:', 'members:\n  - handle: priya\n    name: Priya'));
-  run(join(work, 'maya'), process.execPath, path('cli'), 'sync');
-  run(work, 'git', 'clone', '--quiet', 'remote.git', 'priya');
-  const [maya, priya] = [await connect('maya'), await connect('priya')];
+  writeFileSync(config, text.replace('members:', 'members:\n  - handle: user-b\n    name: User B'));
+  run(join(work, 'user-a'), process.execPath, path('cli'), 'sync');
+  run(work, 'git', 'clone', '--quiet', 'remote.git', 'user-b');
+  const [userA, userB] = [await connect('user-a'), await connect('user-b')];
 
-  console.log('== Flow A: maya researches something new');
-  await maya.call('get_my_attention');
-  const check = await maya.call('check_before_research', { query: 'vector databases' });
+  console.log('== Flow A: user-a researches something new');
+  await userA.call('get_my_attention');
+  const check = await userA.call('check_before_research', { query: 'vector databases' });
   console.log(`     recommendation: ${check.recommendation}`);
-  const { slug } = await maya.call('create_topic', {
+  const { slug } = await userA.call('create_topic', {
     title: 'Vector databases',
     summary: 'Which vector database to use, and when Postgres is enough.',
   });
-  await maya.call('add_finding', {
+  await userA.call('add_finding', {
     slug,
     text: 'pgvector was fast enough up to two million rows.',
     confidence: 'high',
     sources: ['Load test — https://example.com/load'],
   });
-  await maya.call('update_topic', { slug, section: 'TL;DR', content: '- Start with pgvector.' });
-  await maya.call('commit_and_sync');
+  await userA.call('update_topic', { slug, section: 'TL;DR', content: '- Start with pgvector.' });
+  await userA.call('commit_and_sync');
 
-  console.log('\n== Flow B: priya finds it instead of researching again');
-  await priya.call('commit_and_sync');
-  const found = await priya.call('check_before_research', { query: 'which vector database' });
+  console.log('\n== Flow B: user-b finds it instead of researching again');
+  await userB.call('commit_and_sync');
+  const found = await userB.call('check_before_research', { query: 'which vector database' });
   console.log(`     recommendation: ${found.recommendation}`);
-  await priya.call('read_topic', { slug });
-  await priya.call('add_finding', { slug, text: 'Mine.', confidence: 'low', sources: [] });
-  await priya.call('ask_question', { slug, text: 'Does it hold up at five million rows?' });
-  await priya.call('commit_and_sync', { message: 'ask about scale' });
+  await userB.call('read_topic', { slug });
+  await userB.call('add_finding', { slug, text: 'Mine.', confidence: 'low', sources: [] });
+  await userB.call('ask_question', { slug, text: 'Does it hold up at five million rows?' });
+  await userB.call('commit_and_sync', { message: 'ask about scale' });
 
-  console.log('\n== Flow C: the question reaches maya, and the answer comes back');
-  await maya.call('commit_and_sync');
-  await maya.call('get_my_attention');
-  await maya.call('acknowledge_question', { id: 'Q-0001' });
-  await maya.call('add_finding', {
+  console.log('\n== Flow C: the question reaches user-a, and the answer comes back');
+  await userA.call('commit_and_sync');
+  await userA.call('get_my_attention');
+  await userA.call('acknowledge_question', { id: 'Q-0001' });
+  await userA.call('add_finding', {
     slug,
     text: 'Stayed under 80 ms up to six million rows with an HNSW index.',
     confidence: 'medium',
     sources: ['Load test — https://example.com/load'],
   });
-  await maya.call('resolve_question', { id: 'Q-0001', status: 'answered', answered_in: 'Findings' });
-  await maya.call('commit_and_sync');
-  await priya.call('commit_and_sync');
-  const { questions } = await priya.call('get_pending_questions', { slug, status: 'answered' });
+  await userA.call('resolve_question', { id: 'Q-0001', status: 'answered', answered_in: 'Findings' });
+  await userA.call('commit_and_sync');
+  await userB.call('commit_and_sync');
+  const { questions } = await userB.call('get_pending_questions', { slug, status: 'answered' });
   console.log(`     ${questions[0].id}: answered in "${questions[0].answered_in}"`);
-  await maya.close();
-  await priya.close();
+  await userA.close();
+  await userB.close();
 } finally {
   rmSync(work, { recursive: true, force: true });
 }

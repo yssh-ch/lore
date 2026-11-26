@@ -2,7 +2,7 @@
 id: tp_01KWYY6V63PP5T1FW18VTTSSR1
 title: Kubernetes autoscaling
 slug: kubernetes-autoscaling
-owner: tomas
+owner: user-f
 co_owners: []
 status: stable
 tags: [kubernetes, scaling, reliability]
@@ -39,5 +39,5 @@ Findings
 
 ## Changelog
 
-- 2026-10-25 — @tomas re-verified
-- 2026-04-21 — @tomas created the topic
+- 2026-10-25 — @user-f re-verified
+- 2026-04-21 — @user-f created the topic

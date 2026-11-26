@@ -2,7 +2,7 @@
 id: tp_01KX5Q8SNVMH0YJZKHEBQPD7YC
 title: GitHub Actions self-hosted runners
 slug: github-actions-self-hosted-runners
-owner: lin
+owner: user-c
 co_owners: []
 status: stale
 tags: [ci, github-actions, infrastructure]
@@ -37,5 +37,5 @@ related: [github-actions-caching]
 
 ## Changelog
 
-- 2026-07-02 — @lin marked stale until prices are re-checked
-- 2026-01-28 — @lin created the topic
+- 2026-07-02 — @user-c marked stale until prices are re-checked
+- 2026-01-28 — @user-c created the topic

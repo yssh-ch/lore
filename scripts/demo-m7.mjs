@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const path = (name) => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const stay = process.argv.includes('--stay');
 const root = realpathSync(mkdtempSync(join(tmpdir(), 'lore-demo-')));
-const env = { ...process.env, LORE_USER: 'maya', GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null' };
+const env = { ...process.env, LORE_USER: 'user-a', GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null' };
 delete env.LORE_WORKSPACE;
 
 function get(url, headers = {}, method = 'GET') {
@@ -48,10 +48,10 @@ const check = (what, ok) => {
 try {
   cpSync(path('test/fixtures/workspace'), root, { recursive: true });
   const git = (...args) =>
-    execFileSync('git', ['-c', 'user.name=Maya Okafor', '-c', 'user.email=maya@example.com', ...args], { cwd: root, env });
+    execFileSync('git', ['-c', 'user.name=User A', '-c', 'user.email=user-a@example.com', ...args], { cwd: root, env });
   git('init', '--quiet', '--initial-branch=main');
   git('add', '--all');
-  git('commit', '--quiet', '-m', 'lore: create 34 topics (maya)');
+  git('commit', '--quiet', '-m', 'lore: create 34 topics (user-a)');
 
   const started = performance.now();
   console.log(`$ lore web${stay ? '' : ' --port 0'}`);
@@ -83,7 +83,7 @@ try {
   const total = performance.now() - started;
   check(`first page ${total.toFixed(0)} ms after starting the program`, total < 1000 || process.env.CI);
 
-  const found = await show('Search', '?q=partition+pruning&owner=maya');
+  const found = await show('Search', '?q=partition+pruning&owner=user-a');
   console.log(`  ${all(found, /<h2>(.*?)<\/h2>/g).slice(0, 3).join(', ')}`);
 
   const topic = await show('A topic', 'topics/bigquery-cost-optimization');

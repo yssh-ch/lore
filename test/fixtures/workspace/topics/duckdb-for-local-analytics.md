@@ -2,7 +2,7 @@
 id: tp_01KW3ZKGAS0YXJ2Y9KGY7VY0J2
 title: DuckDB for local analytics
 slug: duckdb-for-local-analytics
-owner: lin
+owner: user-c
 co_owners: []
 status: stable
 tags: [duckdb, analytics, tooling]
@@ -36,5 +36,5 @@ related: [dbt-incremental-models]
 
 ## Changelog
 
-- 2026-10-17 — @lin re-verified
-- 2026-04-09 — @lin created the topic
+- 2026-10-17 — @user-c re-verified
+- 2026-04-09 — @user-c created the topic

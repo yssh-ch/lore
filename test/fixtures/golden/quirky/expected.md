@@ -3,9 +3,9 @@
 title:    "Quirky: a topic with 'odd' formatting"
 id: tp_01KTEST00000000000000GLD01   # never changes
 slug: topic
-owner: maya
+owner: user-a
 co_owners:
-    - priya      # covers holidays
+    - user-b      # covers holidays
 status: active
 tags:
 - one
@@ -70,7 +70,7 @@ Intro paragraph that cites its source [^a].
 
 ## Changelog
 
-+ 2026-11-25 — @maya added a finding (medium): A new finding next to odd formatting.
++ 2026-11-25 — @user-a added a finding (medium): A new finding next to odd formatting.
 + 2026-09-03 — plus-style bullet
 + 2026-09-02 — second
 

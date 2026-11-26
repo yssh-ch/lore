@@ -14,14 +14,14 @@ questions/good-topic/Q-0004.md
      8  error    answered_in is required when status is "answered". (missing-frontmatter)
 
 questions/good-topic/Q-0005.md
-     4  error    asked_by @zoe is not a member in lore.config.yaml. (unknown-member)
+     4  error    asked_by @user-g is not a member in lore.config.yaml. (unknown-member)
 
 questions/good-topic/Q-0008.md
      1  error    asked_at is required. (missing-frontmatter)
      1  error    status is required. (missing-frontmatter)
 
 topics/broken-yaml.md
-     1  error    Missing closing "quote at line 3, column 12. (invalid-frontmatter)
+     1  error    Missing closing "quote at line 3, column 14. (invalid-frontmatter)
 
 topics/dead-link.md
     12  error    related topic "no-such-topic" does not exist. (dead-related-link)
@@ -47,13 +47,13 @@ topics/no-frontmatter.md
      1  error    frontmatter is missing. (missing-frontmatter)
 
 topics/stale-topic.md
-    10  warning  topic is stale: last reviewed 2026-09-25, 61 days ago. @maya should re-verify or archive it. (stale-topic)
+    10  warning  topic is stale: last reviewed 2026-09-25, 61 days ago. @user-a should re-verify or archive it. (stale-topic)
 
 topics/the-copy.md
      2  error    id tp_01KTEST0000000000000000001 is also used by topics/good-topic.md. (duplicate-id)
 
 topics/unknown-owner.md
-     5  error    owner @zoe is not a member in lore.config.yaml. (unknown-member)
+     5  error    owner @user-g is not a member in lore.config.yaml. (unknown-member)
 
 topics/weak-findings.md
     21  warning  text under Findings is not a finding and cites nothing: make it a bullet with a confidence tag and a source. (unsourced-finding)

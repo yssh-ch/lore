@@ -5,7 +5,7 @@ import { type LintIssue, lintWorkspace } from '../../src/core/lint.js';
 import { findSecrets } from '../../src/core/secrets.js';
 import { cli, copyFixture, FIXTURES, openAs } from '../helpers.js';
 
-const lint = (root: string) => lintWorkspace(openAs(root, 'maya'));
+const lint = (root: string) => lintWorkspace(openAs(root, 'user-a'));
 const rulesFor = (issues: LintIssue[], file: string) =>
   issues.filter((issue) => issue.file === file).map(({ rule }) => rule);
 

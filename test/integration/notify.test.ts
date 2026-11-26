@@ -34,41 +34,43 @@ async function setUp() {
 }
 
 /** Whom a first run that looks back four weeks tells something. */
-const PEOPLE = ['Maya Okafor', 'Omar Haddad', 'Priya Nair', 'Sofia Marques', 'Tomas Lindqvist'];
+const PEOPLE = ['User A', 'User B', 'User D', 'User E', 'User F'];
 
 const names = ({ texts }: SlackStandIn) => texts.map((text) => /^\*(.*?)\*/.exec(text)?.[1]);
 
 describe('telling people', () => {
   it('a seeded question becomes a message to the owner, once', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
     const slack = await slackStandIn();
     const job = (clone: Clone) =>
       cli(clone.root, ['notify', '--json'], { env: { LORE_SLACK_WEBHOOK: slack.url } });
-    await job(maya); // from here on, only what is new
+    await job(userA); // from here on, only what is new
     expect(slack.texts).toEqual([]);
 
-    await priya.lore('ask', 'alpha', 'Does it scale?', '--priority', 'high');
-    await priya.sync();
-    await maya.sync();
-    const { code, out } = await job(maya);
+    await userB.lore('ask', 'alpha', 'Does it scale?', '--priority', 'high');
+    await userB.sync();
+    await userA.sync();
+    const { code, out } = await job(userA);
     expect(code).toBe(0);
     expect(JSON.parse(out)).toMatchObject({
       message: 'Told 1 person in Slack.',
       status: 'sent',
-      messages: [{ to: 'maya', sent: true, about: [{ kind: 'new_question', question: 'Q-0001' }] }],
+      messages: [
+        { to: 'user-a', sent: true, about: [{ kind: 'new_question', question: 'Q-0001' }] },
+      ],
     });
     expect(slack.texts).toEqual([
-      '*Maya Okafor* (acme-research)\n• New question on Alpha (topics/alpha.md) from Priya Nair: "Does it scale?" (Q-0001, high priority)',
+      '*User A* (acme-research)\n• New question on Alpha (topics/alpha.md) from User B: "Does it scale?" (Q-0001, high priority)',
     ]);
-    expect(JSON.parse((await job(maya)).out)).toMatchObject({ status: 'nothing_new' });
+    expect(JSON.parse((await job(userA)).out)).toMatchObject({ status: 'nothing_new' });
 
     // The answer goes to whoever asked.
-    await maya.lore('finding', 'alpha', 'Yes.', '--confidence', 'high', '--source', 'Test');
-    await maya.lore('resolve', 'Q-0001', '--in', 'Findings');
-    await job(maya);
-    await job(maya);
+    await userA.lore('finding', 'alpha', 'Yes.', '--confidence', 'high', '--source', 'Test');
+    await userA.lore('resolve', 'Q-0001', '--in', 'Findings');
+    await job(userA);
+    await job(userA);
     expect(slack.texts.slice(1)).toEqual([
-      '*Priya Nair* (acme-research)\n• Answered: your question Q-0001 on Alpha (topics/alpha.md), in "Findings"',
+      '*User B* (acme-research)\n• Answered: your question Q-0001 on Alpha (topics/alpha.md), in "Findings"',
     ]);
   });
 
@@ -88,8 +90,8 @@ describe('telling people', () => {
   it('the first run only tells what is recent, and counts the rest as known', async () => {
     const { slack, open, root } = await setUp();
     const first = await notify(open());
-    expect(first.messages).toMatchObject([{ to: 'maya', about: [{ question: 'Q-0090' }] }]);
-    expect(names(slack)).toEqual(['Maya Okafor']);
+    expect(first.messages).toMatchObject([{ to: 'user-a', about: [{ question: 'Q-0090' }] }]);
+    expect(names(slack)).toEqual(['User A']);
     expect(JSON.parse(readFileSync(join(root, MEMORY), 'utf8')).told.length).toBeGreaterThan(15);
     expect((await notify(open())).status).toBe('nothing_new');
     expect(slack.texts).toHaveLength(1);
@@ -119,7 +121,7 @@ describe('telling people', () => {
     await notify(open());
     edit(RECENT, 'status: open', 'status: wontfix');
     expect((await notify(open())).messages).toMatchObject([
-      { to: 'tomas', about: [{ kind: 'answered_question', question: 'Q-0090' }] },
+      { to: 'user-f', about: [{ kind: 'answered_question', question: 'Q-0090' }] },
     ]);
   });
 
@@ -134,9 +136,9 @@ describe('telling people', () => {
     const { slack, open, edit } = await setUp();
     await notify(open());
     slack.texts.length = 0;
-    edit('topics/kafka-consumer-lag.md', /^co_owners: .*$/m, 'co_owners: [lin]');
+    edit('topics/kafka-consumer-lag.md', /^co_owners: .*$/m, 'co_owners: [user-c]');
     await notify(open());
-    expect(names(slack)).toEqual(['Lin Wei']);
+    expect(names(slack)).toEqual(['User C']);
   });
 
   it('what becomes late or stale later on', async () => {
@@ -146,7 +148,7 @@ describe('telling people', () => {
     // Q-0008 was asked on 18 November at 03:10: late from the 26th at that time.
     const result = await notify(open(later(0.8)));
     expect(result.messages).toMatchObject([
-      { to: 'omar', about: [{ kind: 'overdue_question', question: 'Q-0008' }] },
+      { to: 'user-d', about: [{ kind: 'overdue_question', question: 'Q-0008' }] },
     ]);
     expect((await notify(open(later(0.9)))).status).toBe('nothing_new');
     await notify(open(later(45)));
@@ -166,7 +168,7 @@ describe('telling people', () => {
 
   it('everyone who looks after a topic, each once', async () => {
     const { slack, open, edit, root } = await setUp();
-    edit('topics/kafka-consumer-lag.md', /^co_owners: .*$/m, 'co_owners: [lin]');
+    edit('topics/kafka-consumer-lag.md', /^co_owners: .*$/m, 'co_owners: [user-c]');
     await notify(open());
     slack.texts.length = 0;
     const path = 'questions/kafka-consumer-lag/Q-0098.md';
@@ -174,17 +176,17 @@ describe('telling people', () => {
     writeFileSync(join(root, path), text.replace('Q-0006', 'Q-0098'));
     await notify(open());
     await notify(open());
-    expect(names(slack)).toEqual(['Lin Wei', 'Omar Haddad']);
+    expect(names(slack)).toEqual(['User C', 'User D']);
   });
 
   it('nothing to people who muted it, then or after they change their mind', async () => {
     const { slack, open, edit, root } = await setUp();
-    edit('lore.config.yaml', 'notifications:', 'notifications:\n  mute: { maya: all }');
+    edit('lore.config.yaml', 'notifications:', 'notifications:\n  mute: { user-a: all }');
     expect((await notify(open(), { since: '4w' })).messages.map(({ to }) => to)).not.toContain(
-      'maya',
+      'user-a',
     );
-    expect(names(slack)).not.toContain('Maya Okafor');
-    edit('lore.config.yaml', '{ maya: all }', '{}');
+    expect(names(slack)).not.toContain('User A');
+    edit('lore.config.yaml', '{ user-a: all }', '{}');
     expect((await notify(open())).status).toBe('nothing_new');
     const text = readFileSync(join(root, 'questions/bigquery-cost-optimization/Q-0001.md'), 'utf8');
     writeFileSync(
@@ -192,7 +194,7 @@ describe('telling people', () => {
       text.replace('Q-0001', 'Q-0097'),
     );
     await notify(open());
-    expect(names(slack).at(-1)).toBe('Maya Okafor');
+    expect(names(slack).at(-1)).toBe('User A');
   });
 });
 
@@ -255,17 +257,17 @@ describe('when Slack does not take it', () => {
 
   it('only those who missed it hear of it in the next run', async () => {
     const { slack, open, edit } = await setUp();
-    edit('topics/ai-coding-assistant-rollout.md', /^co_owners: .*$/m, 'co_owners: [lin]');
+    edit('topics/ai-coding-assistant-rollout.md', /^co_owners: .*$/m, 'co_owners: [user-c]');
     slack.answers.push(
       (response) => {
-        slack.texts.push('*Lin Wei*');
+        slack.texts.push('*User A*');
         response.end('ok');
       },
       says(500, ''),
     );
-    expect((await notify(open())).messages.map(({ to }) => to)).toEqual(['lin', 'maya']);
+    expect((await notify(open())).messages.map(({ to }) => to)).toEqual(['user-a', 'user-c']);
     await notify(open());
-    expect(names(slack)).toEqual(['Lin Wei', 'Maya Okafor']);
+    expect(names(slack)).toEqual(['User A', 'User C']);
   });
 
   it('waits when it is asked to, once', async () => {
@@ -377,13 +379,13 @@ describe('where it goes', () => {
   });
 
   it('a real address in the shared config does not get shared', async () => {
-    const [maya] = (await makeTeam('maya')) as [Clone];
+    const [userA] = (await makeTeam('user-a')) as [Clone];
     const address = `https://hooks.slack.com/${'services'}/T000/B000/${'x'.repeat(24)}`;
-    maya.write(
+    userA.write(
       'lore.config.yaml',
-      `${maya.read('lore.config.yaml')}notifications:\n  slack_webhook: ${address}\n`,
+      `${userA.read('lore.config.yaml')}notifications:\n  slack_webhook: ${address}\n`,
     );
-    const { code, err } = await cli(maya.root, ['sync'], { user: 'maya' });
+    const { code, err } = await cli(userA.root, ['sync'], { user: 'user-a' });
     expect(code).toBe(1);
     expect(err).toContain('Slack webhook');
     expect(err).not.toContain(address);
@@ -397,7 +399,7 @@ describe('a dry run', () => {
       env: { LORE_SLACK_WEBHOOK: slack.url },
     });
     expect(code).toBe(0);
-    expect(out).toContain('*Maya Okafor* (acme-research)\n• New question on');
+    expect(out).toContain('*User A* (acme-research)\n• New question on');
     expect(out).toMatch(/\n\nWould tell 5 people\. Nothing was sent\.\n$/);
     expect(slack.requests).toEqual([]);
     expect(existsSync(join(root, MEMORY))).toBe(false);
@@ -432,7 +434,7 @@ describe('the memory', () => {
       expect(result.warnings).toEqual([
         '.lore/notified.json could not be read, so only what is recent counts as new.',
       ]);
-      expect(names(slack)).toEqual(['Maya Okafor']);
+      expect(names(slack)).toEqual(['User A']);
       expect((await notify(open())).status).toBe('nothing_new');
     },
   );
@@ -449,15 +451,15 @@ describe('the memory', () => {
   });
 
   it('holds no text, and is not shared', async () => {
-    const [maya] = (await makeTeam('maya')) as [Clone];
+    const [userA] = (await makeTeam('user-a')) as [Clone];
     const slack = await slackStandIn();
     const env = { LORE_SLACK_WEBHOOK: slack.url };
-    await maya.lore('ask', 'alpha', 'Is this private?');
-    await cli(maya.root, ['notify'], { env });
-    expect(maya.read(MEMORY)).not.toContain('private');
-    expect(maya.git('status', '--porcelain', '--ignored')).toContain('!! .lore/');
-    await maya.sync();
-    expect(maya.git('ls-files')).not.toContain('notified');
+    await userA.lore('ask', 'alpha', 'Is this private?');
+    await cli(userA.root, ['notify'], { env });
+    expect(userA.read(MEMORY)).not.toContain('private');
+    expect(userA.git('status', '--porcelain', '--ignored')).toContain('!! .lore/');
+    await userA.sync();
+    expect(userA.git('ls-files')).not.toContain('notified');
   });
 });
 

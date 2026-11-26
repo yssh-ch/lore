@@ -2,7 +2,7 @@
 id: tp_01KV8WKDZ67KQGD4RB0P56112C
 title: Embedding model selection
 slug: embedding-model-selection
-owner: priya
+owner: user-b
 co_owners: []
 status: stable
 tags: [ai, embeddings, search]
@@ -36,5 +36,5 @@ related: [rag-chunking-strategies]
 
 ## Changelog
 
-- 2026-08-01 — @priya marked stable
-- 2026-03-27 — @priya created the topic
+- 2026-08-01 — @user-b marked stable
+- 2026-03-27 — @user-b created the topic

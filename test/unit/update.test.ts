@@ -47,7 +47,7 @@ describe('replaceSection', () => {
 });
 
 describe('updateTopic', () => {
-  const update = (root: string, input: object, user = 'omar') =>
+  const update = (root: string, input: object, user = 'user-d') =>
     updateTopic(openAs(root, user), { slug: SLUG, ...input } as never);
 
   it('replaces one section, sets updated and logs it; nothing else changes', () => {
@@ -70,7 +70,7 @@ describe('updateTopic', () => {
       before
         .replace(old, '- One thing.\n- Another.')
         .replace('updated: 2026-11-20', 'updated: 2026-11-25')
-        .replace('## Changelog\n\n', '## Changelog\n\n- 2026-11-25 — @omar updated TL;DR\n'),
+        .replace('## Changelog\n\n', '## Changelog\n\n- 2026-11-25 — @user-d updated TL;DR\n'),
     );
   });
 
@@ -98,7 +98,7 @@ describe('updateTopic', () => {
 
   it('adds a template section the topic lacks, in its place', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'sofia');
+    const ws = openAs(root, 'user-e');
     updateTopic(ws, {
       slug: 'soc2-evidence-collection',
       section: 'Decisions',
@@ -189,11 +189,11 @@ describe('updateTopic', () => {
   it('is for the owner and co-owners', () => {
     const root = copyFixture('workspace');
     const before = read(root);
-    const error = errorFrom(() => update(root, { section: 'TL;DR', content: 'x' }, 'maya'));
+    const error = errorFrom(() => update(root, { section: 'TL;DR', content: 'x' }, 'user-a'));
     expect(error.code).toBe('NOT_OWNER');
     expect(read(root)).toBe(before);
     const co = { slug: 'dbt-incremental-models', section: 'TL;DR', content: '- x' };
-    expect(() => updateTopic(openAs(root, 'lin'), co)).not.toThrow();
+    expect(() => updateTopic(openAs(root, 'user-c'), co)).not.toThrow();
   });
 
   it('writes LF endings', () => {
@@ -207,7 +207,7 @@ describe('lore update', () => {
   it('takes the content as an argument or from standard input', async () => {
     const root = copyFixture('workspace');
     const run = (argv: string[], input?: string) =>
-      cli(root, ['update', SLUG, ...argv], { user: 'omar', input });
+      cli(root, ['update', SLUG, ...argv], { user: 'user-d', input });
     expect((await run(['TL;DR', '- From an argument.'])).out).toBe(
       'Updated TL;DR of topics/kafka-consumer-lag.md: 1 line added, 3 removed.\n',
     );

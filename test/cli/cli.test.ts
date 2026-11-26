@@ -43,16 +43,16 @@ describe('help', () => {
 
 describe('human output', () => {
   it('list', async () => {
-    const { out, code } = await cli(copyFixture('workspace'), ['list', '--owner', 'omar']);
+    const { out, code } = await cli(copyFixture('workspace'), ['list', '--owner', 'user-d']);
     expect(code).toBe(0);
     expect(out).toBe(
       [
-        '●  change-data-capture-options   @omar  active  2026-11-15',
-        '●  kafka-consumer-lag            @omar  active  2026-11-20  1 open',
-        '●  passkey-authentication        @omar  active  2026-11-21  2 open',
-        '◆  postgres-index-tuning         @omar  stable  2026-11-01',
-        '●  postgres-logical-replication  @omar  active  2026-11-16  1 open',
-        '◐  redis-caching-patterns        @omar  stale   2026-04-30',
+        '●  change-data-capture-options   @user-d  active  2026-11-15',
+        '●  kafka-consumer-lag            @user-d  active  2026-11-20  1 open',
+        '●  passkey-authentication        @user-d  active  2026-11-21  2 open',
+        '◆  postgres-index-tuning         @user-d  stable  2026-11-01',
+        '●  postgres-logical-replication  @user-d  active  2026-11-16  1 open',
+        '◐  redis-caching-patterns        @user-d  stale   2026-04-30',
         '6 topics',
         '',
       ].join('\n'),
@@ -63,13 +63,13 @@ describe('human output', () => {
     const { out, code } = await cli(copyFixture('workspace'), ['search', 'kafka lag']);
     expect(code).toBe(0);
     expect(out).toMatch(
-      /^● {2}kafka-consumer-lag {2}@omar {2}active {2}2026-11-20 {2}1 open\n {3}Kafka consumer lag\n {3}\S.*time lag.*\n1 match\n$/,
+      /^● {2}kafka-consumer-lag {2}@user-d {2}active {2}2026-11-20 {2}1 open\n {3}Kafka consumer lag\n {3}\S.*time lag.*\n1 match\n$/,
     );
   });
 
   it('search takes a limit and filters', async () => {
     const root = copyFixture('workspace');
-    const argv = ['search', 'cost', '--owner', '@tomas', '--status', 'active', '--limit', '1'];
+    const argv = ['search', 'cost', '--owner', '@user-f', '--status', 'active', '--limit', '1'];
     const { out } = await cli(root, argv);
     expect(out).toContain('kubernetes-cost-visibility');
     expect(out).toContain('1 match\n');
@@ -81,12 +81,12 @@ describe('human output', () => {
     const root = copyFixture('workspace');
     expect((await cli(root, ['check', 'redis caching'])).out).toBe(
       [
-        'ask_owner  "Redis caching patterns" by @omar covers this but is stale (reviewed 2026-04-30). Read it, then ask @omar to refresh it.',
+        'ask_owner  "Redis caching patterns" by @user-d covers this but is stale (reviewed 2026-04-30). Read it, then ask @user-d to refresh it.',
         'Next: lore read redis-caching-patterns',
         '',
-        '◐  redis-caching-patterns  @omar   stale   2026-04-30  score 1.00',
-        '◆  github-actions-caching  @lin    stable  2026-10-28  score 0.40',
-        '●  llm-prompt-caching      @priya  active  2026-11-22  score 0.40',
+        '◐  redis-caching-patterns  @user-d  stale   2026-04-30  score 1.00',
+        '◆  github-actions-caching  @user-c  stable  2026-10-28  score 0.40',
+        '●  llm-prompt-caching      @user-b  active  2026-11-22  score 0.40',
         '',
       ].join('\n'),
     );
@@ -101,7 +101,7 @@ describe('human output', () => {
     const { out } = await cli(copyFixture('workspace'), ['read', 'dbt-incremental-models']);
     expect(out.split('\n').slice(0, 7)).toEqual([
       'dbt incremental models',
-      '● active · @priya · co-owners @lin · reviewed 2026-11-12 · 1 open question',
+      '● active · @user-b · co-owners @user-c · reviewed 2026-11-12 · 1 open question',
       expect.stringMatching(/^Incremental strategies in dbt/),
       'tags: dbt, modeling, performance',
       'related: bigquery-materialized-views, dbt-semantic-layer',
@@ -121,9 +121,9 @@ describe('human output', () => {
     const { out } = await cli(root, ['read', 'bigquery-cost-optimization']);
     expect(out.split('\n').slice(-8)).toEqual([
       'Open questions from teammates',
-      '  ? Q-0002  @sofia, 5 days ago, high priority',
+      '  ? Q-0002  @user-e, 5 days ago, high priority',
       '    Which five tables did you apply the partition filter to? Finance wants to repeat this.',
-      '  ? Q-0001  @priya, 6 days ago',
+      '  ? Q-0001  @user-b, 6 days ago',
       '    Does this still hold if we move to editions pricing instead of on-demand?',
       '',
       '    Context: we are evaluating a switch next quarter.',
@@ -133,8 +133,8 @@ describe('human output', () => {
   });
 
   it('whoami', async () => {
-    const { out } = await cli(copyFixture('workspace'), ['whoami'], { user: 'lin' });
-    expect(out).toBe('You are @lin (Lin Wei).\n');
+    const { out } = await cli(copyFixture('workspace'), ['whoami'], { user: 'user-c' });
+    expect(out).toBe('You are @user-c (User C).\n');
   });
 
   it('ask, ack, resolve and review report one line each', async () => {
@@ -142,7 +142,7 @@ describe('human output', () => {
     const run = async (user: string, ...argv: string[]) => (await cli(root, argv, { user })).out;
     expect(
       await run(
-        'sofia',
+        'user-e',
         'ask',
         'iceberg-table-format',
         'Why?',
@@ -151,24 +151,25 @@ describe('human output', () => {
         '--priority',
         'low',
       ),
-    ).toBe('Asked Q-0017 on "Iceberg table format". @lin sees it after the next sync.\n');
-    expect(await run('lin', 'ack', '17')).toBe(
-      'Acknowledged Q-0017. @sofia sees it after the next sync.\n',
+    ).toBe('Asked Q-0017 on "Iceberg table format". @user-c sees it after the next sync.\n');
+    expect(await run('user-c', 'ack', '17')).toBe(
+      'Acknowledged Q-0017. @user-e sees it after the next sync.\n',
     );
-    expect(await run('lin', 'resolve', 'Q-0017', '--in', 'Findings')).toBe(
-      'Resolved Q-0017: answered in "Findings". @sofia sees it after the next sync.\n',
+    expect(await run('user-c', 'resolve', 'Q-0017', '--in', 'Findings')).toBe(
+      'Resolved Q-0017: answered in "Findings". @user-e sees it after the next sync.\n',
     );
-    expect(await run('lin', 'resolve', 'Q-0004', '--wontfix', 'No time.')).toBe(
-      'Closed Q-0004 without an answer. @lin sees it after the next sync.\n',
+    expect(await run('user-c', 'resolve', 'Q-0004', '--wontfix', 'No time.')).toBe(
+      'Closed Q-0004 without an answer. @user-c sees it after the next sync.\n',
     );
-    expect(await run('lin', 'review', 'parquet-file-sizing')).toBe(
+    expect(await run('user-c', 'review', 'parquet-file-sizing')).toBe(
       'Marked topics/parquet-file-sizing.md as reviewed today.\n',
     );
   });
 
   it('resolve needs exactly one of --in and --wontfix', async () => {
     const root = copyFixture('workspace');
-    const run = (...argv: string[]) => cli(root, ['resolve', 'Q-0006', ...argv], { user: 'omar' });
+    const run = (...argv: string[]) =>
+      cli(root, ['resolve', 'Q-0006', ...argv], { user: 'user-d' });
     expect((await run()).err).toContain('answered_in is required');
     expect((await run('--in', 'Findings', '--wontfix', 'x')).err).toContain('only applies to');
   });
@@ -176,10 +177,10 @@ describe('human output', () => {
   it('questions', async () => {
     const root = copyFixture('workspace');
     const list = async (...argv: string[]) =>
-      (await cli(root, ['questions', ...argv], { user: 'omar' })).out;
+      (await cli(root, ['questions', ...argv], { user: 'user-d' })).out;
     expect(await list('--mine', '--status', 'acknowledged')).toBe(
       [
-        '  … Q-0011  @sofia, 2 days ago, high priority, acknowledged, on passkey-authentication',
+        '  … Q-0011  @user-e, 2 days ago, high priority, acknowledged, on passkey-authentication',
         '    What does support do when someone loses every device?',
         '1 acknowledged question',
         '',
@@ -193,20 +194,20 @@ describe('human output', () => {
 
   it('attention', async () => {
     const root = copyFixture('workspace');
-    const { out } = await cli(root, ['attention'], { user: 'lin' });
+    const { out } = await cli(root, ['attention'], { user: 'user-c' });
     expect(out).toBe(
       [
         'Waiting for you: 1 acknowledged question, 2 stale topics.',
         '',
         'dbt incremental models (dbt-incremental-models)',
-        '  … Q-0004  @lin, 19 days ago, acknowledged',
+        '  … Q-0004  @user-c, 19 days ago, acknowledged',
         '    How do we test incremental logic without a full copy of production?',
         '',
         'lore ack <Q-id>, then lore resolve <Q-id> --in "<section>"',
         '',
         'Stale topics',
-        '  ◐  parquet-file-sizing                 @lin  stale  2026-05-28',
-        '  ◐  github-actions-self-hosted-runners  @lin  stale  2026-07-02',
+        '  ◐  parquet-file-sizing                 @user-c  stale  2026-05-28',
+        '  ◐  github-actions-self-hosted-runners  @user-c  stale  2026-07-02',
         '',
         'Still accurate? lore review <slug>',
         '',
@@ -215,7 +216,7 @@ describe('human output', () => {
   });
 
   it('finding', async () => {
-    const { out } = await cli(copyFixture('workspace'), FINDING, { user: 'omar' });
+    const { out } = await cli(copyFixture('workspace'), FINDING, { user: 'user-d' });
     expect(out).toBe(
       'Added a finding (high) to topics/kafka-consumer-lag.md.\n' +
         '  [^s3] example.com/new — https://example.com/new — retrieved 2026-11-25\n',
@@ -236,7 +237,7 @@ describe('human output', () => {
         '--related',
         'kafka-consumer-lag',
       ],
-      { user: 'omar' },
+      { user: 'user-d' },
     );
     const text = readFileSync(join(root, 'topics/stream-joins.md'), 'utf8');
     expect(text).toContain('tags: [kafka, streaming]\n');
@@ -314,7 +315,7 @@ describe('--json', () => {
     ['reindex', ['reindex'], 'topics'],
     ['init', ['init'], 'kept'],
   ])('%s has a message and its data', async (_, argv, key) => {
-    const { out } = await cli(copyFixture('workspace'), [...argv, '--json'], { user: 'omar' });
+    const { out } = await cli(copyFixture('workspace'), [...argv, '--json'], { user: 'user-d' });
     const result = JSON.parse(out);
     expect(result.message).toEqual(expect.any(String));
     expect(result).toHaveProperty(key);
@@ -329,10 +330,10 @@ describe('--json', () => {
     };
     expect(await codeOf(['read', 'nope'])).toBe('NOT_FOUND');
     expect(await codeOf(['read', '../x'])).toBe('INVALID_INPUT');
-    expect(await codeOf(FINDING, 'maya')).toBe('NOT_OWNER');
-    expect(await codeOf(FINDING, 'zoe')).toBe('INVALID_INPUT');
+    expect(await codeOf(FINDING, 'user-a')).toBe('NOT_OWNER');
+    expect(await codeOf(FINDING, 'user-g')).toBe('INVALID_INPUT');
     expect(await codeOf(FINDING)).toBe('INVALID_INPUT');
-    expect(await codeOf(['finding', 'kafka-consumer-lag', 'x'], 'omar')).toBe('INVALID_INPUT');
+    expect(await codeOf(['finding', 'kafka-consumer-lag', 'x'], 'user-d')).toBe('INVALID_INPUT');
     expect(await codeOf(['search', '???'])).toBe('INVALID_INPUT');
     expect(await codeOf(['check', ''])).toBe('INVALID_INPUT');
     rmSync(join(root, '.lore'), { recursive: true, force: true });
@@ -349,10 +350,10 @@ describe('--json', () => {
 
 describe('errors', () => {
   it('go to stderr with their code', async () => {
-    const { code, out, err } = await cli(copyFixture('workspace'), FINDING, { user: 'maya' });
+    const { code, out, err } = await cli(copyFixture('workspace'), FINDING, { user: 'user-a' });
     expect(code).toBe(1);
     expect(out).toBe('');
-    expect(err).toMatch(/^Only @omar can edit .* \(NOT_OWNER\)\n$/);
+    expect(err).toMatch(/^Only @user-d can edit .* \(NOT_OWNER\)\n$/);
   });
 
   it('say how to start outside a workspace', async () => {
@@ -366,7 +367,7 @@ describe('the editor', () => {
     const root = copyFixture('workspace');
     const opened: string[] = [];
     await cli(root, argv, {
-      user: 'maya',
+      user: 'user-a',
       edit: (path) => {
         opened.push(path.slice(root.length + 1));
         writeFileSync(path, readFileSync(path, 'utf8').replace('summary: ""', 'summary: Typed.'));
@@ -392,7 +393,7 @@ describe('the editor', () => {
 describe('text that starts with a dash', () => {
   it('is text, wherever options are', async () => {
     const root = copyFixture('workspace');
-    const run = async (...argv: string[]) => (await cli(root, argv, { user: 'omar' })).code;
+    const run = async (...argv: string[]) => (await cli(root, argv, { user: 'user-d' })).code;
     const slug = 'kafka-consumer-lag';
     expect(await run('finding', slug, '- a bullet', '--confidence', 'low')).toBe(0);
     expect(await run('finding', '--confidence', 'low', slug, '- another\n- two')).toBe(0);
@@ -408,7 +409,7 @@ describe('text that starts with a dash', () => {
     const root = copyFixture('workspace');
     expect((await cli(root, ['list', '--stael'])).err).toContain('unknown option');
     const update = ['update', 'kafka-consumer-lag', 'TL;DR', '--jsno'];
-    expect((await cli(root, update, { user: 'omar' })).err).toContain('unknown option');
+    expect((await cli(root, update, { user: 'user-d' })).err).toContain('unknown option');
   });
 });
 

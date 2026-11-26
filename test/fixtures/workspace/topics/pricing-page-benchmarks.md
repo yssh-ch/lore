@@ -2,7 +2,7 @@
 id: tp_01KTRGYP1EAWHX39CR0F8KYRFF
 title: Pricing page benchmarks
 slug: pricing-page-benchmarks
-owner: sofia
+owner: user-e
 co_owners: []
 status: stable
 tags: [pricing, marketing, benchmarks]
@@ -35,5 +35,5 @@ related: [usage-based-billing-models]
 
 ## Changelog
 
-- 2026-10-19 — @sofia re-ran the survey
-- 2026-05-25 — @sofia created the topic
+- 2026-10-19 — @user-e re-ran the survey
+- 2026-05-25 — @user-e created the topic

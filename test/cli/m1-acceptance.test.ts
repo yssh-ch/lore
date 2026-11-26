@@ -18,7 +18,7 @@ it('M1 acceptance', { timeout: 30_000 }, () => {
   const lore = (...args: string[]) => {
     const result = spawnSync(process.execPath, [binary, ...args], {
       cwd: root,
-      env: cleanEnv({ LORE_USER: 'maya' }),
+      env: cleanEnv({ LORE_USER: 'user-a' }),
       encoding: 'utf8',
     });
     return { code: result.status, output: result.stdout + result.stderr };
@@ -52,7 +52,9 @@ it('M1 acceptance', { timeout: 30_000 }, () => {
   expect(data.updated).not.toBe('2020-01-01');
   expect(body).toMatch(/\(medium\) Recall differs little at our size\. \[\^s1\]$/m);
   expect(body).toMatch(/^\[\^s1\]: Bake-off — https:\/\/example\.com\/bakeoff — retrieved /m);
-  expect(body).toMatch(/@maya added a finding \(medium\)[^\n]*\n[^\n]*@maya created the topic$/m);
+  expect(body).toMatch(
+    /@user-a added a finding \(medium\)[^\n]*\n[^\n]*@user-a created the topic$/m,
+  );
   expect(lore('read', 'vector-databases').output).toContain('Recall differs little');
 
   // Lint passes on a clean workspace.

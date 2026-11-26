@@ -53,7 +53,7 @@ let workspace: Workspace;
 beforeAll(() => {
   const root = mkdtempSync(join(tmpdir(), 'lore-search-'));
   cpSync(join(FIXTURES, 'workspace'), root, { recursive: true });
-  workspace = openAs(root, 'maya');
+  workspace = openAs(root, 'user-a');
 });
 afterAll(() => rmSync(workspace.root, { recursive: true, force: true }));
 
@@ -122,17 +122,17 @@ describe('the three recommendations', () => {
     const result = check({ query: 'reduce BigQuery spend' });
     expect(result.recommendation).toBe('read_existing');
     expect(result.message).toBe(
-      '"BigQuery cost optimization" by @maya covers this (reviewed 2026-11-18). Read it instead of researching again.',
+      '"BigQuery cost optimization" by @user-a covers this (reviewed 2026-11-18). Read it instead of researching again.',
     );
     expect(check({ query: 'terraform state' }).matches[0]?.status).toBe('stable');
     expect(check({ query: 'terraform state' }).recommendation).toBe('read_existing');
   });
 
   it.each([
-    ['past its review date', 'redis caching', 'is stale (reviewed 2026-04-30)', '@omar'],
-    ['marked stale', 'self-hosted runners', 'is stale (reviewed 2026-07-02)', '@lin'],
-    ['a draft', 'dbt semantic layer', 'is still a draft', '@priya'],
-    ['archived', 'onboarding email experiments', 'is archived', '@sofia'],
+    ['past its review date', 'redis caching', 'is stale (reviewed 2026-04-30)', '@user-d'],
+    ['marked stale', 'self-hosted runners', 'is stale (reviewed 2026-07-02)', '@user-c'],
+    ['a draft', 'dbt semantic layer', 'is still a draft', '@user-b'],
+    ['archived', 'onboarding email experiments', 'is archived', '@user-e'],
   ])('ask_owner: a strong match that is %s', (_, query, reason, owner) => {
     const result = check({ query });
     expect(result.recommendation).toBe('ask_owner');
@@ -145,7 +145,7 @@ describe('the three recommendations', () => {
     const result = check({ query: 'Postgres vacuum tuning' });
     expect(result).toMatchObject({ recommendation: 'create_new', topic: null });
     expect(result.matches[0]?.slug).toBe('postgres-index-tuning');
-    expect(result.message).toContain('The closest is "Postgres index tuning" by @omar');
+    expect(result.message).toContain('The closest is "Postgres index tuning" by @user-d');
   });
 
   it('create_new: nothing at all', () => {
@@ -162,7 +162,7 @@ describe('the three recommendations', () => {
     expect(check({ query: 'kafka consumer lag' }).matches[0]).toEqual({
       slug: 'kafka-consumer-lag',
       title: 'Kafka consumer lag',
-      owner: 'omar',
+      owner: 'user-d',
       status: 'active',
       stale: false,
       reviewed: '2026-11-20',
@@ -175,7 +175,7 @@ describe('the three recommendations', () => {
 
   it('of equally good matches, prefers one that can be read as it is', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'maya');
+    const ws = openAs(root, 'user-a');
     const { path } = createTopic(ws, {
       title: 'Caching patterns in Redis',
       summary: 'Newer notes.',
@@ -205,7 +205,7 @@ describe('the three recommendations', () => {
 describe('configuration', () => {
   it('strong_match_threshold decides what is strong', () => {
     const root = copyFixture('workspace');
-    const recommend = (query: string) => check({ query }, openAs(root, 'maya')).recommendation;
+    const recommend = (query: string) => check({ query }, openAs(root, 'user-a')).recommendation;
     expect(recommend('Postgres vacuum tuning')).toBe('create_new'); // scores 0.57
     setConfig(root, 'strong_match_threshold: 0.65', 'strong_match_threshold: 0.57');
     expect(recommend('Postgres vacuum tuning')).toBe('read_existing');
@@ -216,7 +216,7 @@ describe('configuration', () => {
 
   it('max_results limits the matches', () => {
     const root = copyFixture('workspace');
-    const count = () => check({ query: 'cost' }, openAs(root, 'maya')).matches.length;
+    const count = () => check({ query: 'cost' }, openAs(root, 'user-a')).matches.length;
     expect(count()).toBe(5);
     setConfig(root, 'max_results: 5', 'max_results: 2');
     expect(count()).toBe(2);
@@ -225,7 +225,7 @@ describe('configuration', () => {
   it('stale_after_days moves a topic between read_existing and ask_owner', () => {
     const root = copyFixture('workspace');
     setConfig(root, 'stale_after_days: 60', 'stale_after_days: 400');
-    const result = check({ query: 'redis caching' }, openAs(root, 'maya'));
+    const result = check({ query: 'redis caching' }, openAs(root, 'user-a'));
     expect(result.recommendation).toBe('read_existing');
   });
 });
@@ -262,9 +262,9 @@ describe('a small workspace', () => {
     mkdirSync(join(root, 'topics'));
     writeFileSync(
       join(root, 'lore.config.yaml'),
-      'workspace: w\nmembers:\n  - handle: maya\n    name: Maya\n',
+      'workspace: w\nmembers:\n  - handle: user-a\n    name: User A\n',
     );
-    return openAs(root, 'maya');
+    return openAs(root, 'user-a');
   };
 
   it('with no topics says to be the first', () => {
@@ -314,7 +314,7 @@ describe('search', () => {
 
   it('ranks a word in the title above the same word repeated in a body', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'maya');
+    const ws = openAs(root, 'user-a');
     const body = join(root, 'topics/iceberg-table-format.md');
     writeFileSync(body, `${readFileSync(body, 'utf8')}\n${'zebra '.repeat(20)}\n`);
     createTopic(ws, { title: 'Zebra', summary: 'S.' });
@@ -332,7 +332,7 @@ describe('search', () => {
 
   it('ignores accents in both directions', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'maya');
+    const ws = openAs(root, 'user-a');
     createTopic(ws, { title: 'Café loyalty', summary: 'Señor.' });
     expect(slugs({ query: 'cafe' }, ws)).toEqual(['cafe-loyalty']);
     expect(slugs({ query: 'SEÑOR' }, ws)).toEqual(['cafe-loyalty']);
@@ -344,7 +344,7 @@ describe('search', () => {
   });
 
   it('takes the same filters as list', () => {
-    expect(slugs({ query: 'cost', filters: { owner: 'tomas' } }).sort()).toEqual([
+    expect(slugs({ query: 'cost', filters: { owner: 'user-f' } }).sort()).toEqual([
       'airflow-vs-dagster',
       'kubernetes-cost-visibility',
       'snowflake-warehouse-sizing',
@@ -355,18 +355,18 @@ describe('search', () => {
     ]);
     expect(slugs({ query: 'dbt', filters: { status: 'draft' } })).toEqual(['dbt-semantic-layer']);
     expect(slugs({ query: 'cost', filters: { tag: 'LLM' } })).toEqual(['llm-prompt-caching']);
-    expect(slugs({ query: 'cost', filters: { owner: 'tomas', tag: 'kafka' } })).toEqual([]);
+    expect(slugs({ query: 'cost', filters: { owner: 'user-f', tag: 'kafka' } })).toEqual([]);
   });
 
   it('applies the limit after the filters', () => {
-    const filters = { owner: 'tomas' };
+    const filters = { owner: 'user-f' };
     expect(slugs({ query: 'cost', filters, limit: 2 })).toEqual(
       slugs({ query: 'cost', filters }).slice(0, 2),
     );
   });
 
   it('still finds topics whose frontmatter is broken', () => {
-    const ws = openAs(copyFixture('bad-workspace'), 'maya');
+    const ws = openAs(copyFixture('bad-workspace'), 'user-a');
     const [result] = search({ query: 'dropped by hand' }, ws).results;
     expect(result).toMatchObject({ slug: 'no-frontmatter', has_problems: true });
   });
@@ -455,7 +455,7 @@ describe('freshness', () => {
 
   it('sees edits made by hand, new files and deleted files without a reindex', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'maya');
+    const ws = openAs(root, 'user-a');
     expect(slugs({ query: 'zebra' }, ws)).toEqual([]);
 
     writeFileSync(topic(root), `${readFileSync(topic(root), 'utf8')}\nA zebra.\n`);
@@ -471,7 +471,7 @@ describe('freshness', () => {
 
   it('sees a change that keeps both the size and the modification time', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'maya');
+    const ws = openAs(root, 'user-a');
     const base = readFileSync(topic(root), 'utf8');
     const instant = new Date(); // some file systems only record whole seconds
     for (const word of ['aaaa', 'bbbb', 'cccc']) {
@@ -483,7 +483,7 @@ describe('freshness', () => {
   });
 
   it('sees what Lore itself just wrote', () => {
-    const ws = openAs(copyFixture('workspace'), 'omar');
+    const ws = openAs(copyFixture('workspace'), 'user-d');
     addFinding(ws, {
       slug: 'kafka-consumer-lag',
       text: 'Zebra partitions.',
@@ -494,7 +494,7 @@ describe('freshness', () => {
   });
 
   it('needs no reindex first, and gives the same answers after one', () => {
-    const ws = openAs(copyFixture('workspace'), 'maya');
+    const ws = openAs(copyFixture('workspace'), 'user-a');
     const before = search({ query: 'cost performance' }, ws);
     reindex(ws);
     expect(search({ query: 'cost performance' }, ws)).toEqual(before);
@@ -503,7 +503,7 @@ describe('freshness', () => {
   it('says STALE_INDEX rather than answering from an index it cannot update', () => {
     const root = copyFixture('workspace');
     writeFileSync(join(root, '.lore'), 'a file where the directory should be');
-    const ws = openAs(root, 'maya');
+    const ws = openAs(root, 'user-a');
     for (const run of [() => search({ query: 'kafka' }, ws), () => check({ query: 'kafka' }, ws)]) {
       expect(errorFrom(run)).toMatchObject({
         code: 'STALE_INDEX',

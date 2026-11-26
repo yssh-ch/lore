@@ -2,8 +2,8 @@
 id: tp_01KX291GJFTDYH4Q1W49V14VQ3
 title: LLM evaluation methods
 slug: llm-evaluation-methods
-owner: priya
-co_owners: [maya]
+owner: user-b
+co_owners: [user-a]
 status: active
 tags: [ai, llm, evaluation, quality]
 created: 2026-09-16
@@ -35,5 +35,5 @@ related: [rag-chunking-strategies]
 
 ## Changelog
 
-- 2026-11-17 — @maya added a finding (medium): A 50-example set runs in 90 seconds
-- 2026-09-16 — @priya created the topic
+- 2026-11-17 — @user-a added a finding (medium): A 50-example set runs in 90 seconds
+- 2026-09-16 — @user-b created the topic

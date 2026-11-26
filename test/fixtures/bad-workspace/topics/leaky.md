@@ -2,7 +2,7 @@
 id: tp_01KTEST0000000000000000006
 title: Leaky
 slug: leaky
-owner: maya
+owner: user-a
 status: active
 tags: [test]
 created: 2026-11-01
@@ -26,7 +26,7 @@ related: []
 
 ## Changelog
 
-- 2026-11-20 — @maya created the topic
+- 2026-11-20 — @user-a created the topic
 
 ## Notes
 

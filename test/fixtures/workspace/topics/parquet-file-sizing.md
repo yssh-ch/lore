@@ -2,7 +2,7 @@
 id: tp_01KX5AWY9XYPBNC7HNTZ6KXAS3
 title: Parquet file sizing
 slug: parquet-file-sizing
-owner: lin
+owner: user-c
 co_owners: []
 status: stable
 tags: [storage, parquet, performance]
@@ -41,5 +41,5 @@ related: [iceberg-table-format]
 
 ## Changelog
 
-* 2026-05-28 — @lin marked stable
-* 2026-01-16 — @lin created the topic
+* 2026-05-28 — @user-c marked stable
+* 2026-01-16 — @user-c created the topic

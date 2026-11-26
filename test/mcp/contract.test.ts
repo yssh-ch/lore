@@ -6,7 +6,7 @@ import { TOOLS } from '../../src/mcp/tools.js';
 import { cli, copyFixture, tempDir } from '../helpers.js';
 import { connect } from './connect.js';
 
-const workspace = (user = 'omar') => connect(copyFixture('workspace'), user);
+const workspace = (user = 'user-d') => connect(copyFixture('workspace'), user);
 
 /** P0 tools of spec Section 6, and what the CLI and the viewer offer besides. */
 const NAMES = [
@@ -126,12 +126,12 @@ describe('what the server advertises', () => {
   });
 });
 
-/** A valid call of each tool, as omar, in order: later ones build on earlier ones. */
+/** A valid call of each tool, as user-d, in order: later ones build on earlier ones. */
 const CALLS: [string, Record<string, unknown>][] = [
   ['check_before_research', { query: 'kafka lag', tags: ['kafka'] }],
   ['check_before_research', { query: 'GraphQL federation' }],
-  ['search_topics', { query: 'cost', limit: 3, filters: { owner: 'tomas' } }],
-  ['list_topics', { owner: 'omar', stale: true }],
+  ['search_topics', { query: 'cost', limit: 3, filters: { owner: 'user-f' } }],
+  ['list_topics', { owner: 'user-d', stale: true }],
   ['read_topic', { slug: 'passkey-authentication' }],
   ['read_topic', { slug: 'passkey-authentication', include_questions: false }],
   ['create_topic', { title: 'GraphQL federation', summary: 'S.', tags: ['api'], related: [] }],
@@ -185,9 +185,9 @@ describe('results', () => {
 
   it('are the same as the CLI prints with --json', async () => {
     const root = copyFixture('workspace');
-    const session = await connect(root, 'omar');
+    const session = await connect(root, 'user-d');
     const same = async (name: string, args: Record<string, unknown>, argv: string[]) => {
-      const { out } = await cli(root, [...argv, '--json'], { user: 'omar' });
+      const { out } = await cli(root, [...argv, '--json'], { user: 'user-d' });
       expect(await session.call(name, args)).toEqual(JSON.parse(out));
     };
     await same('check_before_research', { query: 'redis caching' }, ['check', 'redis caching']);
@@ -250,10 +250,10 @@ describe('errors', () => {
       { id: 'Q-0006', status: 'answered', answered_in: 'Nowhere' },
       'INVALID_INPUT',
     ],
-    ['get_my_attention', { user: 'maya' }, 'INVALID_INPUT'],
+    ['get_my_attention', { user: 'user-a' }, 'INVALID_INPUT'],
     ['get_topic_history', { slug: 'nope' }, 'NOT_FOUND'],
     ['get_topic_history', { slug: 'kafka-consumer-lag', limit: 0 }, 'INVALID_INPUT'],
-    ['get_team_status', { user: 'maya' }, 'INVALID_INPUT'],
+    ['get_team_status', { user: 'user-a' }, 'INVALID_INPUT'],
     ['get_digest', { since: 'lately' }, 'INVALID_INPUT'],
     ['get_digest', { write: true }, 'INVALID_INPUT'],
     // The fixture is not a git repository.
@@ -278,7 +278,7 @@ describe('errors', () => {
   it('STALE_INDEX when the index cannot be used', async () => {
     const root = copyFixture('workspace');
     writeFileSync(join(root, '.lore'), 'in the way');
-    const session = await connect(root, 'omar');
+    const session = await connect(root, 'user-d');
     for (const name of ['check_before_research', 'search_topics']) {
       expect((await session.fail(name, { query: 'kafka' })).code).toBe('STALE_INDEX');
     }
@@ -291,12 +291,12 @@ describe('errors', () => {
     await expect(session.client.callTool({ name: 'delete_everything' })).rejects.toThrow(
       /Unknown tool/,
     );
-    expect(await session.call('get_my_attention')).toMatchObject({ user: 'omar' });
+    expect(await session.call('get_my_attention')).toMatchObject({ user: 'user-d' });
   });
 
   it('a defect is a protocol error, and the session goes on', async () => {
     const root = copyFixture('workspace');
-    const session = await connect(root, 'omar');
+    const session = await connect(root, 'user-d');
     rmSync(join(root, 'topics'), { recursive: true });
     writeFileSync(join(root, 'topics'), 'a file where the directory should be');
     await expect(session.client.callTool({ name: 'list_topics' })).rejects.toThrow();
@@ -307,8 +307,8 @@ describe('errors', () => {
 describe('who and where', () => {
   it('the caller is LORE_USER', async () => {
     const root = copyFixture('workspace');
-    expect((await (await connect(root, 'lin')).call('get_my_attention')).user).toBe('lin');
-    const stranger = await connect(root, 'zoe');
+    expect((await (await connect(root, 'user-c')).call('get_my_attention')).user).toBe('user-c');
+    const stranger = await connect(root, 'user-g');
     expect((await stranger.fail('get_my_attention')).message).toContain('not a member');
     const anonymous = await connect(root);
     expect((await anonymous.fail('get_my_attention')).message).toContain('Set LORE_USER');
@@ -318,7 +318,7 @@ describe('who and where', () => {
 
   it('starts without a workspace and says so when called', async () => {
     const root = tempDir();
-    const session = await connect(root, 'maya');
+    const session = await connect(root, 'user-a');
     expect((await session.client.listTools()).tools).toHaveLength(NAMES.length);
     const error = await session.fail('get_my_attention');
     expect(error).toMatchObject({
@@ -326,16 +326,16 @@ describe('who and where', () => {
       message: expect.stringContaining('lore init'),
     });
     // The workspace may appear, and change, while the server runs.
-    await cli(root, ['init'], { user: 'maya' });
-    expect(await session.call('get_my_attention')).toMatchObject({ user: 'maya' });
+    await cli(root, ['init'], { user: 'user-a' });
+    expect(await session.call('get_my_attention')).toMatchObject({ user: 'user-a' });
   });
 
   it('LORE_WORKSPACE points elsewhere', async () => {
     const root = copyFixture('workspace');
     const elsewhere = tempDir();
-    const session = await connect(elsewhere, 'maya', { env: { LORE_WORKSPACE: root } });
+    const session = await connect(elsewhere, 'user-a', { env: { LORE_WORKSPACE: root } });
     expect((await session.call('list_topics')).topics).toHaveLength(34);
-    const wrong = await connect(elsewhere, 'maya', { env: { LORE_WORKSPACE: 'nope' } });
+    const wrong = await connect(elsewhere, 'user-a', { env: { LORE_WORKSPACE: 'nope' } });
     expect((await wrong.fail('list_topics')).message).toContain('Check LORE_WORKSPACE');
     const { out } = await cli(elsewhere, ['list', '--json'], { env: { LORE_WORKSPACE: root } });
     expect(JSON.parse(out).topics).toHaveLength(34);

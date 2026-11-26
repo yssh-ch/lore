@@ -2,7 +2,7 @@
 id: tp_01KWXJKV7W7N83XZ90YNBW2JAY
 title: Customer churn drivers
 slug: customer-churn-drivers
-owner: sofia
+owner: user-e
 co_owners: []
 status: active
 tags: [customers, churn, analytics]
@@ -36,5 +36,5 @@ related: [onboarding-email-experiments, usage-based-billing-models]
 
 ## Changelog
 
-- 2026-11-14 — @sofia added a finding (medium): Ticket count mattered only when combined
-- 2026-07-30 — @sofia created the topic
+- 2026-11-14 — @user-e added a finding (medium): Ticket count mattered only when combined
+- 2026-07-30 — @user-e created the topic

@@ -9,7 +9,7 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 cp -R test/fixtures/workspace "$WORK/acme-research"
 cd "$WORK/acme-research"
-export LORE_USER=maya
+export LORE_USER=user-a
 
 # The fixture is written for 2026-11-25. Topics that are fresh on that day are
 # dated today, so the demo looks the same whenever it runs.
@@ -39,7 +39,7 @@ lore check "GraphQL federation"
 echo
 echo "== Full-text search"
 lore search "kafka lag"
-lore search cost --owner tomas --limit 2
+lore search cost --owner user-f --limit 2
 
 echo
 echo "== Files are the truth: a hand edit is found without reindexing"

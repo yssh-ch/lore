@@ -2,7 +2,7 @@
 id: tp_01KVCPMM7Z0CJWEDXHVR70D7MS
 title: BigQuery materialized views
 slug: bigquery-materialized-views
-owner: priya
+owner: user-b
 co_owners: []
 status: active
 tags: [gcp, bigquery, performance]
@@ -46,5 +46,5 @@ related: [bigquery-cost-optimization, dbt-incremental-models]
 
 ## Changelog
 
-- 2026-11-02 — @priya added a finding (high): Views fall back to the base table
-- 2026-08-05 — @priya created the topic
+- 2026-11-02 — @user-b added a finding (high): Views fall back to the base table
+- 2026-08-05 — @user-b created the topic

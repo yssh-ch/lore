@@ -15,22 +15,22 @@ function whoIs(env: NodeJS.ProcessEnv, git: Record<string, string> = {}): string
 
 describe('currentMember', () => {
   it('uses LORE_USER first', () => {
-    expect(whoIs({ LORE_USER: 'priya' }, { 'user.name': 'Maya Okafor' })).toBe('priya');
-    expect(whoIs({ LORE_USER: ' @Priya ' })).toBe('priya');
+    expect(whoIs({ LORE_USER: 'user-b' }, { 'user.name': 'User A' })).toBe('user-b');
+    expect(whoIs({ LORE_USER: ' @User-B ' })).toBe('user-b');
   });
 
   it('falls back to the git user name, matched by name or handle', () => {
-    expect(whoIs({}, { 'user.name': 'maya okafor' })).toBe('maya');
-    expect(whoIs({}, { 'user.name': 'omar' })).toBe('omar');
+    expect(whoIs({}, { 'user.name': 'user a' })).toBe('user-a');
+    expect(whoIs({}, { 'user.name': 'user-d' })).toBe('user-d');
   });
 
   it('falls back to the git email', () => {
-    expect(whoIs({}, { 'user.name': 'M.', 'user.email': 'LIN@example.com' })).toBe('lin');
+    expect(whoIs({}, { 'user.name': 'M.', 'user.email': 'USER-C@example.com' })).toBe('user-c');
   });
 
   it('rejects an unknown LORE_USER instead of falling back', () => {
-    expect(() => whoIs({ LORE_USER: 'zoe' }, { 'user.name': 'Maya Okafor' })).toThrow(
-      /LORE_USER is "zoe", which is not a member/,
+    expect(() => whoIs({ LORE_USER: 'user-g' }, { 'user.name': 'User A' })).toThrow(
+      /LORE_USER is "user-g", which is not a member/,
     );
   });
 

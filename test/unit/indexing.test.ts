@@ -26,7 +26,7 @@ const finding = {
 describe('reindex', () => {
   it('indexes every topic and question', () => {
     const root = copyFixture('workspace');
-    expect(reindex(openAs(root, 'maya'))).toEqual({
+    expect(reindex(openAs(root, 'user-a'))).toEqual({
       message: 'Indexed 34 topics and 16 questions.',
       topics: 34,
       questions: 16,
@@ -37,14 +37,14 @@ describe('reindex', () => {
     expect(question).toMatchObject({
       kind: 'question',
       path: 'questions/kafka-consumer-lag/Q-0006.md',
-      frontmatter: { asked_by: 'tomas', status: 'open' },
+      frontmatter: { asked_by: 'user-f', status: 'open' },
       body: 'Should we re-key the orders topic, or add partitions first?\n',
     });
   });
 
   it('loses nothing when .lore is deleted', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'omar');
+    const ws = openAs(root, 'user-d');
     addFinding(ws, finding);
     reindex(ws);
     const [index, topics] = [contents(root), listTopics(ws)];
@@ -57,7 +57,7 @@ describe('reindex', () => {
 
   it('includes broken files rather than failing on them', () => {
     const root = copyFixture('bad-workspace');
-    expect(reindex(openAs(root, 'maya'))).toMatchObject({ topics: 12, questions: 8 });
+    expect(reindex(openAs(root, 'user-a'))).toMatchObject({ topics: 12, questions: 8 });
   });
 
   it.each([
@@ -75,7 +75,7 @@ describe('reindex', () => {
     const root = copyFixture('workspace');
     mkdirSync(join(root, '.lore'));
     spoil(join(root, '.lore/index.sqlite'));
-    expect(reindex(openAs(root, 'maya')).topics).toBe(34);
+    expect(reindex(openAs(root, 'user-a')).topics).toBe(34);
     expect(contents(root)).toHaveLength(50);
   });
 });
@@ -93,7 +93,7 @@ function verifyFullTextIndex(root: string): void {
 describe('the full-text index', () => {
   it('stays in step with the documents through inserts, updates and deletes', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'omar');
+    const ws = openAs(root, 'user-d');
     reindex(ws);
     verifyFullTextIndex(root);
     addFinding(ws, finding);
@@ -107,7 +107,7 @@ describe('the full-text index', () => {
 
   it('holds the text of topics, without template hints, and of questions', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'omar');
+    const ws = openAs(root, 'user-d');
     createTopic(ws, { title: 'Brand new', summary: 'S.', tags: ['a', 'b c'] });
     const docs = contents(root);
     const topic = docs.find(({ key }) => key === 'brand-new');
@@ -126,7 +126,7 @@ describe('the full-text index', () => {
     const root = copyFixture('workspace');
     const path = join(root, 'topics/odd.md');
     writeFileSync(path, '---\ntitle: [a, b]\nsummary: 12\ntags: {x: 1}\n---\nBody.\n');
-    updateIndex(openAs(root, 'maya'));
+    updateIndex(openAs(root, 'user-a'));
     expect(contents(root).find(({ key }) => key === 'odd')).toMatchObject({
       title: 'odd',
       summary: '12',
@@ -138,7 +138,7 @@ describe('the full-text index', () => {
 describe('incremental updates', () => {
   it('matches a full rebuild after writes through Lore', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'omar');
+    const ws = openAs(root, 'user-d');
     reindex(ws);
     addFinding(ws, finding);
     createTopic(ws, { title: 'Brand new', summary: 'S.' });
@@ -150,13 +150,13 @@ describe('incremental updates', () => {
 
   it('the first write builds the whole index', () => {
     const root = copyFixture('workspace');
-    addFinding(openAs(root, 'omar'), finding);
+    addFinding(openAs(root, 'user-d'), finding);
     expect(contents(root)).toHaveLength(50);
   });
 
   it('touches only files whose content changed', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'maya');
+    const ws = openAs(root, 'user-a');
     reindex(ws);
     expect(updateIndex(ws)).toEqual({ updated: [], removed: [] });
 
@@ -180,7 +180,7 @@ describe('incremental updates', () => {
   it('a failing index never fails the write', () => {
     const root = copyFixture('workspace');
     writeFileSync(join(root, '.lore'), 'a file where the directory should be');
-    const ws = openAs(root, 'omar');
+    const ws = openAs(root, 'user-d');
     const { warnings } = addFinding(ws, finding);
     expect(warnings).toEqual([expect.stringContaining('lore reindex')]);
     expect(readFileSync(join(root, 'topics/kafka-consumer-lag.md'), 'utf8')).toContain('New.');
@@ -189,7 +189,7 @@ describe('incremental updates', () => {
 
   it('reading never creates the index', () => {
     const root = copyFixture('workspace');
-    listTopics(openAs(root, 'maya'));
+    listTopics(openAs(root, 'user-a'));
     expect(existsSync(join(root, '.lore'))).toBe(false);
   });
 });

@@ -7,7 +7,7 @@ import { FIXTURES, openAs, tempDir } from '../helpers.js';
 
 type Edit = Omit<AddFindingInput, 'slug'>;
 
-const CONFIG = 'workspace: golden\nmembers:\n  - handle: maya\n    name: Maya Okafor\n';
+const CONFIG = 'workspace: golden\nmembers:\n  - handle: user-a\n    name: User A\n';
 
 function workspaceWith(topic: string): string {
   const root = tempDir();
@@ -19,7 +19,7 @@ function workspaceWith(topic: string): string {
 
 function applyEdits(input: string, edits: Edit[]): string {
   const root = workspaceWith(input);
-  for (const edit of edits) addFinding(openAs(root, 'maya'), { slug: 'topic', ...edit });
+  for (const edit of edits) addFinding(openAs(root, 'user-a'), { slug: 'topic', ...edit });
   return readFileSync(join(root, 'topics/topic.md'), 'utf8');
 }
 
@@ -105,7 +105,7 @@ describe('golden files: adding findings', () => {
 describe('golden files: new topic', () => {
   it('matches the template, with values that need YAML quoting', async () => {
     const root = workspaceWith('');
-    const { path } = createTopic(openAs(root, 'maya'), {
+    const { path } = createTopic(openAs(root, 'user-a'), {
       title: 'Costs: "on-demand" vs. slots #2',
       summary: 'What: a summary that\nneeds quoting, with a # in it.',
       tags: ['gcp', 'cost, billing', 'yes', '2026'],

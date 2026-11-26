@@ -2,7 +2,7 @@
 id: tp_01KWMVD1C8VGR3F60RVJMRB30F
 title: Kafka consumer lag
 slug: kafka-consumer-lag
-owner: omar
+owner: user-d
 co_owners: []
 status: active
 tags: [kafka, streaming, reliability]
@@ -27,7 +27,7 @@ related: [change-data-capture-options]
 
 ## Open Questions
 
-- [ ] Should we re-key the orders topic? (asked by @tomas, Q-0006)
+- [ ] Should we re-key the orders topic? (asked by @user-f, Q-0006)
 
 ## Decisions
 
@@ -38,5 +38,5 @@ related: [change-data-capture-options]
 
 ## Changelog
 
-- 2026-11-20 — @omar added a finding (medium): Two partitions carried 60% of traffic
-- 2026-08-14 — @omar created the topic
+- 2026-11-20 — @user-d added a finding (medium): Two partitions carried 60% of traffic
+- 2026-08-14 — @user-d created the topic

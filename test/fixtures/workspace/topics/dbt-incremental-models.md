@@ -2,8 +2,8 @@
 id: tp_01KWG0WETE67MTMWHA70KA47TR
 title: dbt incremental models
 slug: dbt-incremental-models
-owner: priya
-co_owners: [lin]
+owner: user-b
+co_owners: [user-c]
 status: active
 tags: [dbt, modeling, performance]
 created: 2026-07-20
@@ -27,7 +27,7 @@ related: [bigquery-materialized-views, dbt-semantic-layer]
 
 ## Open Questions
 
-- [ ] How do we test incremental logic without a full copy of production? (asked by @lin, Q-0004)
+- [ ] How do we test incremental logic without a full copy of production? (asked by @user-c, Q-0004)
 
 ## Decisions
 
@@ -38,5 +38,5 @@ related: [bigquery-materialized-views, dbt-semantic-layer]
 
 ## Changelog
 
-- 2026-11-12 — @lin added a finding (medium): Microbatch makes backfills restartable
-- 2026-07-20 — @priya created the topic
+- 2026-11-12 — @user-c added a finding (medium): Microbatch makes backfills restartable
+- 2026-07-20 — @user-b created the topic

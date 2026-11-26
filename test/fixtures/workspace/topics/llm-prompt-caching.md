@@ -2,7 +2,7 @@
 id: tp_01KTB1GBS3F7BWP4S44235QT6W
 title: LLM prompt caching
 slug: llm-prompt-caching
-owner: priya
+owner: user-b
 co_owners: []
 status: active
 tags: [ai, llm, cost, caching]
@@ -36,5 +36,5 @@ related: [rag-chunking-strategies]
 
 ## Changelog
 
-- 2026-11-22 — @priya added a finding (medium): Tool definitions count toward the prefix
-- 2026-10-06 — @priya created the topic
+- 2026-11-22 — @user-b added a finding (medium): Tool definitions count toward the prefix
+- 2026-10-06 — @user-b created the topic

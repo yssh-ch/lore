@@ -99,15 +99,15 @@ export class Clone {
 
 const CONFIG = `workspace: acme-research
 members:
-  - handle: maya
-    name: Maya Okafor
-  - handle: priya
-    name: Priya Nair
-  - handle: omar
-    name: Omar Haddad
+  - handle: user-a
+    name: User A
+  - handle: user-b
+    name: User B
+  - handle: user-d
+    name: User D
 `;
 
-/** A bare remote and one clone per person, with maya's topics "alpha" and "beta" in it. */
+/** A bare remote and one clone per person, with user-a's topics "alpha" and "beta" in it. */
 export async function makeTeam(...users: string[]): Promise<Clone[]> {
   const base = tempDir();
   const remote = join(base, 'remote.git');
@@ -119,13 +119,13 @@ export async function makeTeam(...users: string[]): Promise<Clone[]> {
     execFileSync('git', ['clone', '--quiet', remote, root], { env, stdio: 'ignore' });
     return new Clone(root, user);
   };
-  const maya = clone('maya');
-  maya.git('symbolic-ref', 'HEAD', 'refs/heads/main');
-  await maya.lore('init');
-  maya.write('lore.config.yaml', CONFIG);
-  await maya.lore('new', 'Alpha', '--summary', 'The first topic.');
-  await maya.lore('new', 'Beta', '--summary', 'The second topic.');
-  maya.commit('set up the workspace');
-  maya.git('push', '--quiet', '--set-upstream', 'origin', 'main');
-  return users.map((user) => (user === 'maya' ? maya : clone(user)));
+  const userA = clone('user-a');
+  userA.git('symbolic-ref', 'HEAD', 'refs/heads/main');
+  await userA.lore('init');
+  userA.write('lore.config.yaml', CONFIG);
+  await userA.lore('new', 'Alpha', '--summary', 'The first topic.');
+  await userA.lore('new', 'Beta', '--summary', 'The second topic.');
+  userA.commit('set up the workspace');
+  userA.git('push', '--quiet', '--set-upstream', 'origin', 'main');
+  return users.map((user) => (user === 'user-a' ? userA : clone(user)));
 }

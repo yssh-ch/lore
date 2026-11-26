@@ -2,7 +2,7 @@
 id: tp_01KVB05X2X462SH1GNE1N0K82T
 title: Postgres index tuning
 slug: postgres-index-tuning
-owner: omar
+owner: user-d
 # only the owner edits this file; ask questions instead
 co_owners: []
 status:   stable
@@ -44,5 +44,5 @@ related: []
 
 ## Changelog
 
-- 2026-11-01 — @omar re-verified
-- 2026-03-03 — @omar created the topic
+- 2026-11-01 — @user-d re-verified
+- 2026-03-03 — @user-d created the topic

@@ -2,7 +2,7 @@
 id: tp_01KXGM75RZEMX3RT2HHJX1B2D0
 title: Redis caching patterns
 slug: redis-caching-patterns
-owner: omar
+owner: user-d
 co_owners: []
 status: stable
 tags: [redis, caching, performance]
@@ -36,5 +36,5 @@ related: []
 
 ## Changelog
 
-- 2026-04-30 — @omar marked stable
-- 2025-12-04 — @omar created the topic
+- 2026-04-30 — @user-d marked stable
+- 2025-12-04 — @user-d created the topic

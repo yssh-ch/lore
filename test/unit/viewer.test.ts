@@ -5,7 +5,7 @@ import { browseTopics, listTopics, questionsByOwner, viewTopic } from '../../src
 import { LoreError } from '../../src/schemas/index.js';
 import { copyFixture, FIXTURES, openAs } from '../helpers.js';
 
-const fixture = () => openAs(join(FIXTURES, 'workspace'), 'maya');
+const fixture = () => openAs(join(FIXTURES, 'workspace'), 'user-a');
 
 function change(root: string, slug: string, from: RegExp, to: string) {
   const path = join(root, `topics/${slug}.md`);
@@ -15,23 +15,23 @@ function change(root: string, slug: string, from: RegExp, to: string) {
 describe('browseTopics', () => {
   it('lists what listTopics lists, with the same filters', () => {
     const ws = fixture();
-    for (const filters of [{}, { owner: 'lin' }, { tag: 'ci' }, { status: 'stale' as const }]) {
+    for (const filters of [{}, { owner: 'user-c' }, { tag: 'ci' }, { status: 'stale' as const }]) {
       expect(browseTopics(ws, filters).topics).toEqual(listTopics(ws, filters).topics);
     }
   });
 
   it('offers every owner, co-owner and tag to filter by, each once', () => {
     const root = copyFixture('workspace');
-    change(root, 'kafka-consumer-lag', /^co_owners: .*$/m, 'co_owners: [zoe]');
+    change(root, 'kafka-consumer-lag', /^co_owners: .*$/m, 'co_owners: [user-g]');
     change(root, 'kafka-consumer-lag', /^tags: .*$/m, 'tags: [Kafka, kafka, CI]');
-    const { owners, tags } = browseTopics(openAs(root, 'maya'));
-    expect(owners).toEqual(['lin', 'maya', 'omar', 'priya', 'sofia', 'tomas', 'zoe']);
+    const { owners, tags } = browseTopics(openAs(root, 'user-a'));
+    expect(owners).toEqual(['user-a', 'user-b', 'user-c', 'user-d', 'user-e', 'user-f', 'user-g']);
     expect(tags.filter((tag) => /^(?:kafka|ci)$/i.test(tag))).toEqual(['ci', 'kafka']);
     expect([...tags].sort()).toEqual(tags);
   });
 
   it('offers no empty owner when a file has none', () => {
-    const { owners } = browseTopics(openAs(join(FIXTURES, 'bad-workspace'), 'maya'));
+    const { owners } = browseTopics(openAs(join(FIXTURES, 'bad-workspace'), 'user-a'));
     expect(owners).not.toContain('');
   });
 
@@ -53,7 +53,7 @@ describe('viewTopic', () => {
   it('looks up related topics, including those that are not there', () => {
     const root = copyFixture('workspace');
     change(root, 'kafka-consumer-lag', /^related: .*$/m, 'related: [redis-caching-patterns, nope]');
-    expect(viewTopic(openAs(root, 'maya'), { slug: 'kafka-consumer-lag' }).related).toEqual([
+    expect(viewTopic(openAs(root, 'user-a'), { slug: 'kafka-consumer-lag' }).related).toEqual([
       { slug: 'redis-caching-patterns', title: 'Redis caching patterns', status: 'stale' },
       { slug: 'nope', title: null, status: null },
     ]);
@@ -63,7 +63,13 @@ describe('viewTopic', () => {
 describe('questionsByOwner', () => {
   it('groups by owner, then topic, with the most pressing first', () => {
     const { owners } = questionsByOwner(fixture());
-    expect(owners.map(({ owner }) => owner)).toEqual(['maya', 'omar', 'priya', 'sofia', 'tomas']);
+    expect(owners.map(({ owner }) => owner)).toEqual([
+      'user-a',
+      'user-b',
+      'user-d',
+      'user-e',
+      'user-f',
+    ]);
     expect(owners[0]?.topics[0]).toMatchObject({
       slug: 'bigquery-cost-optimization',
       title: 'BigQuery cost optimization',
@@ -76,7 +82,7 @@ describe('questionsByOwner', () => {
     mkdirSync(join(root, 'questions/gone'));
     const text = readFileSync(join(root, 'questions/kafka-consumer-lag/Q-0006.md'), 'utf8');
     writeFileSync(join(root, 'questions/gone/Q-0099.md'), text.replaceAll('Q-0006', 'Q-0099'));
-    expect(questionsByOwner(openAs(root, 'maya')).owners.at(-1)).toMatchObject({
+    expect(questionsByOwner(openAs(root, 'user-a')).owners.at(-1)).toMatchObject({
       owner: '',
       topics: [{ slug: 'gone', title: null, questions: [{ id: 'Q-0099' }] }],
     });

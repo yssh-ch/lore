@@ -2,7 +2,7 @@
 id: tp_01KX8KJ6RHY8VQMM06GVN5ARVG
 title: Change data capture options
 slug: change-data-capture-options
-owner: omar
+owner: user-d
 co_owners: []
 status: active
 tags: [cdc, streaming, postgres]
@@ -44,5 +44,5 @@ related: [postgres-logical-replication, kafka-consumer-lag]
 
 ## Changelog
 
-- 2026-11-15 — @omar added a finding (high): An abandoned replication slot
-- 2026-09-01 — @omar created the topic
+- 2026-11-15 — @user-d added a finding (high): An abandoned replication slot
+- 2026-09-01 — @user-d created the topic

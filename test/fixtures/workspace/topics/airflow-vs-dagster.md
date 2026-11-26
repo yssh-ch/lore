@@ -2,7 +2,7 @@
 id: tp_01KSW2ZWPAJ17ZV2YYKJJEGB3F
 title: Airflow vs Dagster
 slug: airflow-vs-dagster
-owner: tomas
+owner: user-f
 co_owners: []
 status: stable
 tags: [orchestration, pipelines]
@@ -46,5 +46,5 @@ related: []
 
 ## Changelog
 
-- 2026-10-21 — @tomas recorded the decision
-- 2026-03-18 — @tomas created the topic
+- 2026-10-21 — @user-f recorded the decision
+- 2026-03-18 — @user-f created the topic

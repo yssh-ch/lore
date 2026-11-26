@@ -17,7 +17,7 @@ its own; this page is for people.
 
 - **One owner per topic, and only the owner edits it.** Everyone else asks. That keeps
   topics coherent and git free of conflicts.
-- **Add co-owners** in the frontmatter (`co_owners: [priya]`) when two people really
+- **Add co-owners** in the frontmatter (`co_owners: [user-b]`) when two people really
   share the work. If both add findings before syncing, git may report a conflict.
 - **Ownership is cooperative.** Lore refuses edits by others, but a person can always
   edit a file by hand. Git history shows who did what.

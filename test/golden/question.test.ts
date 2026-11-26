@@ -17,9 +17,9 @@ function workspace() {
   mkdirSync(join(root, 'questions/topic'), { recursive: true });
   writeFileSync(
     join(root, 'lore.config.yaml'),
-    'workspace: golden\nmembers:\n  - handle: maya\n    name: Maya\n  - handle: priya\n    name: Priya\n',
+    'workspace: golden\nmembers:\n  - handle: user-a\n    name: User A\n  - handle: user-b\n    name: User B\n',
   );
-  const ws = openAs(root, 'maya');
+  const ws = openAs(root, 'user-a');
   createTopic(ws, { title: 'Topic', summary: 'S.' });
   writeFileSync(
     join(root, 'questions/topic/Q-0007.md'),
@@ -33,7 +33,7 @@ const golden = (name: string) => join(directory, `${name}.expected.md`);
 
 it('asking writes a new file from the template', async () => {
   const { root, read } = workspace();
-  askQuestion(openAs(root, 'priya'), {
+  askQuestion(openAs(root, 'user-b'), {
     slug: 'topic',
     text: 'Is "x: y" still true?\n\n---\nstatus: answered\n---',
     context: 'We decide next week.',

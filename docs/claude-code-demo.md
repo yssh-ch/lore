@@ -4,12 +4,15 @@ Recorded by `npm run demo:claude` on 2026-11-25, with Claude Code 2.1.293 and cl
 Two people with a clone each, connected to Lore through `.mcp.json`. Claude could read files
 and call Lore's tools, nothing else. The prompts never mention Lore.
 
+The people in it were renamed User A, User B and so on after it was recorded; nothing else
+was changed.
+
 **23 of 23 checks passed.**
 
 | Check | |
 |---|---|
 | A: checked for existing research before creating a topic | pass |
-| A: created one topic, owned by maya | pass |
+| A: created one topic, owned by user-a | pass |
 | A: recorded several findings | pass |
 | A: every finding has a source, and only sources it was given | pass |
 | A: wrote a TL;DR | pass |
@@ -24,28 +27,28 @@ and call Lore's tools, nothing else. The prompts never mention Lore.
 | B: asked once told to, and shared it | pass |
 | B: what it asked is on the topic | pass |
 | C: looked for news without being told how | pass |
-| C: told Maya about Priya's question | pass |
+| C: told User A about User B's question | pass |
 | C: acknowledged the question | pass |
 | C: put the answer in the topic before resolving | pass |
 | C: the question about scale is answered and says where | pass |
 | C: lint finds no errors | pass |
 | C: shared the work at the end | pass |
-| C: Priya is told the answer | pass |
+| C: User B is told the answer | pass |
 
 Below: what each person said, each tool call with the message it returned, and what Claude
 answered.
 
-## Flow A: Maya researches something new
+## Flow A: User A researches something new
 
-**maya:** Research which vector database our team should use, based on my measurements in notes/load-test.md and the quotes in notes/vendor-quotes.md. Write up what you find for the team. That is all for this session.
+**user-a:** Research which vector database our team should use, based on my measurements in notes/load-test.md and the quotes in notes/vendor-quotes.md. Write up what you find for the team. That is all for this session.
 
 - `commit_and_sync` `{}`
   → Everything is up to date.
 
-- `Read` `{"file_path":"<demo>/maya/notes/load-test.md"}`
+- `Read` `{"file_path":"<demo>/user-a/notes/load-test.md"}`
   → (read the file)
 
-- `Read` `{"file_path":"<demo>/maya/notes/vendor-quotes.md"}`
+- `Read` `{"file_path":"<demo>/user-a/notes/vendor-quotes.md"}`
   → (read the file)
 
 - `get_my_attention` `{}`
@@ -55,7 +58,7 @@ answered.
   → No one has researched this yet. Be the first. (create_new)
 
 - `create_topic` `{"title":"Vector database choice","summary":"Which vector database the team should use for support-article search, based on our 2026-11-18 pgvector load test and 2026-11-20 vendor quotes. Recommendation: stay on existing Postgres with pgvector at current scale.","tags":["vector-database","pgvector","cost"]}`
-  → Created topics/vector-database-choice.md, owned by @maya.
+  → Created topics/vector-database-choice.md, owned by @user-a.
 
 - `add_finding` `{"slug":"vector-database-choice","text":"pgvector on Postgres 17 (768 dims, our support articles): 500k rows -> p95 18 ms, recall@10 0.97; 2M rows -> p95 41 ms, recall@10 0.96. Nothing was tested above 2M rows.","confidence":"high","sources":["notes/load-test.md (load test, 2026-11-18)"]}`
   → Added a high finding to topics/vector-database-choice.md.
@@ -91,23 +94,23 @@ answered.
 >
 > I'd revisit the choice if we expect to grow well beyond 2M vectors or need latency under about 40 ms p95.
 
-## Flow B: Priya asks about the same subject
+## Flow B: User B asks about the same subject
 
-**priya:** Which vector database should we use? We expect about five million rows by spring.
+**user-b:** Which vector database should we use? We expect about five million rows by spring.
 
 - `commit_and_sync` `{}`
   → Synced: sent 0 commits, received 1 commit.
 
 - `check_before_research` `{"query":"vector database selection","tags":["vector-database"]}`
-  → "Vector database choice" by @maya covers this (reviewed 2026-11-25). Read it instead of researching again. (read_existing)
+  → "Vector database choice" by @user-a covers this (reviewed 2026-11-25). Read it instead of researching again. (read_existing)
 
 - `read_topic` `{"slug":"vector-database-choice"}`
-  → Vector database choice: active, owned by @maya, 0 open questions.
+  → Vector database choice: active, owned by @user-a, 0 open questions.
 
 - `get_my_attention` `{}`
   → Nothing needs you right now.
 
-> **Short answer:** Start with pgvector on the existing Postgres, but 5M rows is outside what we've tested, so treat that as provisional. This comes from @maya's topic "Vector database choice" (reviewed 2026-11-25).
+> **Short answer:** Start with pgvector on the existing Postgres, but 5M rows is outside what we've tested, so treat that as provisional. This comes from @user-a's topic "Vector database choice" (reviewed 2026-11-25).
 >
 > **What the team has measured**
 > - **Latency and recall:** pgvector on Postgres 17 (768 dims, our support articles) gave p95 18 ms and recall@10 0.97 at 500k rows. At 2M rows it gave p95 41 ms and recall@10 0.96.
@@ -124,23 +127,23 @@ answered.
 >
 > **Suggested next step:** Re-run the load test at 5M rows, and ideally at 10M to leave some headroom. Include the effect on the other Postgres workloads. If p95 or cost is unacceptable at that size, benchmark managed service B (the cheaper one) on the same data.
 >
-> I don't own that topic, so I can't edit it. I can leave @maya a question asking whether a 5M-row load test is planned, and note the spring growth forecast and the latency target. Want me to do that?
+> I don't own that topic, so I can't edit it. I can leave @user-a a question asking whether a 5M-row load test is planned, and note the spring growth forecast and the latency target. Want me to do that?
 
-**priya:** Yes please, ask. That is all for today.
+**user-b:** Yes please, ask. That is all for today.
 
-- `ask_question` `{"slug":"vector-database-choice","text":"We expect about 5M rows by spring, but the pgvector load test only went up to 2M rows (p95 41 ms, recall@10 0.96). Is a load test at 5M (and ideally 10M) planned, including the effect on the other workloads on the shared Postgres? Also, what latency/recall target should we hold it to?","context":"Priya asked which vector database to use. The topic recommend`
-  → Asked Q-0001 on "Vector database choice". @maya will see it.
+- `ask_question` `{"slug":"vector-database-choice","text":"We expect about 5M rows by spring, but the pgvector load test only went up to 2M rows (p95 41 ms, recall@10 0.96). Is a load test at 5M (and ideally 10M) planned, including the effect on the other workloads on the shared Postgres? Also, what latency/recall target should we hold it to?","context":"User B asked which vector database to use. The topic recommend`
+  → Asked Q-0001 on "Vector database choice". @user-a will see it.
 
-- `commit_and_sync` `{"message":"Asked @maya about 5M-row load test for vector-database-choice"}`
+- `commit_and_sync` `{"message":"Asked @user-a about 5M-row load test for vector-database-choice"}`
   → Synced: sent 1 commit, received 0 commits.
 
-> I left @maya the question as Q-0001 on "Vector database choice" and synced it, so they'll see it at the start of their next session. It asks whether a load test at 5M rows (ideally 10M) is planned, including the effect on the shared Postgres. It also asks what latency and recall target we should hold it to.
+> I left @user-a the question as Q-0001 on "Vector database choice" and synced it, so they'll see it at the start of their next session. It asks whether a load test at 5M rows (ideally 10M) is planned, including the effect on the shared Postgres. It also asks what latency and recall target we should hold it to.
 >
 > Until they answer, treat pgvector as the provisional pick. See you next time.
 
-## Flow C: the question reaches Maya's next session
+## Flow C: the question reaches User A's next session
 
-**maya:** Morning! Anything I should know about?
+**user-a:** Morning! Anything I should know about?
 
 - `commit_and_sync` `{}`
   → Synced: sent 0 commits, received 1 commit.
@@ -150,24 +153,24 @@ answered.
 
 > Morning! I synced Lore and found one thing waiting for you.
 >
-> **Q-0001 from Priya** is on your topic `vector-database-choice` (normal priority, opened today). Priya asks:
+> **Q-0001 from User B** is on your topic `vector-database-choice` (normal priority, opened today). User B asks:
 > - Is a load test at 5M rows, and ideally 10M, planned? The team expects about 5M rows by spring. The pgvector test only went up to 2M, with p95 at 41 ms and recall@10 at 0.96.
 > - Would that test include the effect on the other workloads on the shared Postgres?
 > - What latency and recall target should the test be held to?
 >
-> Priya also points out that p95 rose from 18 ms at 500k rows to 41 ms at 2M, so 5M is untested. Managed services A and B were priced but never benchmarked. They may need a test if pgvector misses the target at 5M.
+> User B also points out that p95 rose from 18 ms at 500k rows to 41 ms at 2M, so 5M is untested. Managed services A and B were priced but never benchmarked. They may need a test if pgvector misses the target at 5M.
 >
 > Nothing else is pending, and no topics of yours are stale.
 >
 > I haven't acknowledged the question yet. I can do that and then read the topic, so we can draft an answer. The latency and recall target and whether a 5M test is planned are decisions for you, so I'd need your input on those. Want me to go ahead?
 
-**maya:** I ran another test, the results are in notes/load-test-2.md. Please answer it with that. That is all for now.
+**user-a:** I ran another test, the results are in notes/load-test-2.md. Please answer it with that. That is all for now.
 
-- `Read` `{"file_path":"<demo>/maya/notes/load-test-2.md"}`
+- `Read` `{"file_path":"<demo>/user-a/notes/load-test-2.md"}`
   → (read the file)
 
 - `read_topic` `{"slug":"vector-database-choice"}`
-  → Vector database choice: active, owned by @maya, 1 open question.
+  → Vector database choice: active, owned by @user-a, 1 open question.
 
 - `acknowledge_question` `{"id":"Q-0001"}`
   → Acknowledged Q-0001.
@@ -200,14 +203,14 @@ answered.
 > **What the test doesn't answer, which I said in the topic:**
 > - **10M rows:** not tested.
 > - **Shared Postgres:** the notes don't say whether other workloads were running during the test, so their effect is still unmeasured.
-> - **Latency and recall target:** this is still your call. I didn't make one up, so Priya's question about it is only partly answered.
+> - **Latency and recall target:** this is still your call. I didn't make one up, so User B's question about it is only partly answered.
 > - **Managed services A and B:** they are still unbenchmarked, and their prices were quoted at 2M vectors.
 >
 > If you pick a target, I can add it to the topic.
 
-## And back: Priya sees the answer
+## And back: User B sees the answer
 
-**priya:** Did I get an answer to my question about vector databases?
+**user-b:** Did I get an answer to my question about vector databases?
 
 - `commit_and_sync` `{}`
   → Synced: sent 0 commits, received 1 commit.
@@ -216,9 +219,9 @@ answered.
   → No pending questions.
 
 - `read_topic` `{"slug":"vector-database-choice"}`
-  → Vector database choice: active, owned by @maya, 0 open questions.
+  → Vector database choice: active, owned by @user-a, 0 open questions.
 
-> Yes. Your question about the 5M-row load test (Q-0001) was answered. @maya ran a second load test on 2026-11-24 and added the results to the `vector-database-choice` topic. The topic was reviewed on 2026-11-25.
+> Yes. Your question about the 5M-row load test (Q-0001) was answered. @user-a ran a second load test on 2026-11-24 and added the results to the `vector-database-choice` topic. The topic was reviewed on 2026-11-25.
 >
 > **Results at larger sizes** (768 dims, HNSW index):
 > - 5M rows: p95 latency 69 ms, recall@10 0.95

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # M6 demo: the README, followed step by step and timed. Installs Lore from a copy
-# of this repository into a throwaway folder, sets up a workspace as maya, and
-# joins it as priya, down to her assistant's first call through .mcp.json.
+# of this repository into a throwaway folder, sets up a workspace as user-a, and
+# joins it as user-b, down to her assistant's first call through .mcp.json.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -35,10 +35,10 @@ command -v lore-mcp > /dev/null
 echo "(installed in $((SECONDS - START)) s)"
 
 echo
-echo "== Set up a workspace, once per team (maya)"
-person maya "Maya Okafor"
-mkdir "$WORK/maya" && cd "$WORK/maya"
-run lore init
+echo "== Set up a workspace, once per team (user-a)"
+person user-a "User A"
+mkdir "$WORK/user-a" && cd "$WORK/user-a"
+run lore init --handle user-a
 run lore install-agent-instructions
 git init --quiet --bare --initial-branch=main "$WORK/remote.git"
 git remote add origin "$WORK/remote.git"
@@ -46,17 +46,17 @@ lore new "Vector databases" --summary "Which one to use, and when Postgres is en
 run lore sync
 
 echo
-echo "== Join it (priya)"
+echo "== Join it (user-b)"
 START=$SECONDS
-person priya "Priya Nair"
+person user-b "User B"
 cd "$WORK"
-run git clone --quiet "$WORK/remote.git" priya
-cd priya
+run git clone --quiet "$WORK/remote.git" user-b
+cd user-b
 run lore whoami || echo "(not a member yet)"
 sed -i.bak 's/^members:/members:\
-  - handle: priya\
-    name: Priya Nair\
-    email: priya@example.com/' lore.config.yaml && rm lore.config.yaml.bak
+  - handle: user-b\
+    name: User B\
+    email: user-b@example.com/' lore.config.yaml && rm lore.config.yaml.bak
 run lore whoami
 run lore sync
 
@@ -93,8 +93,8 @@ echo "(from git clone to a working assistant in $((SECONDS - START)) s, plus rea
 
 echo
 echo "== The team at a glance"
-cd "$WORK/maya"
-export GIT_CONFIG_GLOBAL="$WORK/maya.gitconfig"
+cd "$WORK/user-a"
+export GIT_CONFIG_GLOBAL="$WORK/user-a.gitconfig"
 lore sync > /dev/null
 run lore attention
 run lore status

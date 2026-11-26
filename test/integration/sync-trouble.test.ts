@@ -32,8 +32,8 @@ const head = (clone: Clone) => clone.git('rev-parse', 'HEAD').trim();
 
 describe('when there is nothing or no one to sync with', () => {
   it('up to date', async () => {
-    const [maya] = (await makeTeam('maya')) as [Clone];
-    expect(await maya.sync()).toMatchObject({
+    const [userA] = (await makeTeam('user-a')) as [Clone];
+    expect(await userA.sync()).toMatchObject({
       status: 'up_to_date',
       ok: true,
       commit: null,
@@ -44,85 +44,85 @@ describe('when there is nothing or no one to sync with', () => {
 
   it('a new workspace: first commit, then a remote that is still empty', async () => {
     const base = tempDir();
-    const root = join(base, 'maya');
+    const root = join(base, 'user-a');
     mkdirSync(root);
-    const maya = new Clone(root, 'maya');
-    await maya.lore('init');
-    await maya.lore('new', 'Alpha', '--summary', 'S.');
-    expect(await maya.json('sync')).toMatchObject({
+    const userA = new Clone(root, 'user-a');
+    await userA.lore('init');
+    await userA.lore('new', 'Alpha', '--summary', 'S.');
+    expect(await userA.json('sync')).toMatchObject({
       status: 'no_remote',
       ok: true,
-      commit: { subject: 'lore: create alpha (maya)' },
+      commit: { subject: 'lore: create alpha (user-a)' },
       message: expect.stringContaining('There is no remote "origin" to sync with yet.'),
     });
-    expect(maya.git('status', '--porcelain')).toBe('');
-    await maya.lore('new', 'Beta', '--summary', 'S.');
-    await maya.json('sync');
+    expect(userA.git('status', '--porcelain')).toBe('');
+    await userA.lore('new', 'Beta', '--summary', 'S.');
+    await userA.json('sync');
 
     const remote = join(base, 'remote.git');
     execFileSync('git', ['init', '--quiet', '--bare', remote], { env: cleanEnv() });
-    maya.git('remote', 'add', 'origin', remote);
-    expect(await maya.sync()).toMatchObject({ status: 'synced', sent: 2 });
+    userA.git('remote', 'add', 'origin', remote);
+    expect(await userA.sync()).toMatchObject({ status: 'synced', sent: 2 });
     // Plain git now knows where to pull from, too.
-    expect(maya.git('rev-parse', '--abbrev-ref', '@{upstream}').trim()).toBe('origin/main');
+    expect(userA.git('rev-parse', '--abbrev-ref', '@{upstream}').trim()).toBe('origin/main');
   });
 
   it('a workspace set up by init alone', async () => {
-    const maya = new Clone(tempDir(), 'maya');
-    await maya.lore('init');
-    expect((await maya.json('sync')).commit.subject).toBe('lore: set up workspace (maya)');
+    const userA = new Clone(tempDir(), 'user-a');
+    await userA.lore('init');
+    expect((await userA.json('sync')).commit.subject).toBe('lore: set up workspace (user-a)');
   });
 
   it('offline: the work is committed and sent later', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    const remote = maya.git('remote', 'get-url', 'origin').trim();
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    const remote = userA.git('remote', 'get-url', 'origin').trim();
     renameSync(remote, `${remote}.away`);
-    await maya.lore('ask', 'alpha', 'Offline?');
-    const result = await troubledSync(maya);
+    await userA.lore('ask', 'alpha', 'Offline?');
+    const result = await troubledSync(userA);
     expect(result).toMatchObject({ status: 'offline', ok: false, sent: 0 });
-    expect(result.commit.subject).toBe('lore: ask alpha (maya)');
+    expect(result.commit.subject).toBe('lore: ask alpha (user-a)');
     expect(result.message).toContain('Your work is safe on this computer');
     // Everything keeps working, and more work adds up.
-    await maya.lore('ask', 'beta', 'Still offline?');
-    expect((await troubledSync(maya)).status).toBe('offline');
+    await userA.lore('ask', 'beta', 'Still offline?');
+    expect((await troubledSync(userA)).status).toBe('offline');
     renameSync(`${remote}.away`, remote);
-    expect(await maya.sync()).toMatchObject({ status: 'synced', sent: 2, commit: null });
-    await priya.sync();
-    expect(priya.questionFiles()).toEqual(['alpha/Q-0001', 'beta/Q-0002']);
+    expect(await userA.sync()).toMatchObject({ status: 'synced', sent: 2, commit: null });
+    await userB.sync();
+    expect(userB.questionFiles()).toEqual(['alpha/Q-0001', 'beta/Q-0002']);
   });
 
   it('auto_push off: receives, but sends nothing', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    const config = `${maya.read('lore.config.yaml')}sync:\n  auto_push: false\n`;
-    maya.write('lore.config.yaml', config);
-    await priya.lore('ask', 'alpha', 'From priya.');
-    await priya.sync();
-    await maya.lore(...finding('alpha', 'Mine.'));
-    const result = await maya.sync();
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    const config = `${userA.read('lore.config.yaml')}sync:\n  auto_push: false\n`;
+    userA.write('lore.config.yaml', config);
+    await userB.lore('ask', 'alpha', 'From user-b.');
+    await userB.sync();
+    await userA.lore(...finding('alpha', 'Mine.'));
+    const result = await userA.sync();
     expect(result).toMatchObject({ status: 'not_pushed', ok: true, sent: 0 });
     expect(result.received.questions).toEqual(['Q-0001']);
     expect(result.message).toContain('auto_push is off');
-    expect((await priya.sync()).received.commits).toBe(0);
-    expect(await maya.sync()).toMatchObject({ status: 'not_pushed', commit: null });
+    expect((await userB.sync()).received.commits).toBe(0);
+    expect(await userA.sync()).toMatchObject({ status: 'not_pushed', commit: null });
   });
 
   it('a remote that refuses', async () => {
-    const [maya] = (await makeTeam('maya')) as [Clone];
-    const remote = maya.git('remote', 'get-url', 'origin').trim();
+    const [userA] = (await makeTeam('user-a')) as [Clone];
+    const remote = userA.git('remote', 'get-url', 'origin').trim();
     const hook = join(remote, 'hooks/pre-receive');
     writeFileSync(hook, '#!/bin/sh\necho "protected branch" >&2\nexit 1\n');
     chmodSync(hook, 0o755);
-    await maya.lore('ask', 'alpha', 'Why?');
-    const result = await troubledSync(maya);
+    await userA.lore('ask', 'alpha', 'Why?');
+    const result = await troubledSync(userA);
     expect(result).toMatchObject({ status: 'push_refused', ok: false, sent: 0 });
     expect(result.message).toContain('did not accept your work');
     expect(result.commit).not.toBeNull();
   });
 
   it('someone who only reads can sync without being a member', async () => {
-    const [maya, reader] = (await makeTeam('maya', 'visitor')) as [Clone, Clone];
-    await maya.lore(...finding('alpha', 'News.'));
-    await maya.sync();
+    const [userA, reader] = (await makeTeam('user-a', 'visitor')) as [Clone, Clone];
+    await userA.lore(...finding('alpha', 'News.'));
+    await userA.sync();
     const { code, out } = await cli(reader.root, ['sync', '--json']);
     expect(code).toBe(0);
     expect(JSON.parse(out)).toMatchObject({ status: 'synced', received: { topics: ['alpha'] } });
@@ -137,167 +137,170 @@ describe('when there is nothing or no one to sync with', () => {
 describe('refusing to start', () => {
   it('outside a git repository', async () => {
     const root = tempDir();
-    const maya = new Clone(root, 'maya');
-    await maya.lore('init');
+    const userA = new Clone(root, 'user-a');
+    await userA.lore('init');
     execFileSync('rm', ['-rf', join(root, '.git')]);
-    expect((await failSync(maya)).message).toContain('git init');
+    expect((await failSync(userA)).message).toContain('git init');
   });
 
   it('on another branch, so that branch never ends up on main', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    maya.git('switch', '--quiet', '-c', 'experiment');
-    await maya.lore(...finding('alpha', 'Experimental.'));
-    const before = head(maya);
-    const error = await failSync(maya);
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    userA.git('switch', '--quiet', '-c', 'experiment');
+    await userA.lore(...finding('alpha', 'Experimental.'));
+    const before = head(userA);
+    const error = await failSync(userA);
     expect(error.code).toBe('INVALID_INPUT');
     expect(error.message).toContain('on branch "experiment", but this workspace syncs "main"');
-    expect(head(maya)).toBe(before);
-    expect((await priya.sync()).received.commits).toBe(0);
-    maya.git('switch', '--quiet', '--detach');
-    expect((await failSync(maya)).message).toContain('not on a branch');
+    expect(head(userA)).toBe(before);
+    expect((await userB.sync()).received.commits).toBe(0);
+    userA.git('switch', '--quiet', '--detach');
+    expect((await failSync(userA)).message).toContain('not on a branch');
   });
 
   it('in the middle of a rebase or merge', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    for (const clone of [maya, priya]) {
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    for (const clone of [userA, userB]) {
       clone.write('topics/beta.md', clone.read('topics/beta.md').replace('S', clone.user));
       clone.write('topics/beta.md', clone.read('topics/beta.md').replace('second', clone.user));
       clone.commit();
     }
-    await maya.sync();
-    priya.git('fetch', '--quiet');
-    expect(priya.tryGit('rebase', 'origin/main')).toBe(false);
-    const error = await failSync(priya);
+    await userA.sync();
+    userB.git('fetch', '--quiet');
+    expect(userB.tryGit('rebase', 'origin/main')).toBe(false);
+    const error = await failSync(userB);
     expect(error).toMatchObject({
       code: 'SYNC_CONFLICT',
       message: expect.stringContaining('A git rebase is in progress'),
     });
-    priya.git('rebase', '--abort');
-    expect(priya.tryGit('merge', 'origin/main')).toBe(false);
-    expect((await failSync(priya)).message).toContain('A git merge is in progress');
+    userB.git('rebase', '--abort');
+    expect(userB.tryGit('merge', 'origin/main')).toBe(false);
+    expect((await failSync(userB)).message).toContain('A git merge is in progress');
   });
 
   it('when a commit hook objects', async () => {
-    const [maya] = (await makeTeam('maya')) as [Clone];
-    const hook = join(maya.root, '.git/hooks/pre-commit');
+    const [userA] = (await makeTeam('user-a')) as [Clone];
+    const hook = join(userA.root, '.git/hooks/pre-commit');
     writeFileSync(hook, '#!/bin/sh\necho "not on fridays" >&2\nexit 1\n');
     chmodSync(hook, 0o755);
-    await maya.lore('ask', 'alpha', 'Why?');
-    expect((await failSync(maya)).message).toBe('git did not accept the commit: not on fridays');
+    await userA.lore('ask', 'alpha', 'Why?');
+    expect((await failSync(userA)).message).toBe('git did not accept the commit: not on fridays');
   });
 });
 
 describe('conflicts', () => {
-  /** Both change the same line of a topic; maya publishes first. */
+  /** Both change the same line of a topic; user-a publishes first. */
   async function conflict(): Promise<[Clone, Clone]> {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    const topic = maya.read('topics/alpha.md').replace('co_owners: []', 'co_owners: [priya]');
-    maya.write('topics/alpha.md', topic);
-    await maya.sync();
-    await priya.sync();
-    await maya.lore(...finding('alpha', "Maya's finding."));
-    await priya.lore(...finding('alpha', "Priya's finding."));
-    await maya.sync();
-    return [maya, priya];
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    const topic = userA.read('topics/alpha.md').replace('co_owners: []', 'co_owners: [user-b]');
+    userA.write('topics/alpha.md', topic);
+    await userA.sync();
+    await userB.sync();
+    await userA.lore(...finding('alpha', "User A's finding."));
+    await userB.lore(...finding('alpha', "User B's finding."));
+    await userA.sync();
+    return [userA, userB];
   }
 
   it('say who changed what, and leave everything as it was', async () => {
-    const [, priya] = await conflict();
-    await priya.lore('ask', 'beta', 'Unrelated.');
-    priya.write('scratch.txt', 'untracked');
+    const [, userB] = await conflict();
+    await userB.lore('ask', 'beta', 'Unrelated.');
+    userB.write('scratch.txt', 'untracked');
     const files = ['topics/alpha.md', 'questions/beta/Q-0001.md', 'scratch.txt'];
-    const before = files.map((file) => priya.read(file));
+    const before = files.map((file) => userB.read(file));
 
-    const error = await failSync(priya);
+    const error = await failSync(userB);
     expect(error.code).toBe('SYNC_CONFLICT');
     expect(error.message).toMatch(
-      /^You and a teammate changed the same place in topics\/alpha\.md \(last changed by Maya Okafor on \d{4}-\d\d-\d\d\)\. Nothing is lost:/,
+      /^You and a teammate changed the same place in topics\/alpha\.md \(last changed by User A on \d{4}-\d\d-\d\d\)\. Nothing is lost:/,
     );
     expect(error.message).toContain('git pull --rebase origin main');
-    expect(files.map((file) => priya.read(file))).toEqual(before);
-    expect(priya.git('status')).not.toContain('in progress');
-    expect(priya.subjects(1)).toEqual(['lore: update alpha, beta (priya)']);
-    expect(await lintErrors(priya)).toBe(0);
+    expect(files.map((file) => userB.read(file))).toEqual(before);
+    expect(userB.git('status')).not.toContain('in progress');
+    expect(userB.subjects(1)).toEqual(['lore: update alpha, beta (user-b)']);
+    expect(await lintErrors(userB)).toBe(0);
     // Asking again gives the same answer rather than a worse state.
-    expect((await failSync(priya)).message).toBe(error.message);
+    expect((await failSync(userB)).message).toBe(error.message);
   });
 
   it('can be resolved by following the message', async () => {
-    const [maya, priya] = await conflict();
-    const { message } = await failSync(priya);
+    const [userA, userB] = await conflict();
+    const { message } = await failSync(userB);
     const pull = /run "git (pull --rebase origin main)"/.exec(message)?.[1]?.split(' ') ?? [];
-    expect(priya.tryGit(...pull)).toBe(false);
-    priya.write(
+    expect(userB.tryGit(...pull)).toBe(false);
+    userB.write(
       'topics/alpha.md',
-      priya.read('topics/alpha.md').replace(/^(<{7}|={7}|>{7}).*\n/gm, ''),
+      userB.read('topics/alpha.md').replace(/^(<{7}|={7}|>{7}).*\n/gm, ''),
     );
-    priya.git('add', 'topics/alpha.md');
-    expect(priya.tryGit('rebase', '--continue')).toBe(true);
-    expect((await priya.sync()).status).toBe('synced');
-    await maya.sync();
-    for (const clone of [maya, priya]) {
-      expect(clone.read('topics/alpha.md')).toContain("Maya's finding.");
-      expect(clone.read('topics/alpha.md')).toContain("Priya's finding.");
+    userB.git('add', 'topics/alpha.md');
+    expect(userB.tryGit('rebase', '--continue')).toBe(true);
+    expect((await userB.sync()).status).toBe('synced');
+    await userA.sync();
+    for (const clone of [userA, userB]) {
+      expect(clone.read('topics/alpha.md')).toContain("User A's finding.");
+      expect(clone.read('topics/alpha.md')).toContain("User B's finding.");
     }
   });
 
   it('stay resolved when they were resolved with a merge commit', async () => {
-    const [maya, priya] = await conflict();
-    await failSync(priya);
-    expect(priya.tryGit('merge', '--quiet', 'origin/main')).toBe(false);
-    priya.write('topics/alpha.md', maya.read('topics/alpha.md').replace('Maya', 'Maya and Priya'));
-    priya.git('add', 'topics/alpha.md');
-    priya.git('commit', '--quiet', '--no-edit');
-    expect((await priya.sync()).status).toBe('synced');
-    await maya.sync();
-    expect(maya.read('topics/alpha.md')).toContain("Maya and Priya's finding.");
+    const [userA, userB] = await conflict();
+    await failSync(userB);
+    expect(userB.tryGit('merge', '--quiet', 'origin/main')).toBe(false);
+    userB.write(
+      'topics/alpha.md',
+      userA.read('topics/alpha.md').replace('User A', 'User A and User B'),
+    );
+    userB.git('add', 'topics/alpha.md');
+    userB.git('commit', '--quiet', '--no-edit');
+    expect((await userB.sync()).status).toBe('synced');
+    await userA.sync();
+    expect(userA.read('topics/alpha.md')).toContain("User A and User B's finding.");
   });
 
   it('with questions that collide at the same time lose nothing either', async () => {
-    const [maya, priya] = await conflict();
-    await maya.lore('ask', 'beta', 'From maya.');
-    await maya.sync();
-    await priya.lore('ask', 'beta', 'From priya.');
-    const error = await failSync(priya);
+    const [userA, userB] = await conflict();
+    await userA.lore('ask', 'beta', 'From user-a.');
+    await userA.sync();
+    await userB.lore('ask', 'beta', 'From user-b.');
+    const error = await failSync(userB);
     expect(error.message).toContain('topics/alpha.md');
     expect(error.message).not.toContain('Q-0001');
-    expect(priya.read('questions/beta/Q-0001.md')).toContain('From priya.');
+    expect(userB.read('questions/beta/Q-0001.md')).toContain('From user-b.');
   });
 
   it('that git itself cannot get past stop the sync instead of retrying forever', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    await maya.lore('ask', 'alpha', 'From maya.');
-    await priya.lore('ask', 'alpha', 'From priya.');
-    await priya.lore('ask', 'beta', 'Something else.');
-    await maya.sync();
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    await userA.lore('ask', 'alpha', 'From user-a.');
+    await userB.lore('ask', 'alpha', 'From user-b.');
+    await userB.lore('ask', 'beta', 'Something else.');
+    await userA.sync();
     // Numbering settles this conflict, but git then refuses to continue, every time.
-    const hook = join(priya.root, '.git/hooks/prepare-commit-msg');
+    const hook = join(userB.root, '.git/hooks/prepare-commit-msg');
     writeFileSync(
       hook,
       '#!/bin/sh\n[ -d "$(git rev-parse --git-path rebase-merge)" ] || exit 0\necho "disk is full" >&2\nexit 1\n',
     );
     chmodSync(hook, 0o755);
-    const error = await failSync(priya);
+    const error = await failSync(userB);
     expect(error.code).toBe('SYNC_CONFLICT');
     expect(error.message).toContain('disk is full');
     expect(error.message).toContain('your files are as they were');
-    expect(priya.git('status')).not.toContain('in progress');
-    expect(priya.read('questions/alpha/Q-0001.md')).toContain('From priya.');
+    expect(userB.git('status')).not.toContain('in progress');
+    expect(userB.read('questions/alpha/Q-0001.md')).toContain('From user-b.');
     // Once the cause is gone, the same work goes through.
     rmSync(hook);
-    expect((await priya.sync()).renumbered).toMatchObject([{ from: 'Q-0001', to: 'Q-0003' }]);
+    expect((await userB.sync()).renumbered).toMatchObject([{ from: 'Q-0001', to: 'Q-0003' }]);
   });
 
   it('that git reports without starting a rebase are passed on', async () => {
-    const [maya, priya] = (await makeTeam('maya', 'priya')) as [Clone, Clone];
-    maya.write('notes.txt', 'tracked by maya');
-    maya.commit('notes');
-    await maya.sync();
-    priya.write('notes.txt', 'in the way');
-    await priya.lore('ask', 'alpha', 'Why?');
-    const error = await failSync(priya);
+    const [userA, userB] = (await makeTeam('user-a', 'user-b')) as [Clone, Clone];
+    userA.write('notes.txt', 'tracked by user-a');
+    userA.commit('notes');
+    await userA.sync();
+    userB.write('notes.txt', 'in the way');
+    await userB.lore('ask', 'alpha', 'Why?');
+    const error = await failSync(userB);
     expect(error.code).toBe('SYNC_CONFLICT');
-    expect(priya.read('notes.txt')).toBe('in the way');
-    expect(priya.git('status')).not.toContain('in progress');
+    expect(userB.read('notes.txt')).toBe('in the way');
+    expect(userB.git('status')).not.toContain('in progress');
   });
 });

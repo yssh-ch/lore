@@ -54,9 +54,9 @@ Lore recognizes you by your git name or email. If it does not, add yourself unde
 `members` in `lore.config.yaml` and try again:
 
 ```yaml
-  - handle: priya
-    name: Priya Nair            # as in: git config user.name
-    email: priya@example.com    # as in: git config user.email
+  - handle: user-b
+    name: User B                # as in: git config user.name
+    email: user-b@example.com   # as in: git config user.email
 ```
 
 ```sh

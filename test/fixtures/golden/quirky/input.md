@@ -3,9 +3,9 @@
 title:    "Quirky: a topic with 'odd' formatting"
 id: tp_01KTEST00000000000000GLD01   # never changes
 slug: topic
-owner: maya
+owner: user-a
 co_owners:
-    - priya      # covers holidays
+    - user-b      # covers holidays
 status: active
 tags:
 - one

@@ -32,7 +32,7 @@ it('M2 acceptance', { timeout: 60_000 }, () => {
   const lore = (...args: string[]) => {
     const result = spawnSync(process.execPath, [binary, ...args, '--json'], {
       cwd: root,
-      env: cleanEnv({ LORE_USER: 'maya' }),
+      env: cleanEnv({ LORE_USER: 'user-a' }),
       encoding: 'utf8',
     });
     expect(result.status, result.stderr).toBe(0);

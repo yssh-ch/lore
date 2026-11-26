@@ -2,7 +2,7 @@
 id: tp_01KV14FZWEG868TX57F9BK2E44
 title: "Passkey authentication"
 slug: passkey-authentication
-owner: omar
+owner: user-d
 co_owners: []
 status: active
 tags: [security, authentication, passkeys]
@@ -28,7 +28,7 @@ ticket: SEC-118
 
 ## Open Questions
 
-- [ ] What does support do when someone loses every device? (asked by @sofia, Q-0011)
+- [ ] What does support do when someone loses every device? (asked by @user-e, Q-0011)
 
 ## Decisions
 
@@ -39,5 +39,5 @@ ticket: SEC-118
 
 ## Changelog
 
-- 2026-11-21 — @omar added a finding (low): Cross-device sign-in confused two of five
-- 2026-10-02 — @omar created the topic
+- 2026-11-21 — @user-d added a finding (low): Cross-device sign-in confused two of five
+- 2026-10-02 — @user-d created the topic

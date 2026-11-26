@@ -2,7 +2,7 @@
 id: tp_01KSYSV67H94BZ46SC49AK8Y5Q
 title: RAG chunking strategies
 slug: rag-chunking-strategies
-owner: priya
+owner: user-b
 co_owners: []
 status: active
 tags: [ai, rag, search]
@@ -39,7 +39,7 @@ related: [embedding-model-selection, llm-evaluation-methods]
 
 ## Open Questions
 
-- [ ] Do tables need their own strategy? (asked by @sofia, Q-0013)
+- [ ] Do tables need their own strategy? (asked by @user-e, Q-0013)
 
 ## Decisions
 
@@ -49,5 +49,5 @@ related: [embedding-model-selection, llm-evaluation-methods]
 
 ## Changelog
 
-- 2026-11-11 — @priya added a finding (low): Overlap above 10% changed nothing
-- 2026-08-18 — @priya created the topic
+- 2026-11-11 — @user-b added a finding (low): Overlap above 10% changed nothing
+- 2026-08-18 — @user-b created the topic

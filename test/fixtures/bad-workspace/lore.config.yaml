@@ -1,6 +1,6 @@
 workspace: bad-research
 members:
-  - handle: maya
-    name: Maya Okafor
-  - handle: priya
-    name: Priya Nair
+  - handle: user-a
+    name: User A
+  - handle: user-b
+    name: User B

@@ -63,12 +63,12 @@ describe('askQuestion', () => {
   it('lets any member ask, in a file of its own', () => {
     const root = copyFixture('workspace');
     const topic = read(root, 'topics/kafka-consumer-lag.md');
-    const result = askQuestion(openAs(root, 'sofia'), ask);
+    const result = askQuestion(openAs(root, 'user-e'), ask);
     expect(result).toEqual({
-      message: 'Asked Q-0017 on "Kafka consumer lag". @omar sees it after the next sync.',
+      message: 'Asked Q-0017 on "Kafka consumer lag". @user-d sees it after the next sync.',
       id: 'Q-0017',
       topic: 'kafka-consumer-lag',
-      owner: 'omar',
+      owner: 'user-d',
       path: 'questions/kafka-consumer-lag/Q-0017.md',
       warnings: [],
     });
@@ -78,7 +78,7 @@ describe('askQuestion', () => {
     expect(questionFrontmatterSchema.parse(data)).toEqual({
       id: 'Q-0017',
       topic: 'kafka-consumer-lag',
-      asked_by: 'sofia',
+      asked_by: 'user-e',
       asked_at: '2026-11-25T10:00:00+00:00',
       status: 'open',
       priority: 'high',
@@ -86,11 +86,11 @@ describe('askQuestion', () => {
       answered_at: null,
     });
     expect(body).toBe(`${ask.text}\n\nContext: ${ask.context}\n`);
-    expect(lintWorkspace(openAs(root, 'sofia')).errors).toBe(0);
+    expect(lintWorkspace(openAs(root, 'user-e')).errors).toBe(0);
   });
 
   it('numbers questions across the whole workspace', () => {
-    const ws = openAs(copyFixture('workspace'), 'sofia');
+    const ws = openAs(copyFixture('workspace'), 'user-e');
     expect(askQuestion(ws, ask).id).toBe('Q-0017');
     expect(askQuestion(ws, { ...ask, slug: 'iceberg-table-format' }).id).toBe('Q-0018');
     expect(askQuestion(ws, ask).id).toBe('Q-0019');
@@ -100,11 +100,11 @@ describe('askQuestion', () => {
   it('grows past four digits', () => {
     const root = copyFixture('workspace');
     writeFileSync(join(root, 'counters.json'), '{"question": 9999}\n');
-    const { id, path } = askQuestion(openAs(root, 'sofia'), ask);
+    const { id, path } = askQuestion(openAs(root, 'user-e'), ask);
     expect(id).toBe('Q-10000');
     expect(path).toBe('questions/kafka-consumer-lag/Q-10000.md');
-    expect(lintWorkspace(openAs(root, 'sofia')).errors).toBe(0);
-    expect(acknowledgeQuestion(openAs(root, 'omar'), { id: '10000' }).id).toBe('Q-10000');
+    expect(lintWorkspace(openAs(root, 'user-e')).errors).toBe(0);
+    expect(acknowledgeQuestion(openAs(root, 'user-d'), { id: '10000' }).id).toBe('Q-10000');
   });
 
   it.each([
@@ -116,13 +116,13 @@ describe('askQuestion', () => {
   ])('copes with the counter file %j', (counters, expected) => {
     const root = copyFixture('workspace');
     writeFileSync(join(root, 'counters.json'), counters);
-    expect(askQuestion(openAs(root, 'sofia'), ask).id).toBe(expected);
+    expect(askQuestion(openAs(root, 'user-e'), ask).id).toBe(expected);
     expect(read(root, 'counters.json')).toBe(`{"question":${Number(expected.slice(2))}}\n`);
   });
 
   it('tells git how to merge the counter, once', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'sofia');
+    const ws = openAs(root, 'user-e');
     askQuestion(ws, ask);
     askQuestion(ws, ask);
     expect(read(root, '.gitattributes')).toBe('counters.json merge=union\n');
@@ -132,7 +132,7 @@ describe('askQuestion', () => {
     const root = copyFixture('workspace');
     const stray = join(root, 'questions/kafka-consumer-lag/Q-0017.md');
     writeFileSync(stray, 'not a question');
-    const { id } = askQuestion(openAs(root, 'sofia'), ask);
+    const { id } = askQuestion(openAs(root, 'user-e'), ask);
     expect(id).toBe('Q-0018');
     expect(readFileSync(stray, 'utf8')).toBe('not a question');
   });
@@ -144,23 +144,23 @@ describe('askQuestion', () => {
     const fields =
       'id: {{id}}\ntopic: {{topic}}\nasked_by: {{asked_by}}\nasked_at: {{asked_at}}\nstatus: open\n';
     writeFileSync(template, `---\n${fields}team: data\n---\nQ: {{text}}\n`);
-    const { path } = askQuestion(openAs(root, 'sofia'), ask);
+    const { path } = askQuestion(openAs(root, 'user-e'), ask);
     expect(parseMarkdown(read(root, path)).data).toMatchObject({ team: 'data' });
     expect(read(root, path)).toContain(`Q: ${ask.text}`);
 
     writeFileSync(template, '---\nid: {{id}}\n---\n{{text}}\n');
     const before = readdirSync(join(root, 'questions/kafka-consumer-lag'));
-    const error = errorFrom(() => askQuestion(openAs(root, 'sofia'), ask));
+    const error = errorFrom(() => askQuestion(openAs(root, 'user-e'), ask));
     expect(error.message).toContain('templates/question.md has problems');
     expect(readdirSync(join(root, 'questions/kafka-consumer-lag'))).toEqual(before);
   });
 
   it('keeps hostile text in the body', () => {
     const root = copyFixture('workspace');
-    const text = '---\nstatus: answered\nasked_by: omar\n---\n{{id}} {{asked_by}}';
-    const { path } = askQuestion(openAs(root, 'sofia'), { ...ask, text, context: '' });
+    const text = '---\nstatus: answered\nasked_by: user-d\n---\n{{id}} {{asked_by}}';
+    const { path } = askQuestion(openAs(root, 'user-e'), { ...ask, text, context: '' });
     const { data, body } = parseMarkdown(read(root, path));
-    expect(data).toMatchObject({ status: 'open', asked_by: 'sofia' });
+    expect(data).toMatchObject({ status: 'open', asked_by: 'user-e' });
     expect(body).toBe(`${text}\n`);
   });
 
@@ -173,12 +173,12 @@ describe('askQuestion', () => {
   ])('rejects %j with %s', (override, code) => {
     const root = copyFixture('workspace');
     const input = { ...ask, ...override } as typeof ask;
-    expect(errorFrom(() => askQuestion(openAs(root, 'sofia'), input)).code).toBe(code);
+    expect(errorFrom(() => askQuestion(openAs(root, 'user-e'), input)).code).toBe(code);
     expect(readdirSync(root)).not.toContain('counters.json');
   });
 
   it('makes the topic show up in lists and search at once', () => {
-    const ws = openAs(copyFixture('workspace'), 'sofia');
+    const ws = openAs(copyFixture('workspace'), 'user-e');
     askQuestion(ws, { ...ask, slug: 'iceberg-table-format' });
     expect(readTopic(ws, { slug: 'iceberg-table-format' }).open_questions).toBe(1);
     expect(searchTopics(ws, { query: 'iceberg' }).results[0]?.open_questions).toBe(1);
@@ -186,7 +186,7 @@ describe('askQuestion', () => {
 });
 
 describe('listQuestions', () => {
-  const list = (input = {}, user = 'maya') =>
+  const list = (input = {}, user = 'user-a') =>
     listQuestions(openAs(copyFixture('workspace'), user), input);
 
   it('lists what is pending, most pressing first', () => {
@@ -209,7 +209,7 @@ describe('listQuestions', () => {
     expect(questions.find(({ id }) => id === 'Q-0001')).toEqual({
       id: 'Q-0001',
       topic: 'bigquery-cost-optimization',
-      asked_by: 'priya',
+      asked_by: 'user-b',
       asked_at: '2026-11-19T10:12:00+05:30',
       age_days: 6,
       status: 'open',
@@ -223,14 +223,14 @@ describe('listQuestions', () => {
   });
 
   it('mine: on topics I own or co-own', () => {
-    expect(ids(list({ mine: true }, 'omar').questions)).toEqual([
+    expect(ids(list({ mine: true }, 'user-d').questions)).toEqual([
       'Q-0006',
       'Q-0011',
       'Q-0008',
       'Q-0012',
     ]);
-    expect(ids(list({ mine: true }, 'lin').questions)).toEqual(['Q-0004']); // co-owner
-    expect(list({ mine: true }, 'sofia').questions.map(({ topic }) => topic)).toEqual([
+    expect(ids(list({ mine: true }, 'user-c').questions)).toEqual(['Q-0004']); // co-owner
+    expect(list({ mine: true }, 'user-e').questions.map(({ topic }) => topic)).toEqual([
       'usage-based-billing-models',
     ]);
   });
@@ -246,22 +246,24 @@ describe('listQuestions', () => {
       questions: [],
       message: 'No pending questions.',
     });
-    expect(list({ status: 'answered', mine: true }, 'lin').message).toBe('No answered questions.');
+    expect(list({ status: 'answered', mine: true }, 'user-c').message).toBe(
+      'No answered questions.',
+    );
   });
 
   it('fails for unknown topics, statuses and, with mine, unknown people', () => {
     expect(errorFrom(() => list({ slug: 'nope' })).code).toBe('NOT_FOUND');
     expect(errorFrom(() => list({ status: 'done' })).code).toBe('INVALID_INPUT');
-    expect(errorFrom(() => list({ mine: true }, 'zoe')).code).toBe('INVALID_INPUT');
-    expect(() => list({}, 'zoe')).not.toThrow();
+    expect(errorFrom(() => list({ mine: true }, 'user-g')).code).toBe('INVALID_INPUT');
+    expect(() => list({}, 'user-g')).not.toThrow();
   });
 
   it('shows broken questions instead of hiding them', () => {
-    const ws = openAs(copyFixture('bad-workspace'), 'maya');
+    const ws = openAs(copyFixture('bad-workspace'), 'user-a');
     const { questions } = listQuestions(ws, { slug: 'good-topic' });
     expect(questions.find(({ id }) => id === 'Q-0008')).toMatchObject({
       status: 'open',
-      asked_by: 'priya',
+      asked_by: 'user-b',
       asked_at: null,
       age_days: null,
       has_problems: true,
@@ -276,9 +278,9 @@ describe('acknowledgeQuestion', () => {
   it('changes only the status', () => {
     const root = copyFixture('workspace');
     const before = read(root, file);
-    const result = acknowledgeQuestion(openAs(root, 'omar'), { id: 'Q-0006' });
+    const result = acknowledgeQuestion(openAs(root, 'user-d'), { id: 'Q-0006' });
     expect(result).toEqual({
-      message: 'Acknowledged Q-0006. @tomas sees it after the next sync.',
+      message: 'Acknowledged Q-0006. @user-f sees it after the next sync.',
       id: 'Q-0006',
       topic: 'kafka-consumer-lag',
       status: 'acknowledged',
@@ -290,7 +292,7 @@ describe('acknowledgeQuestion', () => {
 
   it('is harmless to repeat', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'omar');
+    const ws = openAs(root, 'user-d');
     acknowledgeQuestion(ws, { id: 'Q-0006' });
     const once = read(root, file);
     expect(acknowledgeQuestion(ws, { id: 'Q-0006' }).message).toContain('already acknowledged');
@@ -298,27 +300,27 @@ describe('acknowledgeQuestion', () => {
   });
 
   it.each(['Q-0006', 'q-0006', 'Q-6', '6', ' 0006 '])('accepts the id %j', (id) => {
-    const ws = openAs(copyFixture('workspace'), 'omar');
+    const ws = openAs(copyFixture('workspace'), 'user-d');
     expect(acknowledgeQuestion(ws, { id }).id).toBe('Q-0006');
   });
 
   it('is for the owner and co-owners of the topic', () => {
     const root = copyFixture('workspace');
     const before = read(root, file);
-    const error = errorFrom(() => acknowledgeQuestion(openAs(root, 'tomas'), { id: 'Q-0006' }));
+    const error = errorFrom(() => acknowledgeQuestion(openAs(root, 'user-f'), { id: 'Q-0006' }));
     expect(error.code).toBe('NOT_OWNER'); // not even the person who asked
     expect(error.message).toBe(
-      'Only @omar can acknowledge questions on "kafka-consumer-lag", and you are @tomas.',
+      'Only @user-d can acknowledge questions on "kafka-consumer-lag", and you are @user-f.',
     );
     expect(read(root, file)).toBe(before);
-    expect(() => acknowledgeQuestion(openAs(root, 'lin'), { id: 'Q-0004' })).not.toThrow();
+    expect(() => acknowledgeQuestion(openAs(root, 'user-c'), { id: 'Q-0004' })).not.toThrow();
   });
 
   it.each([
     ['Q-0007', 'already answered in "Findings"'],
     ['Q-0010', 'already closed'],
   ])('refuses %s: %s', (id, reason) => {
-    const user = id === 'Q-0007' ? 'omar' : 'priya';
+    const user = id === 'Q-0007' ? 'user-d' : 'user-b';
     const error = errorFrom(() =>
       acknowledgeQuestion(openAs(copyFixture('workspace'), user), { id }),
     );
@@ -334,12 +336,12 @@ describe('acknowledgeQuestion', () => {
     ['', 'INVALID_INPUT'],
     ['../Q-0006', 'INVALID_INPUT'],
   ])('rejects %j with %s', (id, code) => {
-    const ws = openAs(copyFixture('workspace'), 'omar');
+    const ws = openAs(copyFixture('workspace'), 'user-d');
     expect(errorFrom(() => acknowledgeQuestion(ws, { id })).code).toBe(code);
   });
 
   it('refuses questions it cannot place or parse', () => {
-    const ws = openAs(copyFixture('bad-workspace'), 'maya');
+    const ws = openAs(copyFixture('bad-workspace'), 'user-a');
     expect(errorFrom(() => acknowledgeQuestion(ws, { id: 'Q-0006' })).code).toBe('NOT_FOUND'); // no topic
     expect(errorFrom(() => acknowledgeQuestion(ws, { id: 'Q-0008' })).message).toContain(
       'lore lint',
@@ -349,7 +351,7 @@ describe('acknowledgeQuestion', () => {
 
 describe('resolveQuestion', () => {
   const file = 'questions/kafka-consumer-lag/Q-0006.md';
-  const resolve = (root: string, input: object, user = 'omar') =>
+  const resolve = (root: string, input: object, user = 'user-d') =>
     resolveQuestion(openAs(root, user), { id: 'Q-0006', ...input } as never);
 
   it('answered: records where and when, and nothing else', () => {
@@ -357,7 +359,7 @@ describe('resolveQuestion', () => {
     const before = read(root, file);
     const result = resolve(root, { status: 'answered', answered_in: 'Findings' });
     expect(result).toMatchObject({
-      message: 'Resolved Q-0006: answered in "Findings". @tomas sees it after the next sync.',
+      message: 'Resolved Q-0006: answered in "Findings". @user-f sees it after the next sync.',
       status: 'answered',
       warnings: [],
     });
@@ -367,7 +369,7 @@ describe('resolveQuestion', () => {
         .replace('answered_in: null', 'answered_in: Findings')
         .replace('answered_at: null', 'answered_at: 2026-11-25T10:00:00+00:00'),
     );
-    expect(lintWorkspace(openAs(root, 'omar')).errors).toBe(0);
+    expect(lintWorkspace(openAs(root, 'user-d')).errors).toBe(0);
   });
 
   it.each([
@@ -391,7 +393,7 @@ describe('resolveQuestion', () => {
     };
     const path = join(root, 'questions/airflow-vs-dagster/Q-0005.md');
     writeFileSync(path, readFileSync(path, 'utf8').replace('status: answered', 'status: open'));
-    expect(resolveQuestion(openAs(root, 'tomas'), input).status).toBe('answered');
+    expect(resolveQuestion(openAs(root, 'user-f'), input).status).toBe('answered');
   });
 
   it.each(['Catalogs', 'Find', '???', 'Findingsandmore'])(
@@ -401,7 +403,7 @@ describe('resolveQuestion', () => {
       const before = read(root, file);
       const error = errorFrom(() => resolve(root, { status: 'answered', answered_in }));
       expect(error.code).toBe('INVALID_INPUT');
-      expect(error.message).toContain('@tomas could not find the answer');
+      expect(error.message).toContain('@user-f could not find the answer');
       expect(error.message).toContain('TL;DR, Findings, Open Questions');
       expect(read(root, file)).toBe(before);
     },
@@ -412,17 +414,17 @@ describe('resolveQuestion', () => {
     const before = read(root, file);
     const result = resolve(root, { status: 'wontfix', reason: 'Handled by the\nplatform team.' });
     expect(result.message).toBe(
-      'Closed Q-0006 without an answer. @tomas sees it after the next sync.',
+      'Closed Q-0006 without an answer. @user-f sees it after the next sync.',
     );
     expect(read(root, file)).toBe(
-      `${before.replace('status: open', 'status: wontfix')}\nWon't fix (2026-11-25, @omar): Handled by the platform team.\n`,
+      `${before.replace('status: open', 'status: wontfix')}\nWon't fix (2026-11-25, @user-d): Handled by the platform team.\n`,
     );
-    expect(lintWorkspace(openAs(root, 'omar')).errors).toBe(0);
+    expect(lintWorkspace(openAs(root, 'user-d')).errors).toBe(0);
   });
 
   it('works on acknowledged questions and removes them from what is pending', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'omar');
+    const ws = openAs(root, 'user-d');
     resolveQuestion(ws, { id: 'Q-0011', status: 'answered', answered_in: 'Findings' });
     expect(readTopic(ws, { slug: 'passkey-authentication' })).toMatchObject({
       open_questions: 1,
@@ -451,7 +453,7 @@ describe('resolveQuestion', () => {
   it('is for owners, once', () => {
     const root = copyFixture('workspace');
     const answer = { status: 'answered', answered_in: 'Findings' };
-    expect(errorFrom(() => resolve(root, answer, 'maya')).code).toBe('NOT_OWNER');
+    expect(errorFrom(() => resolve(root, answer, 'user-a')).code).toBe('NOT_OWNER');
     resolve(root, answer);
     expect(errorFrom(() => resolve(root, answer)).message).toContain('already answered');
     expect(errorFrom(() => resolve(root, { status: 'wontfix', reason: 'x' })).message).toContain(
@@ -462,7 +464,7 @@ describe('resolveQuestion', () => {
 
 describe('readTopic', () => {
   it('merges the questions that are waiting, most pressing first', () => {
-    const ws = openAs(copyFixture('workspace'), 'maya');
+    const ws = openAs(copyFixture('workspace'), 'user-a');
     const { pending_questions, body } = readTopic(ws, { slug: 'bigquery-cost-optimization' });
     expect(ids(pending_questions)).toEqual(['Q-0002', 'Q-0001']);
     expect(body).not.toContain('Which five tables');
@@ -474,10 +476,10 @@ describe('getMyAttention', () => {
   const attention = (user: string) => getMyAttention(openAs(copyFixture('workspace'), user));
 
   it('gathers pending questions and stale topics of the caller', () => {
-    const result = attention('omar');
+    const result = attention('user-d');
     expect(result).toMatchObject({
       message: 'Waiting for you: 3 new questions, 1 acknowledged question, 1 stale topic.',
-      user: 'omar',
+      user: 'user-d',
       suggestions: [],
     });
     expect(ids(result.pending_questions)).toEqual(['Q-0006', 'Q-0011', 'Q-0008', 'Q-0012']);
@@ -489,7 +491,7 @@ describe('getMyAttention', () => {
   });
 
   it('includes co-owned topics, and lists the longest unreviewed first', () => {
-    const result = attention('lin');
+    const result = attention('user-c');
     expect(ids(result.pending_questions)).toEqual(['Q-0004']);
     expect(result.stale_topics.map(({ slug }) => slug)).toEqual([
       'parquet-file-sizing',
@@ -512,14 +514,14 @@ describe('getMyAttention', () => {
   });
 
   it('needs to know who is asking', () => {
-    expect(errorFrom(() => attention('zoe')).code).toBe('INVALID_INPUT');
+    expect(errorFrom(() => attention('user-g')).code).toBe('INVALID_INPUT');
   });
 });
 
 describe('reviewTopic', () => {
   it('records the date, logs it, and clears a topic from attention', () => {
     const root = copyFixture('workspace');
-    const ws = openAs(root, 'omar');
+    const ws = openAs(root, 'user-d');
     const before = read(root, 'topics/redis-caching-patterns.md');
     expect(reviewTopic(ws, { slug: 'redis-caching-patterns' })).toEqual({
       message: 'Marked topics/redis-caching-patterns.md as reviewed today.',
@@ -535,7 +537,7 @@ describe('reviewTopic', () => {
         .replace('updated: 2026-04-30', 'updated: 2026-11-25')
         .replace(
           '## Changelog\n\n',
-          '## Changelog\n\n- 2026-11-25 — @omar confirmed this is still accurate\n',
+          '## Changelog\n\n- 2026-11-25 — @user-d confirmed this is still accurate\n',
         ),
     );
     expect(getMyAttention(ws).stale_topics).toEqual([]);
@@ -543,21 +545,23 @@ describe('reviewTopic', () => {
 
   it('lifts a stored "stale" status, and leaves others alone', () => {
     const root = copyFixture('workspace');
-    const stale = reviewTopic(openAs(root, 'lin'), { slug: 'github-actions-self-hosted-runners' });
+    const stale = reviewTopic(openAs(root, 'user-c'), {
+      slug: 'github-actions-self-hosted-runners',
+    });
     expect(stale.status).toBe('active');
-    const archived = reviewTopic(openAs(root, 'sofia'), { slug: 'onboarding-email-experiments' });
+    const archived = reviewTopic(openAs(root, 'user-e'), { slug: 'onboarding-email-experiments' });
     expect(archived.status).toBe('archived');
   });
 
   it('adds the field when a topic was never reviewed', () => {
     const root = copyFixture('workspace');
-    reviewTopic(openAs(root, 'sofia'), { slug: 'soc2-evidence-collection' });
+    reviewTopic(openAs(root, 'user-e'), { slug: 'soc2-evidence-collection' });
     const { data } = parseMarkdown(read(root, 'topics/soc2-evidence-collection.md'));
     expect(data.reviewed).toBe('2026-11-25');
   });
 
   it('is for owners', () => {
-    const ws = openAs(copyFixture('workspace'), 'maya');
+    const ws = openAs(copyFixture('workspace'), 'user-a');
     expect(errorFrom(() => reviewTopic(ws, { slug: 'redis-caching-patterns' })).code).toBe(
       'NOT_OWNER',
     );
@@ -567,11 +571,11 @@ describe('reviewTopic', () => {
 
 describe('whoAmI', () => {
   it('shows the resolved member', () => {
-    expect(whoAmI(openAs(copyFixture('workspace'), 'Lin'))).toEqual({
-      message: 'You are @lin (Lin Wei).',
-      handle: 'lin',
-      name: 'Lin Wei',
-      email: 'lin@example.com',
+    expect(whoAmI(openAs(copyFixture('workspace'), 'User-C'))).toEqual({
+      message: 'You are @user-c (User C).',
+      handle: 'user-c',
+      name: 'User C',
+      email: 'user-c@example.com',
     });
   });
 });

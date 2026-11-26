@@ -2,7 +2,7 @@
 id: tp_01KTEST00000000000000GLD08
 title: Bulleted sources
 slug: topic
-owner: maya
+owner: user-a
 status: active
 updated: 2026-10-01
 summary: A golden-file topic.
@@ -20,4 +20,4 @@ summary: A golden-file topic.
 
 Newest first.
 
-- 2026-10-01 — @maya created the topic
+- 2026-10-01 — @user-a created the topic

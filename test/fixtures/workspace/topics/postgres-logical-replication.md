@@ -2,7 +2,7 @@
 id: tp_01KWTKX5WDQDAT1JYEHECWMHY0
 title: Postgres logical replication
 slug: postgres-logical-replication
-owner: omar
+owner: user-d
 co_owners: []
 status: active
 tags: [postgres, replication, database]
@@ -27,7 +27,7 @@ related: [change-data-capture-options]
 
 ## Open Questions
 
-- [ ] Can we replicate only a subset of columns? (asked by @lin, Q-0008)
+- [ ] Can we replicate only a subset of columns? (asked by @user-c, Q-0008)
 
 ## Decisions
 
@@ -38,5 +38,5 @@ related: [change-data-capture-options]
 
 ## Changelog
 
-- 2026-11-16 — @omar added a finding (medium): The 1.2 TB rehearsal
-- 2026-09-10 — @omar created the topic
+- 2026-11-16 — @user-d added a finding (medium): The 1.2 TB rehearsal
+- 2026-09-10 — @user-d created the topic

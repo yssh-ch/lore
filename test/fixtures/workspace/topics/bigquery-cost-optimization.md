@@ -2,7 +2,7 @@
 id: tp_01KWT9RAQVDZYQKA1P85T2BWFB
 title: BigQuery cost optimization
 slug: bigquery-cost-optimization
-owner: maya
+owner: user-a
 co_owners: []
 status: active
 tags: [gcp, bigquery, cost]
@@ -28,7 +28,7 @@ related: [bigquery-slot-reservations, bigquery-partitioning-and-clustering]
 
 ## Open Questions
 
-- [ ] Does this still hold under editions pricing? (asked by @priya, Q-0001)
+- [ ] Does this still hold under editions pricing? (asked by @user-b, Q-0001)
 
 ## Decisions
 
@@ -42,6 +42,6 @@ related: [bigquery-slot-reservations, bigquery-partitioning-and-clustering]
 
 ## Changelog
 
-- 2026-11-18 — @maya added a finding (low): BI Engine looked promising for dashboards
-- 2026-09-20 — @maya added a finding (medium): Clustering pays off most on high-cardinality columns
-- 2026-06-02 — @maya created the topic
+- 2026-11-18 — @user-a added a finding (low): BI Engine looked promising for dashboards
+- 2026-09-20 — @user-a added a finding (medium): Clustering pays off most on high-cardinality columns
+- 2026-06-02 — @user-a created the topic

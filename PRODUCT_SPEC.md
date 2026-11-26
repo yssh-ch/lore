@@ -85,7 +85,7 @@ A markdown file at `topics/<slug>.md`. One topic is one subject someone is resea
 id: tp_01HXYZ...            # * stable ULID, never changes
 title: BigQuery cost optimization  # *
 slug: bigquery-cost-optimization   # * matches filename
-owner: yash                 # * a member handle from lore.config.yaml
+owner: user-a               # * a member handle from lore.config.yaml
 co_owners: []               # optional, may also edit
 status: active              # * draft | active | stable | stale | archived
 tags: [gcp, bigquery, cost]
@@ -131,7 +131,7 @@ A small markdown file at `questions/<topic-slug>/<Q-id>.md`. Questions are **sep
 ---
 id: Q-0042                  # human-friendly sequential per workspace
 topic: bigquery-cost-optimization
-asked_by: priya
+asked_by: user-b
 asked_at: 2026-11-26T10:12:00+05:30
 status: open                # open | acknowledged | answered | wontfix
 priority: normal            # low | normal | high
@@ -152,12 +152,12 @@ A contribution that is not a question: "here is a source/finding you may have mi
 Defined in `lore.config.yaml`:
 ```yaml
 members:
-  - handle: yash
-    name: Yash
-    email: yash@example.com
-  - handle: priya
-    name: Priya
-    email: priya@example.com
+  - handle: user-a
+    name: User A
+    email: user-a@example.com
+  - handle: user-b
+    name: User B
+    email: user-b@example.com
 ```
 Identity in MVP is the git author plus a `LORE_USER` environment variable. No passwords, no accounts.
 
@@ -184,7 +184,7 @@ Identity in MVP is the git author plus a `LORE_USER` environment variable. No pa
 ### Flow C: Question reaches the owner
 1. Consumer's AI calls `ask_question(topic, text)`. A question file is created and synced.
 2. Owner's next session begins. By convention (Section 8.4 agent instructions), AI calls `get_pending_questions(mine=true)`.
-3. AI tells the owner: "Priya asked two questions on BigQuery cost optimization." and marks them `acknowledged`.
+3. AI tells the owner: "User B asked two questions on BigQuery cost optimization." and marks them `acknowledged`.
 4. During research the AI incorporates them, updates the topic, and calls `resolve_question(id, answered_in)`.
 5. Optional notification to asker (Section 13).
 

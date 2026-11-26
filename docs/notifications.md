@@ -81,13 +81,13 @@ In `lore.config.yaml`:
 
 ```yaml
 members:
-  - handle: maya
-    name: Maya Okafor
+  - handle: user-a
+    name: User A
     slack: U012AB3CD                  # mentions them; without it, their name is written
 notifications:
   mute:
-    omar: all                         # tells omar nothing
-    priya: [bigquery-cost-optimization]  # tells priya nothing about this topic
+    user-d: all                           # tells user-d nothing
+    user-b: [bigquery-cost-optimization]  # tells user-b nothing about this topic
   link: http://localhost:5673/topics/{slug}
 ```
 

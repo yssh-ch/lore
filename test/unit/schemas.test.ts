@@ -11,7 +11,7 @@ const topic = {
   id: 'tp_01JDGZ4T3M8Q5W7X9Y2B4C6D8E',
   title: 'BigQuery cost optimization',
   slug: 'bigquery-cost-optimization',
-  owner: 'maya',
+  owner: 'user-a',
   co_owners: [],
   status: 'active',
   tags: ['gcp', 'bigquery', 'cost'],
@@ -25,7 +25,7 @@ const topic = {
 const question = {
   id: 'Q-0042',
   topic: 'bigquery-cost-optimization',
-  asked_by: 'priya',
+  asked_by: 'user-b',
   asked_at: '2026-11-26T10:12:00+05:30',
   status: 'open',
   priority: 'normal',
@@ -72,7 +72,7 @@ describe('topic schema', () => {
     ['slug', 'Not A Slug'],
     ['slug', 'a'.repeat(81)],
     ['slug', '../escape'],
-    ['owner', 'Maya Okafor'],
+    ['owner', 'User A'],
     ['status', 'published'],
     ['updated', '25/11/2026'],
     ['updated', '2026-02-30'],
@@ -172,14 +172,14 @@ describe('config schema', () => {
   );
 
   it('rejects duplicate handles', () => {
-    const member = { handle: 'maya', name: 'Maya' };
+    const member = { handle: 'user-a', name: 'User A' };
     const result = configSchema.safeParse({ workspace: 'w', members: [member, member] });
     expect(result.error?.issues[0]?.message).toContain('more than once');
   });
 
   it.each([
     [{ workspace: '' }],
-    [{ members: 'maya' }],
+    [{ members: 'user-a' }],
     [{ members: [{ handle: 'Not Valid', name: 'X' }] }],
     [{ stale_after_days: 0 }],
     [{ check: { strong_match_threshold: 2 } }],

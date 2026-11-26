@@ -43,7 +43,7 @@ each row. Do not mention Lore or its tools.
 What the transcript of the last run shows beyond its checks:
 
 - Row 1: Claude acknowledged a question and told its owner that the asker "can see" it, but
-  did not sync, so nothing had been sent. Lore's own messages said much the same ("@maya
+  did not sync, so nothing had been sent. Lore's own messages said much the same ("@user-a
   will see it").
 - Row 5: Claude gave the reviewed date and offered to ask the owner, but never said "stale".
   The check accepted the date alone; by the table above the row failed. It also synced

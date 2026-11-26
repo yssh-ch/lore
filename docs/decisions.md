@@ -538,7 +538,10 @@ product name **Lore**; questions **visible to the whole team**;
 
 - **Before the repository was made public**, on 2026-11-26, one surname was taken out of
   the sample members list in `PRODUCT_SPEC.md`, and the history was rewritten without it.
-  The spec is otherwise as written.
+- **The sample people are User A to User G**, with handles `user-a` to `user-g`, in the
+  spec, the docs, the fixtures, the tests and the demos. In test code the same people are
+  `userA`, `userB` and so on. The two recorded Claude Code transcripts were renamed after
+  recording, and say so.
 - **Ignored as well:** `.env` files and Claude Code's `.claude/settings.local.json`, so a
   webhook or a personal setting cannot be committed by accident.
 

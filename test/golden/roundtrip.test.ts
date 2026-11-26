@@ -74,7 +74,7 @@ describe('adding a finding changes nothing else', () => {
       /^\[\^s\d+\]: example\.com\/brand-new — https:\/\/example\.com\/brand-new — retrieved 2026-11-25$/,
     );
     expect(inserted[2]).toMatch(
-      /^[-*] 2026-11-25 — @\w+ added a finding \(medium\): A brand new finding\.$/,
+      /^[-*] 2026-11-25 — @[\w-]+ added a finding \(medium\): A brand new finding\.$/,
     );
     expect(parseMarkdown(after).data).toEqual({ ...parseMarkdown(before).data, updated: TODAY });
     expect(lintWorkspace(ws).errors).toBe(problemsBefore);

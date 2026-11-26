@@ -2,7 +2,7 @@
 id: tp_01KTEST0000000000000000007
 title: Weak findings
 slug: weak-findings
-owner: maya
+owner: user-a
 status: active
 tags: [test]
 created: 2026-11-01

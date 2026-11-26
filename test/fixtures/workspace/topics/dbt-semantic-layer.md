@@ -2,7 +2,7 @@
 id: tp_01KSWHZQKJZTMX6G61DCB4M8PC
 title: dbt semantic layer
 slug: dbt-semantic-layer
-owner: priya
+owner: user-b
 co_owners: []
 status: draft
 tags: [dbt, metrics, bi]
@@ -38,4 +38,4 @@ related: [dbt-incremental-models]
 
 ## Changelog
 
-- 2026-11-03 — @priya created the topic
+- 2026-11-03 — @user-b created the topic

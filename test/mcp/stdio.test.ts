@@ -16,7 +16,7 @@ it('serves a client over stdio, and starts in under a second', async () => {
     command: process.execPath,
     args: [binary],
     cwd: root,
-    env: cleanEnv({ LORE_USER: 'omar' }) as Record<string, string>,
+    env: cleanEnv({ LORE_USER: 'user-d' }) as Record<string, string>,
   });
   const client = new Client({ name: 'test', version: '0' });
   const started = performance.now();
@@ -42,7 +42,7 @@ it('serves a client over stdio, and starts in under a second', async () => {
 it('speaks the older protocol, and writes nothing but protocol to stdout', async () => {
   const server = spawn(process.execPath, [binary], {
     cwd: copyFixture('workspace'),
-    env: cleanEnv({ LORE_USER: 'omar' }),
+    env: cleanEnv({ LORE_USER: 'user-d' }),
   });
   onTestFinished(() => void server.kill());
   const lines = createInterface({ input: server.stdout })[Symbol.asyncIterator]();
@@ -67,7 +67,7 @@ it('speaks the older protocol, and writes nothing but protocol to stdout', async
   send({ id: 2, method: 'tools/call', params: { name: 'get_my_attention', arguments: {} } });
   const { result } = await receive();
   expect(result.isError).toBeFalsy();
-  expect(JSON.parse(result.content[0].text)).toMatchObject({ user: 'omar' });
+  expect(JSON.parse(result.content[0].text)).toMatchObject({ user: 'user-d' });
   send({
     id: 3,
     method: 'tools/call',

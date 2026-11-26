@@ -2,7 +2,7 @@
 id: tp_01KVAAX3YW5E9DHNMA0EYEWGJE
 title: AI coding assistant rollout
 slug: ai-coding-assistant-rollout
-owner: maya
+owner: user-a
 co_owners: []
 status: active
 tags: [ai, developer-experience, adoption]
@@ -27,7 +27,7 @@ related: [llm-evaluation-methods]
 
 ## Open Questions
 
-- [ ] How are other companies handling licence questions? (asked by @tomas, Q-0014)
+- [ ] How are other companies handling licence questions? (asked by @user-f, Q-0014)
 
 ## Decisions
 
@@ -38,5 +38,5 @@ related: [llm-evaluation-methods]
 
 ## Changelog
 
-- 2026-11-23 — @maya added a finding (low): Self-reported time saved was about double
-- 2026-09-22 — @maya created the topic
+- 2026-11-23 — @user-a added a finding (low): Self-reported time saved was about double
+- 2026-09-22 — @user-a created the topic
